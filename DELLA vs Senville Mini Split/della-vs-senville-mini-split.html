@@ -122,18 +122,33 @@ svg.ic{width:18px;height:18px;flex:none}
 /* =========== SECTION 01: HEAD-TO-HEAD BOARD =========== */
 .vd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 48px;padding:0;list-style:none}
 .vd-grid li{display:flex;min-width:0}
-.vd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;grid-template-areas:"ic win" "t t" "p p" "go go";gap:10px;width:100%;padding:22px 22px 18px;border-radius:var(--r-lg);background:var(--white);box-shadow:0 0 0 1px var(--line);color:inherit;text-decoration:none;transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.vd{display:flex;flex-direction:column;width:100%;padding:22px 20px 16px;border-radius:var(--r-lg);background:var(--white);box-shadow:0 0 0 1px var(--line);color:inherit;text-decoration:none;transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
 .vd:hover{box-shadow:0 0 0 1px var(--navy-800),var(--shadow-soft);transform:translateY(-2px)}
 .vd:active{transform:scale(.985)}
-.vd-ic{grid-area:ic;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sky-100);color:var(--navy-800)}
-.vd-ic svg{width:20px;height:20px}
-.vd h3{grid-area:t;margin-top:4px;font-size:22px;line-height:1.2;letter-spacing:-.4px}
-.vd p{grid-area:p;color:var(--ink-600);font-size:15px;line-height:1.55}
-.vd-win{grid-area:win;align-self:center;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--pill);font-size:13.5px;font-weight:600;white-space:nowrap}
+.vd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.vd-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--sky-100);color:var(--navy-800)}
+.vd-ic svg{width:19px;height:19px}
+.vd h3{font-size:22px;line-height:1.18;letter-spacing:-.4px;margin-bottom:6px}
+.vd-lead{color:var(--ink-600);font-size:14.5px;line-height:1.48;margin-bottom:16px}
+.vd-win{display:inline-flex;align-items:center;height:27px;padding:0 11px;border-radius:var(--pill);font-size:12.5px;font-weight:600;letter-spacing:.1px;white-space:nowrap}
 .vd-win.is-d{background:var(--navy-800);color:var(--white)}
 .vd-win.is-s{background:var(--white);color:var(--ink-700);box-shadow:inset 0 0 0 1px var(--ink-400)}
 .vd-win.is-e{background:var(--sand-100);color:var(--ink-700);box-shadow:inset 0 0 0 1px var(--sand-200)}
-.vd-go{grid-area:go;justify-self:end;width:18px;height:18px;color:var(--navy-800);transition:transform var(--t-fast) var(--ease)}
+.vd-cmp{display:grid;gap:8px;margin-top:auto}
+.vd-row{padding:11px 13px;border-radius:var(--r-sm);background:var(--sand-100)}
+.vd-row.is-d-win{background:rgba(216,240,247,.54);box-shadow:inset 0 0 0 1px rgba(14,25,82,.16)}
+.vd-row.is-s-win{background:var(--white);box-shadow:inset 0 0 0 1px rgba(14,25,82,.26)}
+.vd-brand{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:600;letter-spacing:.55px;text-transform:uppercase;color:var(--ink-600);line-height:1.2;margin-bottom:3px}
+.vd-brand svg{width:14px;height:14px;flex:none}
+.vd-row.is-d-win .vd-brand{color:var(--navy-800)}
+.vd-row.is-s-win .vd-brand{color:var(--navy-900)}
+.vd-row strong{display:block;font:500 18px/1.2 var(--serif);letter-spacing:-.25px;color:var(--ink-700)}
+.vd-row.is-d-win strong,.vd-row.is-s-win strong{font-weight:700;color:var(--navy-900)}
+.vd-row strong.is-warn{color:var(--warn)}
+.vd-meta{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--ink-600)}
+.vd-meta.is-edge{color:var(--navy-800);font-weight:500}
+.vd-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--navy-800)}
+.vd-go{width:16px;height:16px;flex:none;color:var(--navy-800);transition:transform var(--t-fast) var(--ease)}
 .vd:hover .vd-go{transform:translateX(3px)}
 .tt-bar-row{display:flex;justify-content:center;margin-bottom:20px}
 .tt{border-radius:var(--r-lg);background:var(--white);box-shadow:0 0 0 1px var(--line),var(--shadow-soft);overflow:hidden;overflow:clip}
@@ -444,14 +459,19 @@ svg.ic{width:18px;height:18px;flex:none}
 
   .seg{display:grid;width:100%}
   .seg button{min-width:0;height:44px;padding:0 6px;font-size:13.5px}
-  .vd-grid{grid-template-columns:1fr;gap:10px;margin-bottom:32px}
-  .vd{position:relative;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;grid-template-areas:"t win" "p p";gap:6px 12px;padding:16px 16px 16px 18px}
+  .vd-grid{grid-template-columns:1fr;gap:12px;margin-bottom:32px}
+  .vd{padding:18px 16px 14px}
   .vd:hover{transform:none}
-  .vd-ic{display:none}
-  .vd h3{margin:0;font-size:19px;align-self:center}
-  .vd p{padding-right:24px;font-size:14.5px}
-  .vd-win{height:26px;padding:0 10px;font-size:13px}
-  .vd-go{position:absolute;right:16px;bottom:16px;width:16px;height:16px}
+  .vd-top{margin-bottom:10px}
+  .vd-ic{width:34px;height:34px}
+  .vd-ic svg{width:17px;height:17px}
+  .vd h3{font-size:20px}
+  .vd-lead{font-size:14.5px;margin-bottom:12px}
+  .vd-win{height:26px;padding:0 10px;font-size:12px}
+  .vd-cmp{gap:6px}
+  .vd-row{padding:9px 11px}
+  .vd-row strong{font-size:17px}
+  .vd-foot{margin-top:12px;padding-top:10px;font-size:13px}
 
   .tt-head{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);padding:22px 14px 18px}
   .tt-model img{height:78px;margin-bottom:8px}
@@ -564,6 +584,8 @@ svg.ic{width:18px;height:18px;flex:none}
   <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.8 13.5h6.7L10.5 21.5l8.7-11h-6.7z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5H8l4.5-4v13L8 14.5H4.5z"/><path d="M16 9.5a3.8 3.8 0 0 1 0 5"/><path d="M18.8 7a7.4 7.4 0 0 1 0 10"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></symbol>
   <symbol id="i-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol>
@@ -616,38 +638,94 @@ svg.ic{width:18px;height:18px;flex:none}
       <ul class="vd-grid reveal">
         <li>
           <a class="vd" href="#cost-reality" data-set-mode="diy" data-verdict="diy">
-            <span class="vd-ic" aria-hidden="true"><svg><use href="#i-tool"/></svg></span>
-            <h3>Installing it yourself</h3>
-            <span class="vd-win is-d">DELLA</span>
-            <p>Registered DIY installs keep lifetime parts coverage. Senville: “DIY installation will void your warranty coverage.”</p>
-            <svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <div class="vd-top">
+              <span class="vd-ic" aria-hidden="true"><svg><use href="#i-tool"/></svg></span>
+              <span class="vd-win is-d">DELLA leads</span>
+            </div>
+            <h3>DIY installation</h3>
+            <p class="vd-lead">Install it yourself without voiding your parts warranty.</p>
+            <div class="vd-cmp">
+              <div class="vd-row is-d-win">
+                <span class="vd-brand"><span>DELLA</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                <strong>Lifetime parts</strong>
+                <span class="vd-meta">Register in 100 days (DIY or pro)</span>
+              </div>
+              <div class="vd-row">
+                <span class="vd-brand">Senville</span>
+                <strong class="is-warn">Void on DIY</strong>
+                <span class="vd-meta">Licensed HVAC pro required</span>
+              </div>
+            </div>
+            <span class="vd-foot"><span>See DIY rules</span><svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
         </li>
         <li>
           <a class="vd" href="#spec-sheet" data-goto-tab="everyday" data-verdict="everyday">
-            <span class="vd-ic" aria-hidden="true"><svg><use href="#i-ruler"/></svg></span>
-            <h3>Everyday 12K on 230V</h3>
-            <span class="vd-win is-d">DELLA</span>
-            <p>Vario: 23 SEER2, 9.5 HSPF2, heats to −4°F. LETO: 21.3 SEER2, 9.1 HSPF2, heats to 5°F.</p>
-            <svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <div class="vd-top">
+              <span class="vd-ic" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span>
+              <span class="vd-win is-d">DELLA leads</span>
+            </div>
+            <h3>Everyday 12K (230V)</h3>
+            <p class="vd-lead">Heats 9°F colder and uses less power on the standard tier.</p>
+            <div class="vd-cmp">
+              <div class="vd-row is-d-win">
+                <span class="vd-brand"><span>DELLA Vario 12K</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                <strong>−4°F · 23 SEER2</strong>
+                <span class="vd-meta">9.5 HSPF2 heating efficiency</span>
+              </div>
+              <div class="vd-row">
+                <span class="vd-brand">Senville LETO 12K</span>
+                <strong>5°F · 21.3 SEER2</strong>
+                <span class="vd-meta">9.1 HSPF2 heating efficiency</span>
+              </div>
+            </div>
+            <span class="vd-foot"><span>Compare 12K specs</span><svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
         </li>
         <li>
           <a class="vd" href="#spec-sheet" data-goto-tab="cold" data-goto-row="low-temp" data-verdict="cold">
-            <span class="vd-ic" aria-hidden="true"><svg><use href="#i-snow"/></svg></span>
+            <div class="vd-top">
+              <span class="vd-ic" aria-hidden="true"><svg><use href="#i-snow"/></svg></span>
+              <span class="vd-win is-e">Tied on heat</span>
+            </div>
             <h3>Sub-zero winters</h3>
-            <span class="vd-win is-e">Even</span>
-            <p>Optima Pro and AURA both rate −22°F at 10.5 HSPF2; DELLA adds lifetime parts coverage.</p>
-            <svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <p class="vd-lead">Same −22°F heat ratings — warranty is the real tiebreaker.</p>
+            <div class="vd-cmp">
+              <div class="vd-row">
+                <span class="vd-brand">DELLA Optima Pro</span>
+                <strong>−22°F · 10.5 HSPF2</strong>
+                <span class="vd-meta is-edge">Lifetime parts (DIY or pro)</span>
+              </div>
+              <div class="vd-row">
+                <span class="vd-brand">Senville AURA</span>
+                <strong>−22°F · 10.5 HSPF2</strong>
+                <span class="vd-meta">5-yr parts / 10-yr comp (pro)</span>
+              </div>
+            </div>
+            <span class="vd-foot"><span>Compare −22°F specs</span><svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
         </li>
         <li>
           <a class="vd" href="#spec-sheet" data-goto-tab="cold" data-goto-row="quiet" data-verdict="quiet">
-            <span class="vd-ic" aria-hidden="true"><svg><use href="#i-chat"/></svg></span>
-            <h3>Quietest bedroom</h3>
-            <span class="vd-win is-s">Senville</span>
-            <p>By a few dB at 12K: AURA 24 dB and LETO 22.5 dB vs. 28–30 dBA on DELLA. DELLA CloudAir’s soft, indirect airflow keeps drafts off the bed.</p>
-            <svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <div class="vd-top">
+              <span class="vd-ic" aria-hidden="true"><svg><use href="#i-sound"/></svg></span>
+              <span class="vd-win is-s">Senville leads</span>
+            </div>
+            <h3>Bedroom noise</h3>
+            <p class="vd-lead">Senville lists lower min. noise; DELLA avoids cold drafts.</p>
+            <div class="vd-cmp">
+              <div class="vd-row">
+                <span class="vd-brand">DELLA 12K</span>
+                <strong>28–30 dBA</strong>
+                <span class="vd-meta">CloudAir indirect airflow</span>
+              </div>
+              <div class="vd-row is-s-win">
+                <span class="vd-brand"><span>Senville 12K</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                <strong>22.5–24 dB</strong>
+                <span class="vd-meta">Quieter low-fan rating</span>
+              </div>
+            </div>
+            <span class="vd-foot"><span>Compare noise specs</span><svg class="vd-go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
         </li>
       </ul>
