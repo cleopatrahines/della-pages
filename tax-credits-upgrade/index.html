@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DELLA /pages/tax-credits 现网 6 个可见板块逐块升级稿</title>
+<style>
+:root{
+  --bg:#f7f3ec; --panel:#fffdf9; --sand:#ece3d4; --line:#ddd2bf; --ink:#1f2a3a; --muted:#5e6673;
+  --navy:#1f3350; --accent:#9a6b3f; --good:#2f6b4a; --warn:#9a5b14; --bad:#9b3434;
+  --good-bg:#e7f1ea; --warn-bg:#f8eedd; --bad-bg:#f6e4e2; --navy-bg:#e4ebf5; --muted-bg:#ebe8e1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171a20; --panel:#1f232b; --sand:#2a2f38; --line:#363c47; --ink:#e9e4da; --muted:#a8aeb8;
+    --navy:#c9d6ea; --accent:#d9a877; --good:#8fd0a8; --warn:#e6b46c; --bad:#ef9a93;
+    --good-bg:#1f3328; --warn-bg:#3a2f1d; --bad-bg:#3a2222; --navy-bg:#243145; --muted-bg:#2d323b;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sand);border-right:1px solid var(--line);padding:26px 16px 40px}
+nav.toc .brand{font-weight:700;color:var(--navy);font-size:17px;margin-bottom:4px}
+nav.toc .date{color:var(--muted);font-size:12.8px;margin-bottom:16px;line-height:1.5}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:3px 0}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;line-height:1.45}
+nav.toc a:hover{background:var(--panel)}
+nav.toc .live-link{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+nav.toc .live-link a{color:var(--accent);padding:4px 10px}
+main{padding:36px 52px 100px;max-width:1060px;min-width:0;overflow-wrap:anywhere}
+h1{font-size:27px;color:var(--navy);margin:0 0 8px;line-height:1.35}
+h2{font-size:21px;color:var(--navy);margin:46px 0 12px;padding-top:16px;border-top:2px solid var(--line);line-height:1.35}
+h3{font-size:17.5px;margin:22px 0 8px;color:var(--ink)}
+p{margin:10px 0}
+.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.t-good{background:var(--good-bg);color:var(--good)}
+.t-warn{background:var(--warn-bg);color:var(--warn)}
+.t-bad{background:var(--bad-bg);color:var(--bad)}
+.t-navy{background:var(--navy-bg);color:var(--navy)}
+.loc-box{background:var(--navy-bg);border-left:4px solid var(--navy);border-radius:8px;padding:12px 16px;margin:12px 0 18px;font-size:14.8px}
+.loc-box b{color:var(--navy)}
+.warn-box{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 16px;margin:14px 0 18px;font-size:14.8px}
+.warn-box b{color:var(--warn)}
+.copy{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0 14px}
+.copy.before-box{border:1px solid var(--line);opacity:.94}
+.copy.after-box{border:1.5px solid var(--good)}
+.copy .lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.03em}
+.copy.after-box .lbl{color:var(--good)}
+.copy h2,.copy h3,.copy h4{border:0;margin:14px 0 6px;padding:0;color:var(--ink)}
+.copy h2{font-size:18.5px}.copy h3{font-size:16.2px}.copy h4{font-size:15px}
+.copy-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.copy-head .lbl{margin-bottom:0}
+.copy-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.copy-btn{appearance:none;border:1px solid var(--good);background:var(--good-bg);color:var(--good);font:600 12.5px/1.2 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:5px 11px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.copy-btn:hover{opacity:.85}
+.copy-btn.copied{background:var(--good);color:#fff}
+.copy-btn.btn-sec{border-color:var(--navy);background:var(--navy-bg);color:var(--navy)}
+.copy-btn.btn-sec.copied{background:var(--navy);color:#fff}
+.copy-btn.copy-warn{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.copy-btn.copy-err{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.copy-body{margin:0;overflow-x:auto}
+.why{background:var(--sand);border-radius:10px;padding:12px 18px;margin:10px 0 26px;font-size:14.8px}
+.why b{color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:14.2px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--sand);font-weight:600}
+.tbl{overflow-x:auto}
+code{background:var(--sand);padding:1px 6px;border-radius:4px;font-size:13.5px;font-family:Consolas,"SFMono-Regular",monospace}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.checklist{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+.checklist label{display:flex;align-items:flex-start;gap:10px;margin:8px 0;cursor:pointer;font-size:14.8px}
+.checklist input[type="checkbox"]{margin-top:4px;width:16px;height:16px;accent-color:var(--good);flex:none}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px}
+  main{padding:24px 16px 72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc">
+  <div class="brand">DELLA /pages/tax-credits</div>
+  <div class="date">6 个可见板块逐块升级稿<br>源自 2026-12-02 独立复核定稿 §6.3</div>
+  <ol>
+    <li><a href="#overview">操作步骤总览</a></li>
+    <li><a href="#sec1">板块 1：SEO + H1 + Federal vs. 2026</a></li>
+    <li><a href="#sec2">板块 2：Qualifying Products</a></li>
+    <li><a href="#sec3">板块 3：ENERGY STAR &amp; AHRI</a></li>
+    <li><a href="#sec4">板块 4：How to Check / File</a></li>
+    <li><a href="#sec5">板块 5：6 条可见 FAQ</a></li>
+    <li><a href="#sec6">板块 6：底部 Explore 结尾段</a></li>
+    <li><a href="#qa">PageFly 清理与上线验收单</a></li>
+  </ol>
+  <div class="live-link">
+    <a href="https://dellahome.com/pages/tax-credits" target="_blank" rel="noopener">打开现网 /pages/tax-credits ↗</a>
+  </div>
+</nav>
+
+<main>
+  <h1>DELLA <code>/pages/tax-credits</code> 现网 6 个可见板块逐块升级稿</h1>
+  <p class="sub">本页单独摘录自 DELLA 站内 SEO &amp; GEO 优化方案（2026-12-02 独立复核定稿）第 6.3 节。每个区块均已提供独立一键复制按钮（纯文本字段复制纯文本；含标题/列表/表格/链接的正文支持「复制富文本」与「复制 HTML 源码」）。</p>
+
+  <div class="badges">
+    <span class="tag t-bad">P0 合规急修（清除 2032 / 30% 过期法规）</span>
+    <span class="tag t-navy">补全页面 H1</span>
+    <span class="tag t-warn">需清理 PageFly 3 个隐藏旧块</span>
+    <span class="tag t-good">逐字段纯英文一键复制</span>
+  </div>
+
+  <div class="loc-box" id="overview">
+    <b>大白话操作步骤：</b>打开 PageFly <code>/pages/tax-credits</code>：① 在 Shopify SEO 栏更新 Title/Meta；② 把顶部 <code>Tax Credits</code> 从 H3 改为 H1；③ 逐块粘贴下方 6 个纯英文板块（严格区分 <b>2025 已投入使用</b> 与 <b>2026 准备购买</b>，区分 HEAR 与 HOMES 项目且不写未经各州核实的固定期限/统一金额，删掉本页无关保修句）；④ 在 PageFly 图层树中删除 3 个全端隐藏的旧 2032 区块。
+  </div>
+
+  <!-- 板块 1 -->
+  <h2 id="sec1">板块 1：顶部标题（Tax Credits）+ Federal Tax Credits</h2>
+
+  <div class="copy before-box">
+    <div class="lbl">Optimization Before（现网原有内容）</div>
+    <p><b>顶部标题：</b>Tax Credits（现网为 H3，全页无 H1）</p>
+    <p><b>小节标题：</b>Federal Tax Credits</p>
+    <p><b>正文：</b>The U.S. federal government offers valuable tax credits to encourage the purchase of energy-efficient home improvements under the Inflation Reduction Act (IRA) and other federal programs. These tax incentives help homeowners save on the installation of qualifying HVAC systems, such as mini splits and heat pumps, while also promoting environmental sustainability. Currently, homeowners can receive tax credits of up to 30% of the total cost (including installation) for qualifying energy-efficient air conditioners and heat pumps, with maximum credit amounts varying based on the type of system installed. These credits can be claimed as part of the Federal Energy Efficient Home Improvement Credit. Incentives under the IRA are set to continue through 2032, giving homeowners ample time to take advantage of these significant savings. This makes it a great opportunity to upgrade to more energy-efficient systems while enjoying reduced energy bills and contributing to a greener environment. For more information on these tax credits: https://www.energystar.gov/about/federal-tax-credits</p>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 1A-1：SEO Title · Shopify Search engine listing · 纯文本一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="text">复制纯文本</button>
+      </div>
+    </div>
+    <div class="copy-body">Mini Split Tax Credits &amp; 2026 State Rebates Guide | DELLA</div>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 1A-2：Meta Description · Shopify Search engine listing · 纯文本一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="text">复制纯文本</button>
+      </div>
+    </div>
+    <div class="copy-body">Check 2025 federal Section 25C filing rules (Form 5695 and QMID) and how to look up active 2026 state HOMES, HEAR, and local electric utility rebates before buying a DELLA mini split.</div>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 1B：页面顶部 H1 · 将原 H3 改为 H1 · 纯文本一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="text">复制纯文本</button>
+      </div>
+    </div>
+    <div class="copy-body">Mini Split Tax Credits &amp; 2026 Rebates</div>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 1C：首节 H2 + 2025 vs 2026 分流表 · 纯英文一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="html">复制富文本</button>
+        <button type="button" class="copy-btn btn-sec" data-copy-mode="html-source">复制 HTML 源码</button>
+      </div>
+    </div>
+    <div class="copy-body">
+<h2>Federal Tax Credits (2025 Filing) vs. Active 2026 Rebates</h2>
+<p>Under federal legislation signed on July 4, 2025, the federal <b>Section 25C Energy Efficient Home Improvement Credit</b> expired for equipment placed in service after <b>December 31, 2025</b>. Follow the track that matches your installation date:</p>
+<div class="tbl"><table>
+<tr><th>Installation Date</th><th>Federal 25C Status</th><th>Where to Check Incentives</th><th>What to Prepare</th></tr>
+<tr><td><b>Placed in service on or before Dec 31, 2025</b></td><td>Eligible for 2025 federal tax filing if the matched system meets IRS 25C criteria</td><td><a href="https://www.irs.gov/instructions/i5695" target="_blank" rel="noopener">IRS 2025 Form 5695 Instructions</a></td><td>2025 installation invoice + AHRI certificate + manufacturer four-character QMID code</td></tr>
+<tr><td><b>Purchasing or installing in 2026</b></td><td><b>$0 federal 25C credit</b> (expired)</td><td>Your state energy office (<a href="https://www.energy.gov/save/home-upgrades" target="_blank" rel="noopener">DOE HOMES &amp; HEAR directory</a>), local electric utility, and <a href="https://dellahome.com/pages/us-rebate-center">DELLA US Rebate Center</a></td><td>Open program status, pre-approval or participating-contractor rules, and exact eligible model list <b>before ordering</b></td></tr>
+</table></div>
+    </div>
+  </div>
+
+  <div class="why"><b>为什么这么改（12-02 独立复核校准）：</b>现网全页没有 H1 且仍写“延续至 2032 年 / 30% 联邦税抵”。按“2025 已投入使用 vs 2026 待购买”拆清，并删掉了跨州混写的通用金额与未经核实的申报天数。</div>
+
+  <!-- 板块 2 -->
+  <h2 id="sec2">板块 2：Qualifying Products for Tax Credits:</h2>
+
+  <div class="copy before-box">
+    <div class="lbl">Optimization Before（现网原有内容）</div>
+    <p><b>小节标题：</b>Qualifying Products for Tax Credits:</p>
+    <p><b>正文：</b>All air conditioners and HVAC systems that qualify for federal tax credits or state rebates must meet or exceed the efficiency standards set by ENERGY STAR®. When choosing an air conditioning unit, look for the ENERGY STAR® label to ensure that it qualifies for these incentives. You can explore ENERGY STAR® certified products available on our website, which meet the criteria for tax credits and rebates.</p>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 2：H2 + 正文 · 纯英文一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="html">复制富文本</button>
+        <button type="button" class="copy-btn btn-sec" data-copy-mode="html-source">复制 HTML 源码</button>
+      </div>
+    </div>
+    <div class="copy-body">
+<h2>Qualifying Products for 2026 Rebates &amp; 2025 Tax Filings</h2>
+<p>Rebate portals and IRS Form 5695 check three specific numbers on your matched indoor-and-outdoor <b>AHRI certificate</b>: the <b>AHRI Reference Number</b>, <b>SEER2</b>, and <b>HSPF2 (Region IV)</b> (plus the manufacturer’s four-character QMID code for 2025 federal filings). DELLA’s high-efficiency ENERGY STAR® models span <b>22 SEER2</b> (Serena), <b>23–24 SEER2 / up to 10.0 HSPF2</b> (Optima), and up to <b>25 SEER2 / 10.5 HSPF2</b> (Optima Pro). Browse <a href="https://dellahome.com/collections/single-zone-energy-star-rebates">DELLA ENERGY STAR® Certified Mini Splits</a>, look up local utility offers in our <a href="https://dellahome.com/pages/us-rebate-center">US Rebate Center</a>, or request your model’s AHRI certificate and QMID via the <a href="https://support.dellahome.com" target="_blank" rel="noopener">DELLA Help Center</a>.</p>
+    </div>
+  </div>
+
+  <div class="why"><b>为什么这么改：</b>直接给出返现平台真正要核对的 3 个字段（AHRI 编号 / SEER2 / HSPF2）与 DELLA 现售高能效系列实测档位，并直链 <code>us-rebate-center</code> 与官方 <code>support.dellahome.com</code>。</div>
+
+  <!-- 板块 3 -->
+  <h2 id="sec3">板块 3：How ENERGY STAR® Helps You Save:</h2>
+
+  <div class="copy before-box">
+    <div class="lbl">Optimization Before（现网原有内容）</div>
+    <p><b>小节标题：</b>How ENERGY STAR® Helps You Save:</p>
+    <p><b>正文：</b>Lower Energy Bills: ENERGY STAR® certified air conditioners and HVAC systems are designed to use less energy without sacrificing performance. This means you can enjoy a comfortable home environment while saving up to 30% on your energy bills compared to non-certified models. Tax Credits and Rebates: As part of the U.S. government's push for energy efficiency, many ENERGY STAR® products qualify for federal tax credits, state rebates, and other incentives. By choosing certified products, you may be able to offset the cost of your purchase and installation. Long-Term Benefits: Investing in ENERGY STAR® certified products not only reduces your immediate utility bills but also helps lower your environmental footprint by reducing carbon emissions. Over time, the energy savings from these products can lead to significant cost reductions, making them a smart investment for any homeowner.</p>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 3：H2 + 要点 · 纯英文一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="html">复制富文本</button>
+        <button type="button" class="copy-btn btn-sec" data-copy-mode="html-source">复制 HTML 源码</button>
+      </div>
+    </div>
+    <div class="copy-body">
+<h2>Why ENERGY STAR® &amp; AHRI Numbers Matter When Comparing Mini Splits</h2>
+<ul>
+  <li><b>Apples-to-Apples Power Comparison:</b> Stepping from a 19 SEER2 unit to a 23–25 SEER2 certified model cuts rated cooling power draw noticeably (for example, at 18,000 BTU, Optima 23 SEER2 draws 1,390 W at the rated cooling test point vs. 1,700 W on Vario 21 SEER2).</li>
+  <li><b>Direct Utility Portal Lookup:</b> Most electric utilities and state energy offices filter eligible heat pumps directly by AHRI Reference Number and HSPF2 Region IV rating.</li>
+  <li><b>Cold-Climate Heating Verification:</b> ENERGY STAR® Cold Climate listings publish low-temperature heating performance data so northern homeowners can compare winter capacity across -13°F and -22°F models before buying.</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="why"><b>为什么这么改：</b>删掉无依据的“省 30% 电费”和过期联邦税抵话术，改为可核对的额定功率、AHRI 检索逻辑与极寒工况说明。</div>
+
+  <!-- 板块 4 -->
+  <h2 id="sec4">板块 4：How to Claim Your Tax Credit for HVAC Purchases</h2>
+
+  <div class="copy before-box">
+    <div class="lbl">Optimization Before（现网原有内容）</div>
+    <p><b>小节标题：</b>How to Claim Your Tax Credit for HVAC Purchases</p>
+    <p><b>正文：</b>If you’ve purchased an eligible energy-efficient HVAC system, such as a mini split or heat pump, you may be entitled to claim a federal tax credit. Follow the simple steps below to ensure you receive your credit. Step-by-Step Guide: 1. Save Your Invoice... 2. Verify Product Eligibility... 3. Complete IRS Form 5695... 4. File with Your Taxes... 5. Important Dates... Important Information to Keep in Mind: Maximum Credit Limits... Record Keeping...</p>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 4：H2 + 2026 与 2025 分步清单 · 纯英文一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="html">复制富文本</button>
+        <button type="button" class="copy-btn btn-sec" data-copy-mode="html-source">复制 HTML 源码</button>
+      </div>
+    </div>
+    <div class="copy-body">
+<h2>How to Check 2026 Rebates or File a 2025 Tax Credit</h2>
+<h3>For 2026 Purchases: Start Before You Order</h3>
+<ol>
+  <li><b>Open Your State and Utility Portals First:</b> Check whether state HOMES or HEAR funding is currently open in your state, what household or project requirements apply, and whether you must reserve funding or use a participating contractor <b>before purchasing equipment</b>.</li>
+  <li><b>Match the Exact Model Pair:</b> Look up both the indoor and outdoor model numbers (and AHRI certificate number) against the program’s published eligible list.</li>
+  <li><b>Submit Within Your Program’s Deadline:</b> Keep your DELLA invoice, AHRI certificate, and installer invoice to file according to your utility or state program’s published window.</li>
+</ol>
+<h3>For 2025 Installations (Placed in Service by Dec 31, 2025): IRS Form 5695</h3>
+<ol>
+  <li><b>Gather Your 2025 Records:</b> Save your purchase receipt, installation invoice dated on or before December 31, 2025, AHRI certificate, and DELLA’s four-character QMID code.</li>
+  <li><b>Follow IRS Form 5695 Instructions:</b> Review the official <a href="https://www.irs.gov/instructions/i5695" target="_blank" rel="noopener">2025 Form 5695 instructions</a> with your tax preparer when filing your 2025 return.</li>
+</ol>
+    </div>
+  </div>
+
+  <div class="why"><b>为什么这么改：</b>先强调 2026 购买前必须先查当地是否要求预批与合作承包商，不写未经各州核实的统一天数。</div>
+
+  <!-- 板块 5 & 6 -->
+  <h2 id="sec5">板块 5：FAQ（全部 6 条可见问答）</h2>
+
+  <div class="copy before-box">
+    <div class="lbl">Optimization Before（现网原有 6 条可见 FAQ）</div>
+    <p>
+      1. What qualifies for tax credits?（泛写符合联邦要求）<br>
+      2. How much can I save with tax credits?（写可申领最高 30% 联邦税抵）<br>
+      3. What is the SEER rating, and why is it important?（写旧标准 16 SEER）<br>
+      4. How do I know if my air conditioner qualifies?（写核对 minimum SEER）<br>
+      5. Are there installation requirements for tax credits?（写必须持证安装，DIY 可能失去资格）<br>
+      6. Can I combine state rebates with federal tax credits?（按 2026 仍有联邦税抵回答）
+    </p>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 5：6 条可见 FAQ · 纯英文一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="html">复制富文本</button>
+        <button type="button" class="copy-btn btn-sec" data-copy-mode="html-source">复制 HTML 源码</button>
+      </div>
+    </div>
+    <div class="copy-body">
+<h3>1. Is the federal mini split tax credit still available in 2026?</h3>
+<p>No. Under federal law enacted in July 2025, the Section 25C Energy Efficient Home Improvement Credit expired for systems placed in service after December 31, 2025. Qualifying systems placed in service during 2025 can still be claimed on 2025 tax returns via IRS Form 5695, while 2026 purchases rely on state and local utility programs.</p>
+<h3>2. What is the difference between HEAR and HOMES rebates in 2026?</h3>
+<p><b>HEAR</b> (Home Electrification and Appliance Rebates) helps income-eligible households pay for qualifying electric heat pumps and related upgrades, while <b>HOMES</b> (Home Efficiency Rebates) evaluates measured or modeled whole-home energy savings from a broader retrofit project. Open your state energy office portal first to see active funding, exact dollar caps, and contractor rules.</p>
+<h3>3. What are SEER2 and HSPF2 ratings, and why do they matter for rebates?</h3>
+<p>SEER2 measures seasonal cooling efficiency and HSPF2 measures seasonal heating efficiency under current U.S. testing standards (replacing older SEER and HSPF labels). Rebate programs publish their own minimum SEER2/HSPF2 cutoffs and match systems by AHRI certificate number.</p>
+<h3>4. How do I find my DELLA AHRI number or QMID code?</h3>
+<p>Record the exact indoor and outdoor model numbers from the product page or unit nameplate, then match that pair on your program’s eligible list. Need an official AHRI certificate PDF or DELLA’s four-character QMID code for a 2025 Form 5695 filing? Submit a request at the <a href="https://support.dellahome.com" target="_blank" rel="noopener">DELLA Help Center</a>.</p>
+<h3>5. Does a DIY installation qualify for state or utility rebates?</h3>
+<p>Many electric utilities and state HOMES/HEAR programs require installation by a licensed or program-participating contractor and pre-installation approval before you buy. Read your local program’s contractor rules before ordering equipment for a DIY install.</p>
+<h3>6. Can I combine HOMES, HEAR, and local electric utility rebates?</h3>
+<p>Under DOE rules, you <b>cannot combine both federal HOMES and HEAR rebates for the exact same upgrade</b>. Whether a state rebate can stack with a separate local electric utility rebate depends on your state and utility program rules, and combined incentives cannot exceed total project cost.</p>
+    </div>
+  </div>
+
+  <!-- 板块 6 -->
+  <h2 id="sec6">板块 6：Explore Energy-Efficient AC Solutions（底部结尾段）</h2>
+
+  <div class="copy before-box">
+    <div class="lbl">Optimization Before（现网原有结尾段）</div>
+    <p>As you learn about the benefits of tax credits, take a moment to explore our selection of ENERGY STAR® certified air conditioners. From ductless mini splits to heat pumps, our products are designed to maximize comfort while helping you save on energy bills and qualify for available tax incentives. If you have any questions about which systems are eligible or need guidance finding the right fit for your home, our team is here to assist. Feel free to reach out anytime for personalized advice and support.</p>
+  </div>
+
+  <div class="copy after-box">
+    <div class="copy-head">
+      <div class="lbl">Optimization After（板块 6：底部 Explore 结尾段 · 纯英文一键复制）</div>
+      <div class="copy-actions">
+        <button type="button" class="copy-btn" data-copy-mode="html">复制富文本</button>
+        <button type="button" class="copy-btn btn-sec" data-copy-mode="html-source">复制 HTML 源码</button>
+      </div>
+    </div>
+    <div class="copy-body">
+<p>Start by checking local programs in our <a href="https://dellahome.com/pages/us-rebate-center">DELLA US Rebate Center</a>, browse <a href="https://dellahome.com/collections/single-zone-energy-star-rebates">ENERGY STAR® Certified Mini Splits</a>, or contact the <a href="https://support.dellahome.com" target="_blank" rel="noopener">DELLA Help Center</a> for your system’s AHRI certificate or 2025 QMID code.</p>
+    </div>
+  </div>
+
+  <div class="why"><b>为什么这么改：</b>原 6 条 FAQ 中有 5 条基于失效的 30% 联邦税抵或淘汰的 <code>16 SEER</code> 标准。逐条升级为 2026 准确口径，并厘清「返现安装要求 ≠ DELLA 官方保修条件」，同时修复结尾旧词面。</div>
+
+  <!-- PageFly 清理与验收 -->
+  <h2 id="qa">PageFly 隐藏旧块清理与上线前验收单</h2>
+
+  <div class="warn-box">
+    <b>额外 PageFly 清理提示（必做）：</b>该页源码中还藏着 <b>3 个被设为全端隐藏（<code>pf-lg-hide pf-hide</code>）的旧区块</b>（<code>Maximizing Savings...</code>、<code>What is ENERGY STAR®?</code> 及旧 SKU 表），务必在 PageFly 图层树中彻底删除，避免爬虫继续读取过期的 2032 / 30% 文本。
+  </div>
+
+  <div class="checklist">
+    <label><input type="checkbox"> <span>Shopify SEO 栏已更新 Title 与 Meta Description（板块 1A-1 / 1A-2）</span></label>
+    <label><input type="checkbox"> <span>顶部 <code>Tax Credits</code> 已从 H3 改为 H1，并替换为 <code>Mini Split Tax Credits &amp; 2026 Rebates</code>（全页仅 1 个 H1）</span></label>
+    <label><input type="checkbox"> <span>板块 1C–6 已全部逐块替换，页面可见文本中不再出现 “2032”、“up to 30%”、“16 SEER” 等过期口径</span></label>
+    <label><input type="checkbox"> <span>PageFly 图层树中已彻底删除 3 个全端隐藏旧块（<code>pf-lg-hide pf-hide</code>）</span></label>
+    <label><input type="checkbox"> <span>发布后前台抽检所有站内外链接均可正常打开（IRS Form 5695、DOE 目录、US Rebate Center、ENERGY STAR 集合页、DELLA Help Center）</span></label>
+  </div>
+</main>
+</div>
+
+<script>
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.copy-btn');
+  if(!btn) return;
+  var box = btn.closest('.copy');
+  var target = box ? box.querySelector('.copy-body') : null;
+  if(!target) return;
+
+  var mode = btn.getAttribute('data-copy-mode') || 'text';
+  var rawHtml = target.innerHTML.trim();
+  var plainText = (target.innerText || target.textContent || '').trim();
+  var orig = btn.getAttribute('data-label') || btn.textContent;
+  btn.setAttribute('data-label', orig);
+
+  function setStatus(label, cls, ms){
+    btn.classList.remove('copied', 'copy-warn', 'copy-err');
+    btn.textContent = label;
+    if(cls) btn.classList.add(cls);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.textContent = orig;
+      btn.classList.remove('copied', 'copy-warn', 'copy-err');
+    }, ms || 1800);
+  }
+
+  function execCopyText(str){
+    var ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy') === true; } catch(_) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyPlain(str, warnIfFallback){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(str).then(function(){
+        if(warnIfFallback){
+          setStatus('仅复制纯文本（表格/链接请点复制 HTML 源码）', 'copy-warn', 3200);
+        } else {
+          setStatus('已复制', 'copied', 1600);
+        }
+      }).catch(function(){
+        if(execCopyText(str)){
+          setStatus(warnIfFallback ? '仅复制纯文本（请用复制 HTML 源码）' : '已复制', warnIfFallback ? 'copy-warn' : 'copied', warnIfFallback ? 3200 : 1600);
+        } else {
+          setStatus('复制失败，请手动选中复制', 'copy-err', 2600);
+        }
+      });
+    } else {
+      if(execCopyText(str)){
+        setStatus(warnIfFallback ? '仅复制纯文本（请用复制 HTML 源码）' : '已复制', warnIfFallback ? 'copy-warn' : 'copied', warnIfFallback ? 3200 : 1600);
+      } else {
+        setStatus('复制失败，请手动选中复制', 'copy-err', 2600);
+      }
+    }
+  }
+
+  if(mode === 'html-source'){
+    copyPlain(rawHtml, false);
+    return;
+  }
+
+  if(mode === 'text'){
+    copyPlain(plainText, false);
+    return;
+  }
+
+  if(mode === 'html'){
+    if(navigator.clipboard && window.ClipboardItem){
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([rawHtml], {type: 'text/html'}),
+          'text/plain': new Blob([plainText], {type: 'text/plain'})
+        });
+        navigator.clipboard.write([item]).then(function(){
+          setStatus('已复制富文本', 'copied', 1600);
+        }).catch(function(){
+          copyPlain(plainText, true);
+        });
+      } catch(_) {
+        copyPlain(plainText, true);
+      }
+    } else {
+      copyPlain(plainText, true);
+    }
+  }
+});
+</script>
+</body>
+</html>
