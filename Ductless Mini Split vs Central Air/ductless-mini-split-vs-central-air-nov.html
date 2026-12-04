@@ -900,7 +900,12 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;color:var(--navy-900)}
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior = reduce ? 'auto' : 'smooth';
-  window.dellaTrack = (event, data = {}) => { if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...data }); };
+  /* dellahome.com loads gtag in the page with config G-YZXTKTMN5V in the 'pagefly' group, so events must name it in send_to.
+     Without gtag (local preview) the event goes to dataLayer only. */
+  window.dellaTrack = window.dellaTrack || ((event, data = {}) => {
+    if (typeof window.gtag === 'function') window.gtag('event', event, { ...data, send_to: 'G-YZXTKTMN5V' });
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...data });
+  });
   window.dellaScrollTo = el => el && el.scrollIntoView({ behavior, block: 'start' });
 
   /* dellahome.com has a sticky site header: expose its height as --hdr so the sub-nav and anchor jumps sit below it */

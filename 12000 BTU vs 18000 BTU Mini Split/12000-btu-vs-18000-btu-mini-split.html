@@ -634,9 +634,9 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;color:var(--navy-900)}
           <a class="link-arrow collection-link" href="https://dellahome.com/collections/12000-btu-mini-split">Shop all 12K mini splits <svg><use href="#i-arrow"/></svg></a>
         </div>
         <div class="p-grid">
-          <article class="p-card" data-product-handle="optima-series-12000-btu-seer2-24-ultra-heat-mini-split-ac-up-to-550-sq-ft" data-series="Optima CloudAir" data-btu="12k">
+          <article class="p-card" data-product-handle="della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft" data-series="Optima CloudAir" data-btu="12k">
             <p class="p-label">Ultra heat</p>
-            <a class="p-media" href="https://dellahome.com/products/optima-series-12000-btu-seer2-24-ultra-heat-mini-split-ac-up-to-550-sq-ft" aria-label="View Optima CloudAir 12,000 BTU product"><img src="assets/optima-cloudair-12k-white.png" alt="DELLA Optima CloudAir 12,000 BTU system" width="1254" height="1254" loading="lazy"></a>
+            <a class="p-media" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft" aria-label="View Optima CloudAir 12,000 BTU product"><img src="assets/optima-cloudair-12k-white.png" alt="DELLA Optima CloudAir 12,000 BTU system" width="1254" height="1254" loading="lazy"></a>
             <div class="p-body">
               <h3 class="p-title">Optima CloudAir</h3>
               <p class="p-cap">12,000 BTU</p>
@@ -644,7 +644,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;color:var(--navy-900)}
               <p class="p-note">Base price excludes line set. Select length on product page.</p>
               <details class="p-name"><summary>Full model name</summary><p class="p-full">DELLA Optima CloudAir Series 12000 BTU 24 SEER2 Ultra Heat Mini Split AC - Up to 550 Sq.Ft.</p></details>
               <div class="p-foot"><span class="p-price">From $894.96</span><span class="p-stock">In stock</span></div>
-              <a class="btn btn-navy product-link" href="https://dellahome.com/products/optima-series-12000-btu-seer2-24-ultra-heat-mini-split-ac-up-to-550-sq-ft" aria-label="View Optima CloudAir 12,000 BTU product">View Product</a>
+              <a class="btn btn-navy product-link" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft" aria-label="View Optima CloudAir 12,000 BTU product">View Product</a>
             </div>
           </article>
           <article class="p-card" data-product-handle="vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft" data-series="Vario" data-btu="12k">
@@ -843,7 +843,12 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;color:var(--navy-900)}
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior = reduce ? 'auto' : 'smooth';
-  window.dellaTrack = (event, data = {}) => { if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...data }); };
+  /* dellahome.com loads gtag in the page with config G-YZXTKTMN5V in the 'pagefly' group, so events must name it in send_to.
+     Without gtag (local preview) the event goes to dataLayer only. */
+  window.dellaTrack = window.dellaTrack || ((event, data = {}) => {
+    if (typeof window.gtag === 'function') window.gtag('event', event, { ...data, send_to: 'G-YZXTKTMN5V' });
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...data });
+  });
   window.dellaScrollTo = el => el && el.scrollIntoView({ behavior, block: 'start' });
 
   /* dellahome.com has a sticky site header: expose its height as --hdr so the sub-nav and anchor jumps sit below it */

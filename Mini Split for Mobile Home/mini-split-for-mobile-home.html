@@ -445,6 +445,41 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;color:var(--navy-900)}
 html.js .needs-js{display:flex}
 html.js .zone-sidebar.needs-js{display:block}
 
+/* hero: shorter than the system default so the fit picker below it is in the first screen */
+@media (min-width:641px){.mh-page .hero{height:clamp(340px,26vw,420px)}}
+.mh-page .hero-media img{object-position:65% 10%}
+.mh-page .hero h1{font-size:clamp(46px,4.4vw,66px);margin-bottom:18px}
+
+/* fit: two questions -> one matching system, taken from the shelf card below (same data, same live price) */
+.fit{padding-top:40px}
+.fit-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);overflow:hidden;border-radius:var(--r-lg);background:var(--white);box-shadow:0 0 0 1px var(--line),var(--shadow-soft)}
+.fit-form{display:flex;flex-direction:column;gap:22px;padding:32px 36px}
+.fit-title{font-size:30px;line-height:1.15;letter-spacing:-.5px}
+.fit-q{margin:0;padding:0;border:0;min-width:0}
+.fit-q legend{margin-bottom:10px;padding:0;color:var(--ink-600);font-size:15px;font-weight:500}
+.fit-opts{display:flex;flex-wrap:wrap;gap:8px}
+.fit-opts input{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%)}
+.fit-opts label{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:var(--pill);background:var(--sand-100);box-shadow:inset 0 0 0 1px var(--sand-200);color:var(--ink-700);font-size:15.5px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.fit-opts label:hover{box-shadow:inset 0 0 0 1px var(--navy-800)}
+.fit-opts input:checked + label{background:var(--navy-800);box-shadow:inset 0 0 0 1px var(--navy-800);color:var(--white)}
+.fit-opts input:focus-visible + label{outline:2px solid var(--blue-500);outline-offset:2px}
+.fit-q[hidden]{display:none}
+.fit-result{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;padding:32px 36px;border-left:1px solid var(--line);background:var(--cream-50)}
+.fit-media{margin:0;aspect-ratio:1/1;background:var(--white);border-radius:var(--r-md);overflow:hidden}
+.fit-media img{width:100%;height:100%;object-fit:contain}
+.fit-body{display:flex;flex-direction:column;min-width:0}
+.fit-label{color:var(--navy-800);font-size:13px;font-weight:600;letter-spacing:.2px}
+.fit-name{margin-top:6px;font-size:28px;line-height:1.15;letter-spacing:-.4px}
+.fit-cap{margin-top:4px;color:var(--ink-600);font-size:15px}
+.fit-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
+.fit-price{font:700 28px/1.1 var(--serif);letter-spacing:-.3px}
+.fit-foot .btn{min-height:48px;padding:0 26px}
+.fit-more{align-self:flex-start;margin-top:14px;min-height:32px;font-size:15px}
+.fit-more > span{white-space:nowrap}
+.js .fit-result.is-swap .fit-body,.js .fit-result.is-swap .fit-media img{animation:fitIn var(--t-mid) var(--ease)}
+@keyframes fitIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .fit-result.is-swap .fit-body,.js .fit-result.is-swap .fit-media img{animation:none}}
+
 /* why: navy feature with four icon points */
 .why .feature-copy h2{margin-bottom:28px}
 .why-points{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.16)}
@@ -483,6 +518,11 @@ html.js .zone-sidebar.needs-js{display:block}
 .plan-body{padding:14px 30px 30px}
 .plan-body h4{margin:0 0 8px;font:500 24px/1.2 var(--serif);letter-spacing:-.3px;color:var(--navy-900)}
 .plan-body p{color:var(--ink-600);font-size:16.5px;line-height:1.6}
+.plan-card{display:flex;flex-direction:column}
+.plan-body{display:flex;flex-direction:column;flex:1}
+.plan-body .kv{margin:20px 0 24px}
+.plan-body .kv dd{font-size:19px}
+.plan-body .btn{align-self:flex-start;margin-top:auto}
 
 /* systems: zone menu + product grid (same grammar as the Whole House page) */
 html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
@@ -502,6 +542,13 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
 .shop .p-full{overflow-wrap:anywhere}
 .shop .p-specs dd{max-width:68%}
 .shop-links{display:flex;justify-content:center;margin-top:40px}
+/* accessories: same product card as the shelf, three across (swipe rail on phones) */
+.acc{margin-top:80px}
+.acc-title{margin-bottom:28px}
+.acc-grid{--cols:3}
+.acc-grid .p-media{border-radius:var(--r-sm);background:#f1ece6}
+.acc-grid .p-media img{object-fit:cover}
+.acc-unit{color:var(--ink-600);font-size:13px}
 
 /* installation: steps + image swap */
 .install .split{align-items:start}
@@ -516,6 +563,8 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
   .layout-copy h3{font-size:27px}
 }
 @media (max-width:1100px){
+  .fit-panel{grid-template-columns:1fr}
+  .fit-result{border-left:0;border-top:1px solid var(--line)}
   .mh-page .hero::after{background:linear-gradient(90deg,rgba(255,252,246,.96) 0%,rgba(255,252,246,.9) 46%,rgba(255,252,246,0) 78%)}
   html.js .shop-layout{grid-template-columns:216px minmax(0,1fr);gap:28px}
   .zone-sidebar .zone-list label small{white-space:normal}
@@ -534,7 +583,20 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
   .plan-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .hero-media img{object-position:50% 30%}
+  .mh-page .hero-media{aspect-ratio:3/2}
+  .hero-media img,.mh-page .hero-media img{object-position:50% 38%}
+  .fit{padding-top:28px}
+  .fit-form{gap:18px;padding:22px 18px}
+  .fit-title{font-size:24px}
+  .fit-opts{display:grid;grid-template-columns:1fr 1fr}
+  .fit-opts label{justify-content:center;min-height:48px;padding:0 10px;font-size:15px;white-space:normal;text-align:center;line-height:1.25}
+  .fit-result{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:20px 18px}
+  .fit-name{font-size:23px}
+  .fit-cap{font-size:14px}
+  .fit-foot{margin-top:12px}
+  .fit-price{font-size:24px}
+  .fit-foot .btn{flex:1 1 100%;width:100%}
+  .fit-more{margin-top:10px}
   .why-points li{grid-template-columns:38px 1fr;gap:14px;padding:16px 0}
   .why-points .ic{width:38px;height:38px}
   .why-points strong{font-size:19px}
@@ -548,9 +610,12 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
   .plan-art{padding:22px 20px 6px}
   .plan-body{padding:10px 20px 24px}
   .plan-body h4{font-size:21px}
+  .plan-body .btn{align-self:stretch}
   .zone-list{flex-wrap:nowrap;margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter)}
   .show-count{margin:-4px 0 12px}
   .shop-links{margin-top:20px}
+  .acc{margin-top:56px}
+  .acc-title{margin-bottom:18px}
   .install-lead{font-size:17px;margin-bottom:24px}
   .install .btn-navy{width:100%}
 }
@@ -593,8 +658,8 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
     </picture>
     <div class="container">
       <div class="hero-copy">
-        <h1 id="heroTitle" class="reveal">Mini Splits for<br>Mobile Homes</h1>
-        <p class="hero-sub reveal" data-d="1">Heat and cool single-wide or double-wide spaces efficiently—without relying on leaky underbelly ducts or loud window units.</p>
+        <h1 id="heroTitle">Mini Splits for<br>Mobile Homes</h1>
+        <p class="hero-sub">Heat and cool single-wide or double-wide spaces efficiently—without relying on leaky underbelly ducts or loud window units.</p>
       </div>
     </div>
   </section>
@@ -612,24 +677,52 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
     </div>
   </nav>
 
-  <section class="sec why" id="why" aria-labelledby="whyTitle">
+  <section class="sec fit" id="fit" aria-labelledby="fitTitle">
     <div class="container">
-      <div class="feature reveal">
-        <div class="feature-media">
-          <img src="assets/v5/why-1920.webp" srcset="assets/v5/why-1920.webp 1920w, assets/v5/why.webp 3072w" sizes="(max-width: 1100px) 100vw, 650px" alt="Double-wide primary bedroom under a low-slope ceiling with a DELLA wall-mounted mini split above the bed wall" width="3072" height="2048" loading="lazy">
-        </div>
-        <div class="feature-copy">
-          <h2 class="h2" id="whyTitle">Built for <span class="nw">Single-Wide</span> and <span class="nw">Double-Wide</span> Homes</h2>
-          <ul class="why-points">
-            <li><span class="ic" aria-hidden="true"><svg><use href="#i-home"/></svg></span><div><strong>Bypass Underbelly Ducts</strong><span>Stop losing conditioned air below the floor.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg><use href="#i-fan"/></svg></span><div><strong>Closed-Door Control</strong><span>Independent comfort in living areas and bedrooms.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg><use href="#i-snow"/></svg></span><div><strong>Year-Round Heat Pumps</strong><span>Efficient cooling plus cold-weather heating options.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span><div><strong>1-Zone to 4-Zone Fit</strong><span>Wall-mounted systems from 115V single rooms to 230V double-wides.</span></div></li>
-          </ul>
-        </div>
+      <div class="fit-panel">
+        <form class="fit-form" id="fitForm" aria-labelledby="fitTitle">
+          <h2 class="fit-title" id="fitTitle">Match a System to Your Rooms</h2>
+          <fieldset class="fit-q">
+            <legend>Rooms to heat and cool</legend>
+            <div class="fit-opts">
+              <input type="radio" name="fit-rooms" id="fit-r1" value="1"><label for="fit-r1">1 open area</label>
+              <input type="radio" name="fit-rooms" id="fit-r2" value="2"><label for="fit-r2">Living + 1 bed</label>
+              <input type="radio" name="fit-rooms" id="fit-r3" value="3" checked><label for="fit-r3">Living + 2 beds</label>
+              <input type="radio" name="fit-rooms" id="fit-r4" value="4"><label for="fit-r4">Living + 3 beds</label>
+            </div>
+          </fieldset>
+          <fieldset class="fit-q">
+            <legend>Winters</legend>
+            <div class="fit-opts">
+              <input type="radio" name="fit-winter" id="fit-w-mild" value="mild" checked><label for="fit-w-mild">Mild to moderate</label>
+              <input type="radio" name="fit-winter" id="fit-w-cold" value="cold"><label for="fit-w-cold">Cold (Ultra Heat)</label>
+            </div>
+          </fieldset>
+          <fieldset class="fit-q" id="fitCircuit" hidden>
+            <legend>Circuit</legend>
+            <div class="fit-opts">
+              <input type="radio" name="fit-circuit" id="fit-c-115" value="115" checked><label for="fit-c-115">115V</label>
+              <input type="radio" name="fit-circuit" id="fit-c-230" value="230"><label for="fit-c-230">230V</label>
+            </div>
+          </fieldset>
+        </form>
+        <article class="fit-result" id="fitResult" aria-live="polite" aria-labelledby="fitName">
+          <figure class="fit-media"><img id="fitImg" src="assets/products/Z3-02.webp" alt="DELLA Vario Series 28000 BTU Tri-Zone Mini Split AC (9K+9K+12k) - Up to 1350 Sq.Ft." width="903" height="968"></figure>
+          <div class="fit-body">
+            <p class="fit-label" id="fitLabel">3-Zone · Living + 2 Bedrooms</p>
+            <h3 class="fit-name" id="fitName">Vario</h3>
+            <p class="fit-cap" id="fitCap"><span class="nw">28,000 BTU Outdoor</span> · <span class="nw">3-Zone</span> · <span class="nw">9K + 9K + 12K</span> · <span class="nw">20 SEER2</span> · <span class="nw">230V</span></p>
+            <div class="fit-foot">
+              <span class="fit-price" id="fitPrice">$2,484.96</span>
+              <a class="btn btn-navy" id="fitView" href="https://dellahome.com/products/vario-series-28000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft" target="_blank" rel="noopener">View Product <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <a class="link-arrow fit-more" id="fitMore" href="#systems"><span>Compare all <span id="fitZoneName">3-Zone</span> systems</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
+
 
   <section class="sec layouts" id="layouts" aria-labelledby="layoutTitle">
     <div class="container">
@@ -692,6 +785,13 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
             <div class="plan-body">
               <h4>One Multi-Zone Condenser</h4>
               <p>Uses one outdoor ground pad and typically one 230V supply circuit—check line-set distance if opposite-end bedrooms are far apart.</p>
+              <dl class="kv">
+                <div><dt>Outdoor units</dt><dd>1</dd></div>
+                <div><dt>Ground pads</dt><dd>1</dd></div>
+                <div><dt>Circuit</dt><dd>One 230V</dd></div>
+                <div><dt>2-Zone from</dt><dd data-from="2">$1,739.96</dd></div>
+              </dl>
+              <button class="btn btn-navy" type="button" data-select-zone="2" data-source="plan_one_multi">See 2-Zone Systems <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
           <article class="plan-card reveal" data-d="1">
@@ -702,6 +802,13 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
             <div class="plan-body">
               <h4>Two Single-Zone Units</h4>
               <p>Places condensers near each end of the home for shorter line sets and phased installation—requires two ground pads and two dedicated circuits.</p>
+              <dl class="kv">
+                <div><dt>Outdoor units</dt><dd>2</dd></div>
+                <div><dt>Ground pads</dt><dd>2</dd></div>
+                <div><dt>Circuits</dt><dd>Two, 115V or 230V</dd></div>
+                <div><dt>Single-Zone from</dt><dd><span data-from="1">$649.96</span> each</dd></div>
+              </dl>
+              <button class="btn btn-navy" type="button" data-select-zone="1" data-source="plan_two_single">See Single-Zone Systems <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
         </div>
@@ -722,9 +829,9 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
           <div class="zone-list" role="radiogroup" aria-label="Number of zones">
             <input type="radio" name="zone" id="zone-1" value="1">
             <label for="zone-1"><b>Single-Zone</b><small>1 Room · <span class="nw">From <span data-from="1">$649.96</span></span></small></label>
-            <input type="radio" name="zone" id="zone-2" value="2" checked>
+            <input type="radio" name="zone" id="zone-2" value="2">
             <label for="zone-2"><b>2 Zone</b><small>Living + 1 Bed · <span class="nw">From <span data-from="2">$1,739.96</span></span></small></label>
-            <input type="radio" name="zone" id="zone-3" value="3">
+            <input type="radio" name="zone" id="zone-3" value="3" checked>
             <label for="zone-3"><b>3 Zone</b><small>3 Rooms · <span class="nw">From <span data-from="3">$2,334.96</span></span></small></label>
             <input type="radio" name="zone" id="zone-4" value="4">
             <label for="zone-4"><b>4 Zone</b><small>Double-Wide · <span class="nw">From <span data-from="4">$3,179.96</span></span></small></label>
@@ -732,7 +839,7 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
         </aside>
 
         <div class="shop-main">
-          <p class="show-count needs-js" id="showCount" aria-live="polite">Showing 6 2-Zone systems · Wall-Mounted</p>
+          <p class="show-count needs-js" id="showCount" aria-live="polite">Showing 3 3-Zone systems · Wall-Mounted</p>
 
           <div class="p-grid" id="productGrid">
 <article class="p-card" data-key="SZ-01" data-zones="1" data-product-handle="della-motto-series-9100-btu-20-5-seer2-mini-split-heat-pump-ac-up-to-400-sq-ft" data-series="Motto">
@@ -779,7 +886,7 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
 <div class="p-foot"><span class="p-price">From $779.96</span><span class="p-stock">Available</span></div>
 <a class="btn btn-navy product-link" href="https://dellahome.com/products/della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft" target="_blank" rel="noopener" aria-label="View DELLA Serena CloudAir Series 12000 BTU 22 SEER2 Mini Split Heat Pump AC - Up to 550 Sq.Ft.">View Product</a>
 </div></article>
-<article class="p-card" data-key="SZ-05" data-zones="1" data-product-handle="optima-series-12000-btu-seer2-24-ultra-heat-mini-split-ac-up-to-550-sq-ft" data-series="Optima CloudAir">
+<article class="p-card" data-key="SZ-05" data-zones="1" data-product-handle="della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft" data-series="Optima CloudAir">
 <p class="p-label">1-Zone · Cold-Climate Ultra Heat</p>
 <div class="p-media"><img src="assets/products/SZ-05.webp" alt="DELLA Optima CloudAir Series 12000 BTU 24 SEER2 Ultra Heat Mini Split AC - Up to 550 Sq.Ft." width="1200" height="1162" loading="lazy"></div>
 <div class="p-body">
@@ -788,7 +895,7 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
 <dl class="p-specs"><div><dt>Room guide</dt><dd>Open area up to 550 sq. ft.</dd></div><div><dt>Efficiency</dt><dd>24 SEER2</dd></div><div><dt>Voltage</dt><dd>230V · Ultra Heat</dd></div></dl>
 <details class="p-name"><summary>Full model name</summary><p class="p-full">DELLA Optima CloudAir Series 12000 BTU 24 SEER2 Ultra Heat Mini Split AC - Up to 550 Sq.Ft.</p></details>
 <div class="p-foot"><span class="p-price">From $894.96</span><span class="p-stock">Available</span></div>
-<a class="btn btn-navy product-link" href="https://dellahome.com/products/optima-series-12000-btu-seer2-24-ultra-heat-mini-split-ac-up-to-550-sq-ft" target="_blank" rel="noopener" aria-label="View DELLA Optima CloudAir Series 12000 BTU 24 SEER2 Ultra Heat Mini Split AC - Up to 550 Sq.Ft.">View Product</a>
+<a class="btn btn-navy product-link" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft" target="_blank" rel="noopener" aria-label="View DELLA Optima CloudAir Series 12000 BTU 24 SEER2 Ultra Heat Mini Split AC - Up to 550 Sq.Ft.">View Product</a>
 </div></article>
 <article class="p-card" data-key="SZ-06" data-zones="1" data-product-handle="vario-series-18000-btu-seer2-21-mini-split-heat-pump-ac-up-to-1000-sq-ft" data-series="Vario">
 <p class="p-label">1-Zone · Larger Open Living</p>
@@ -940,6 +1047,42 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
           </div>
         </div>
       </div>
+
+      <div class="acc" id="accessories">
+        <h3 class="h3 acc-title">Add for a <span class="nw">Mobile-Home</span> Install</h3>
+        <div class="p-grid acc-grid">
+<article class="p-card" data-product-handle="della-mini-split-line-set" data-acc="line-set">
+<p class="p-label">Longer Pipe Runs</p>
+<div class="p-media"><img src="assets/products/ACC-line-set.webp" alt="DELLA Mini Split Line Set, insulated copper coil with pre-flared ends" width="1200" height="1200" loading="lazy"></div>
+<div class="p-body">
+<h4 class="p-title">Mini Split Line Set</h4>
+<p class="p-cap">10, 16, 25, 33 or 50 ft</p>
+<dl class="p-specs"><div><dt>Ends</dt><dd>Pre-flared with nuts</dd></div><div><dt>Pipe sizes</dt><dd>Match your system</dd></div></dl>
+<div class="p-foot"><span class="p-price">From $139.96</span><span class="p-stock">Available</span></div>
+<a class="btn btn-navy product-link" href="https://dellahome.com/products/della-mini-split-line-set" target="_blank" rel="noopener" aria-label="View DELLA Mini Split Line Set">View Product</a>
+</div></article>
+<article class="p-card" data-product-handle="della-mini-split-line-set-cover" data-acc="line-set-cover">
+<p class="p-label">Along the Siding</p>
+<div class="p-media"><img src="assets/products/ACC-line-set-cover.webp" alt="DELLA Mini Split Line Set Cover, white PVC channel sections with elbows and wall inlet" width="1200" height="1200" loading="lazy"></div>
+<div class="p-body">
+<h4 class="p-title">Line Set Cover</h4>
+<p class="p-cap">3" or 4" wide · 7.5 or 11 ft</p>
+<dl class="p-specs"><div><dt>Material</dt><dd>White PVC, snap-on</dd></div><div><dt>Finish</dt><dd>Cut to fit, paintable</dd></div></dl>
+<div class="p-foot"><span class="p-price">From $44.96</span><span class="p-stock">Available</span></div>
+<a class="btn btn-navy product-link" href="https://dellahome.com/products/della-mini-split-line-set-cover" target="_blank" rel="noopener" aria-label="View DELLA Mini Split Line Set Cover">View Product</a>
+</div></article>
+<article class="p-card" data-acc="rental-kit">
+<p class="p-label">Experienced DIY</p>
+<div class="p-media"><img src="assets/products/ACC-rental-kit.webp" alt="DELLA Rental Install Kit with vacuum pump, micron gauge, hoses, valve core tools and torque wrench" width="1200" height="1200" loading="lazy"></div>
+<div class="p-body">
+<h4 class="p-title">Rental Install Kit</h4>
+<p class="p-cap">Vacuum pump, micron gauge, torque wrench</p>
+<dl class="p-specs"><div><dt>7-day rental</dt><dd>$100</dd></div><div><dt>15-day rental</dt><dd>$150</dd></div><div><dt>Deposit</dt><dd>$300, refundable</dd></div></dl>
+<div class="p-foot"><span class="p-price">From $100</span><span class="acc-unit">rental + deposit</span></div>
+<a class="btn btn-navy product-link" href="https://dellahome.com/products/della-diy-install-kit-rental-for-air-conditioners-hvac" target="_blank" rel="noopener" aria-label="View DELLA Rental Install Kit">View Product</a>
+</div></article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -972,6 +1115,24 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
             </li>
           </ol>
           <a class="btn btn-navy" id="installerCta" href="https://dellahome.com/pages/find-a-installer" target="_blank" rel="noopener">Find a Partner Installer <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec why" id="why" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="feature reveal">
+        <div class="feature-media">
+          <img src="assets/v5/why-1920.webp" srcset="assets/v5/why-1920.webp 1920w, assets/v5/why.webp 3072w" sizes="(max-width: 1100px) 100vw, 650px" alt="Double-wide primary bedroom under a low-slope ceiling with a DELLA wall-mounted mini split above the bed wall" width="3072" height="2048" loading="lazy">
+        </div>
+        <div class="feature-copy">
+          <h2 class="h2" id="whyTitle">Built for <span class="nw">Single-Wide</span> and <span class="nw">Double-Wide</span> Homes</h2>
+          <ul class="why-points">
+            <li><span class="ic" aria-hidden="true"><svg><use href="#i-home"/></svg></span><div><strong>Bypass Underbelly Ducts</strong><span>Stop losing conditioned air below the floor.</span></div></li>
+            <li><span class="ic" aria-hidden="true"><svg><use href="#i-fan"/></svg></span><div><strong>Closed-Door Control</strong><span>Independent comfort in living areas and bedrooms.</span></div></li>
+            <li><span class="ic" aria-hidden="true"><svg><use href="#i-snow"/></svg></span><div><strong>Year-Round Heat Pumps</strong><span>Efficient cooling plus cold-weather heating options.</span></div></li>
+            <li><span class="ic" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span><div><strong>1-Zone to 4-Zone Fit</strong><span>Wall-mounted systems from 115V single rooms to 230V double-wides.</span></div></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1120,7 +1281,12 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior = reduce ? 'auto' : 'smooth';
-  window.dellaTrack = (event, data = {}) => { if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...data }); };
+  /* dellahome.com loads gtag in the page with config G-YZXTKTMN5V in the 'pagefly' group, so events must name it in send_to.
+     Without gtag (local preview) the event goes to dataLayer only. */
+  window.dellaTrack = window.dellaTrack || ((event, data = {}) => {
+    if (typeof window.gtag === 'function') window.gtag('event', event, { ...data, send_to: 'G-YZXTKTMN5V' });
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...data });
+  });
   window.dellaScrollTo = el => el && el.scrollIntoView({ behavior, block: 'start' });
 
   /* dellahome.com has a sticky site header: expose its height as --hdr so the sub-nav and anchor jumps sit below it */
@@ -1305,7 +1471,7 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
 
   function currentZone() {
     for (var i = 0; i < zoneInputs.length; i++) { if (zoneInputs[i].checked) { return zoneInputs[i].value; } }
-    return '2';
+    return '3';
   }
   function apply() {
     var zone = currentZone();
@@ -1321,15 +1487,95 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
     if (!input) { return; }
     input.checked = true;
     apply();
+    fitFollowZone(zone);
   }
+
+  /* fit picker (first screen): rooms + winters (+ circuit for one open area) -> one shelf card.
+     Rooms = zone count, so the picker and the shelf always show the same zone. */
+  var fitForm = document.getElementById('fitForm');
+  var FIT = { '1': { mild115: 'SZ-02', mild230: 'SZ-03', cold: 'SZ-05' }, '2': { mild: 'Z2-03', cold: 'Z2-05' }, '3': { mild: 'Z3-02', cold: 'Z3-03' }, '4': { mild: 'Z4-02', cold: 'Z4-03' } };
+  function fitVal(name) { var el = fitForm && fitForm.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function inStock(card) { var s = card && card.querySelector('.p-stock'); return !!card && !(s && s.classList.contains('is-out')); }
+  function fitCard() {
+    var rooms = fitVal('fit-rooms') || '3', winter = fitVal('fit-winter') || 'mild', circuit = fitVal('fit-circuit') || '115';
+    var map = FIT[rooms] || FIT['3'];
+    var key = winter === 'cold' ? map.cold : (map.mild || map['mild' + circuit]);
+    var card = grid.querySelector('.p-card[data-key="' + key + '"]');
+    if (inStock(card)) { return card; }
+    /* sold out: cheapest in-stock system with the same zone count */
+    var alts = cards.filter(function (c) { return c.dataset.zones === rooms && inStock(c); });
+    alts.sort(function (a, b) { return (priceOf(a) || 1e9) - (priceOf(b) || 1e9); });
+    return alts[0] || card;
+  }
+  var fitEls = {};
+  ['fitResult', 'fitImg', 'fitLabel', 'fitName', 'fitCap', 'fitPrice', 'fitView', 'fitMore', 'fitZoneName', 'fitCircuit'].forEach(function (id) { fitEls[id] = document.getElementById(id); });
+  var fitShown = null;
+  function fitCircuitOn() { return fitVal('fit-rooms') === '1' && fitVal('fit-winter') !== 'cold'; }
+  function fitParams() { return { rooms: fitVal('fit-rooms'), winter: fitVal('fit-winter'), circuit: fitCircuitOn() ? fitVal('fit-circuit') : '', product_handle: fitShown ? fitShown.dataset.productHandle : '' }; }
+  function renderFit(animate) {
+    if (!fitForm) { return; }
+    fitEls.fitCircuit.hidden = !fitCircuitOn();
+    var card = fitCard();
+    if (!card) { return; }
+    var img = card.querySelector('.p-media img');
+    var specs = Array.prototype.map.call(card.querySelectorAll('.p-specs dd'), function (dd) { return dd.textContent.trim(); });
+    if (fitEls.fitImg.getAttribute('src') !== img.getAttribute('src')) {
+      fitEls.fitImg.src = img.getAttribute('src'); fitEls.fitImg.alt = img.alt;
+      fitEls.fitImg.setAttribute('width', img.getAttribute('width')); fitEls.fitImg.setAttribute('height', img.getAttribute('height'));
+    }
+    fitEls.fitLabel.textContent = card.querySelector('.p-label').textContent;
+    fitEls.fitName.textContent = card.querySelector('.p-title').textContent;
+    var parts = card.querySelector('.p-cap').textContent.split(' · ').concat(specs);
+    fitEls.fitCap.textContent = '';
+    parts.forEach(function (s, i) {
+      if (i) { fitEls.fitCap.appendChild(document.createTextNode(' · ')); }
+      var span = document.createElement('span'); span.className = 'nw'; span.textContent = s; fitEls.fitCap.appendChild(span);
+    });
+    fitEls.fitPrice.textContent = card.querySelector('.p-price').textContent;
+    fitEls.fitView.href = card.querySelector('.product-link').href;
+    fitEls.fitView.setAttribute('aria-label', card.querySelector('.product-link').getAttribute('aria-label'));
+    fitEls.fitZoneName.textContent = ZONES[card.dataset.zones].name;
+    if (animate && fitShown && fitShown !== card) {
+      fitEls.fitResult.classList.remove('is-swap'); void fitEls.fitResult.offsetWidth; fitEls.fitResult.classList.add('is-swap');
+    }
+    fitShown = card;
+  }
+  function fitFollowZone(zone) {
+    var r = document.getElementById('fit-r' + zone);
+    if (r && !r.checked) { r.checked = true; renderFit(true); }
+  }
+  if (fitForm) {
+    fitForm.addEventListener('submit', function (e) { e.preventDefault(); });
+    fitForm.addEventListener('change', function (e) {
+      if (e.target.name === 'fit-rooms') {
+        var input = document.getElementById('zone-' + e.target.value);
+        if (input) { input.checked = true; apply(); }
+      }
+      renderFit(true);
+      var p = fitParams(); p.changed = e.target.name.replace('fit-', '');
+      track('mobile_home_fit_change', p);
+    });
+    fitEls.fitView.addEventListener('click', function () {
+      var p = fitParams(); p.product_url = fitEls.fitView.href;
+      track('mobile_home_fit_product_view', p);
+    });
+    fitEls.fitMore.addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = document.getElementById('systems');
+      if (window.dellaScrollTo) { window.dellaScrollTo(target); } else { target.scrollIntoView({ behavior: behavior }); }
+      track('mobile_home_fit_compare', { zone: currentZone() });
+    });
+  }
+
   zoneInputs.forEach(function (input) {
     input.addEventListener('change', function () {
       apply();
+      fitFollowZone(input.value);
       track('mobile_home_zone_tab', { zone: input.value, source_module: 'systems_sidebar' });
     });
   });
 
-  /* ?zone=1|2|3|4 from ads pre-selects the shelf; anything else falls back to 2 */
+  /* ?zone=1|2|3|4 from ads pre-selects the shelf and the fit picker; anything else falls back to 2 */
   var params = new URLSearchParams(location.search);
   if (params.has('zone')) {
     var z = params.get('zone');
@@ -1342,6 +1588,7 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
   } else {
     apply();
   }
+  renderFit(false);
 
   /* layout card buttons: pick the zone, then scroll to the shelf */
   Array.prototype.forEach.call(document.querySelectorAll('[data-select-zone]'), function (btn) {
@@ -1390,9 +1637,12 @@ html.js .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:
     });
   }
   var syncTimer;
-  new MutationObserver(function () { clearTimeout(syncTimer); syncTimer = setTimeout(syncFrom, 150); })
+  new MutationObserver(function () { clearTimeout(syncTimer); syncTimer = setTimeout(function () { syncFrom(); renderFit(false); }, 150); })
     .observe(grid, { subtree: true, characterData: true, childList: true });
 
+  Array.prototype.forEach.call(document.querySelectorAll('.acc .product-link'), function (a) {
+    a.addEventListener('click', function () { track('mobile_home_accessory_view', { accessory: a.closest('.p-card').getAttribute('data-acc'), product_url: a.href }); });
+  });
   var installer = document.getElementById('installerCta');
   if (installer) { installer.addEventListener('click', function () { track('mobile_home_installer_click', { source_module: 'installation' }); }); }
 })();

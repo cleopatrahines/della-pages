@@ -9,7 +9,7 @@ Measured on dellahome.com: body **Inter Tight**, headings **Spectral** with nega
 
 ## Files
 - `_system/della-landing-v2.css` — the only place shared CSS lives. Pages hold a synced copy between `/* === DELLA SYSTEM v2 START` … `END === */` (marker names stay "v2").
-- `_system/della-landing-v2.js` — shared JS: reveal, sticky sub-nav with active pill, `.seg` tabs (`seg.dellaSet(key)`, `della:tab` event), phone swipe-rail dots, step accordion with image swap, mobile buy bar, live Shopify price/stock, `window.dellaTrack`, `window.dellaScrollTo`.
+- `_system/della-landing-v2.js` — shared JS: reveal, sticky sub-nav with active pill, `.seg` tabs (`seg.dellaSet(key)`, `della:tab` event), phone swipe-rail dots, step accordion with image swap, mobile buy bar, live Shopify price/stock, `window.dellaTrack` (gtag `send_to: 'G-YZXTKTMN5V'` on dellahome.com, else dataLayer), `window.dellaScrollTo`.
 - `_system/modules.html` — ICONS sprite and TRUST block (synced verbatim), plus HERO / SUBNAV / STEP ACCORDION / FAQ / CTA / BUY BAR templates.
 - `python _system/sync.py` — fills every page listed in it (`--check` reports stale pages).
 - `_system/tools/gen_della.py` — image generation. `_system/tools/qa.mjs` — screenshots + error/overflow check at 1440 and 390.
@@ -18,7 +18,7 @@ Measured on dellahome.com: body **Inter Tight**, headings **Spectral** with nega
 Each page must feel like its own scene, not the Bedroom page with new photos. Reusable: sub-nav, TRUST, FAQ, CTA, product cards, buy bar. Scene-specific: the images, and at least one **signature section** built around the scene from the page's existing content (e.g. annotated scene photo with numbered callouts kept off the unit, a cutaway, a before/after or conditions view). Vary layouts between pages too: don't reuse the same tile grid → feature → steps sequence everywhere.
 
 ## Page skeleton (in this order)
-1. **Hero** (template). Keep the page's H1 text exactly. **No eyebrow and no buttons** — H1 + one sentence only. Desktop 16:9 photo with calm left side; phones get their own vertical photo above the copy.
+1. **Hero** (template). Keep the page's H1 text exactly. **No eyebrow and no buttons** — H1 + one sentence only. Desktop 16:9 photo with calm left side; phones get their own vertical photo above the copy. Task-first variant (Mobile Home, DELLA vs Senville, 2026-12-04): the hero is shortened (desktop ~26–27vw, phones 3:2) so the page's task component — a picker with a pre-filled answer, or the verdict cards — sits right under the sub-nav inside the first screen. The hero itself still has no buttons, and first-screen content never uses `.reveal`.
 2. **No proof bar** (removed 2026-11-12: it only repeated numbers from the first section). The sub-nav follows the hero directly.
 3. **Sub-nav** — 3–5 anchors + FAQ, "Shop now" button.
 4. The page's own sections, **same order and same copy as before**, rebuilt with system components.

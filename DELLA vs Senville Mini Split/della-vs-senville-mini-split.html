@@ -97,13 +97,13 @@ svg.ic{width:18px;height:18px;flex:none}
 .seg button[aria-selected="true"]{color:var(--white)}
 
 /* =========== HERO =========== */
-.hero{position:relative;height:clamp(560px,46vw,720px);overflow:hidden;background:#ede3d4}
+.hero{position:relative;height:clamp(360px,27vw,440px);overflow:hidden;background:#ede3d4}
 .hero-media{position:absolute;inset:0;display:block;overflow:hidden}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:66% 24%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,252,246,.94) 0%,rgba(255,252,246,.76) 34%,rgba(255,252,246,.16) 54%,rgba(255,252,246,0) 66%);pointer-events:none}
 .hero .container{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center}
 .hero-copy{width:min(100%,600px)}
-.hero h1{font-size:clamp(48px,4.9vw,74px);line-height:.98;letter-spacing:-2px;margin-bottom:20px}
+.hero h1{font-size:clamp(46px,4.4vw,66px);line-height:.98;letter-spacing:-2px;margin-bottom:18px}
 .hero-sub{color:var(--ink-700);font-size:19px;line-height:1.58}
 
 /* =========== STICKY SUB-NAV =========== */
@@ -120,6 +120,9 @@ svg.ic{width:18px;height:18px;flex:none}
 .subnav .btn{min-height:42px;padding:0 22px;font-size:14.5px}
 
 /* =========== SECTION 01: HEAD-TO-HEAD BOARD =========== */
+/* the verdict cards are the first thing a buyer acts on: they sit right under the hero, inside the first screen */
+#verdict{padding-top:44px}
+#verdict .sec-bar{margin-bottom:24px}
 .vd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 48px;padding:0;list-style:none}
 .vd-grid li{display:flex;min-width:0}
 .vd{display:flex;flex-direction:column;width:100%;padding:22px 20px 16px;border-radius:var(--r-lg);background:var(--white);box-shadow:0 0 0 1px var(--line);color:inherit;text-decoration:none;transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
@@ -405,6 +408,7 @@ svg.ic{width:18px;height:18px;flex:none}
 }
 @media (max-width:1100px){
   :root{--gap:88px}
+  .hero::after{background:linear-gradient(90deg,rgba(255,252,246,.95) 0%,rgba(255,252,246,.86) 52%,rgba(255,252,246,.38) 74%,rgba(255,252,246,0) 88%)}
   .vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tt-head,.tt-row{grid-template-columns:minmax(0,1fr) 160px minmax(0,1fr)}
   .tt-head{padding:28px 28px 22px}
@@ -446,8 +450,10 @@ svg.ic{width:18px;height:18px;flex:none}
   .h2{font-size:32px;letter-spacing:-.8px}
   .h3{font-size:24px}
   .hero{height:auto;display:flex;flex-direction:column;background:var(--cream-50)}
-  .hero-media{position:relative;aspect-ratio:4/5}
-  .hero-media img{object-position:50% 35%}
+  .hero-media{position:relative;aspect-ratio:3/2}
+  .hero-media img{object-position:50% 40%}
+  #verdict{padding-top:32px}
+  #verdict .sec-bar{margin-bottom:18px}
   .hero::after{display:none}
   .hero .container{padding:26px 0 30px}
   .hero h1{font-size:42px;letter-spacing:-1.2px;margin-bottom:14px}
@@ -629,11 +635,11 @@ svg.ic{width:18px;height:18px;flex:none}
   <!-- SECTION 01: HEAD-TO-HEAD BOARD (replaces the old tab stage + spec table) -->
   <section class="sec" id="verdict" aria-labelledby="verdict-title" data-tab-scope="compare-tier">
     <div class="container">
-      <div class="sec-bar reveal">
+      <div class="sec-bar">
         <h2 class="h2" id="verdict-title">Where They Actually Differ</h2>
       </div>
 
-      <ul class="vd-grid reveal">
+      <ul class="vd-grid">
         <li>
           <a class="vd" href="#cost-reality" data-set-mode="diy" data-verdict="diy">
             <div class="vd-top">
@@ -1423,7 +1429,12 @@ svg.ic{width:18px;height:18px;flex:none}
   const root = document.documentElement;
   const page = document.querySelector('.della-vs-senville');
   if (!page) return;
-  const track = (name, data) => { try { window.dellaTrack?.(name, data); } catch (_) {} };
+  /* Same sender as the shared system: gtag on dellahome.com (config sits in the 'pagefly' group, so send_to is required), dataLayer elsewhere. */
+  window.dellaTrack = window.dellaTrack || ((event, data = {}) => {
+    if (typeof window.gtag === 'function') window.gtag('event', event, { ...data, send_to: 'G-YZXTKTMN5V' });
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...data });
+  });
+  const track = (name, data) => { try { window.dellaTrack(name, data); } catch (_) {} };
 
   /* 1. Shopify sticky header offset */
   const hdrs = [...document.querySelectorAll('.shopify-section-group-header-group, sticky-header, .site-header')];
