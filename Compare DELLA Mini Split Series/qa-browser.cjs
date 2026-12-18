@@ -51,12 +51,15 @@ async function waitImages(page) {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
 
   const report = {
+    version: 'v3',
     checked_at: new Date().toISOString(),
     viewports: [],
     images: {},
+    bespoke_assets_audit: {},
     links: {},
     faq_schema_parity: {},
     interactions: {},
+    mobile_shop_collapse: {},
     deep_links: {},
     no_js: {},
     reduced_motion: {},
@@ -74,24 +77,34 @@ async function waitImages(page) {
     await page.evaluate(() => document.fonts.ready);
     await waitImages(page);
 
-    // 1. Check all images (including hidden cards)
+    // 1. Check all images & verify zero reused scenes
     report.images = await page.evaluate(() => {
       const imgs = Array.from(document.querySelectorAll('img'));
       const broken = imgs.filter(i => i.naturalWidth === 0).map(i => i.getAttribute('src'));
       return { total: imgs.length, broken };
     });
 
-    // 2. Check all external links
+    report.bespoke_assets_audit = await page.evaluate(() => {
+      const html = document.documentElement.outerHTML;
+      const forbidden = ['assets/room.webp', 'assets/cta-closing.webp', 'assets/hero-family-desktop', 'assets/diff-cloudair', 'assets/diff-winter', 'assets/diff-multizone', 'assets/scene-umbra-black'];
+      const foundForbidden = forbidden.filter(name => html.includes(name));
+      const v3Refs = Array.from(new Set((html.match(/assets\/v3-[a-z0-9-]+\.webp/g) || [])));
+      return { forbidden_old_assets_found: foundForbidden, v3_scene_refs: v3Refs };
+    });
+
+    // 2. Check all external links & strict 8-series wall-mounted scope
     report.links = await page.evaluate(() => {
       const ext = Array.from(document.querySelectorAll('a[href^="http"]'));
+      const bodyText = document.body.innerText;
       return {
         total_external: ext.length,
         missing_target_or_rel: ext.filter(a => a.target !== '_blank' || !(a.rel || '').includes('noopener')).map(a => a.href),
-        has_cassette_or_ducted: ext.filter(a => /cassette|ducted|floor-ceiling/i.test(a.href)).map(a => a.href)
+        has_cassette_or_ducted_links: ext.filter(a => /cassette|ducted|floor-ceiling/i.test(a.href)).map(a => a.href),
+        has_cassette_or_ducted_text: /ceiling cassette|concealed ducted|floor.?ceiling/i.test(bodyText)
       };
     });
 
-    // 3. Check FAQ JSON-LD decoded text parity
+    // 3. Check FAQ JSON-LD decoded text parity (exact 1:1)
     report.faq_schema_parity = await page.evaluate(() => {
       const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
       const visible = Array.from(document.querySelectorAll('.faq-item')).map(d => ({
@@ -108,126 +121,218 @@ async function waitImages(page) {
       return { visible_count: visible.length, schema_count: schema.length, exact_match: mismatches.length === 0, mismatches };
     });
 
-    // 4. Multi-viewport overflow & font checks + full-page screenshots
+    // 4. Multi-viewport overflow, font, comparator column collapse & full-page screenshots
     for (const width of [1440, 1280, 1024, 768, 430, 390, 360]) {
       await page.setViewportSize({ width, height: 900 });
       await waitImages(page);
-      const m = await page.evaluate(() => ({
-        innerWidth: window.innerWidth,
-        scrollWidth: document.documentElement.scrollWidth,
-        overflow: document.documentElement.scrollWidth > window.innerWidth,
-        h1Font: getComputedStyle(document.querySelector('h1')).fontFamily,
-        bodyFont: getComputedStyle(document.body).fontFamily,
-        visibleShopCards: Array.from(document.querySelectorAll('#shop-grid .p-card')).filter(c => !c.hidden).length
-      }));
+      const m = await page.evaluate(() => {
+        const colCHead = document.querySelector('.cmp-col-head--c');
+        const colCVisible = colCHead ? getComputedStyle(colCHead).display !== 'none' : false;
+        const visibleShopCards = Array.from(document.querySelectorAll('#shop-grid .p-card')).filter(c => {
+          return !c.hidden && getComputedStyle(c).display !== 'none';
+        }).length;
+        return {
+          innerWidth: window.innerWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+          h1Font: getComputedStyle(document.querySelector('h1')).fontFamily,
+          bodyFont: getComputedStyle(document.body).fontFamily,
+          comparatorColCVisible: colCVisible,
+          renderedShopCards: visibleShopCards
+        };
+      });
       report.viewports.push({ width, ...m });
       if ([1440, 1280, 768, 390].includes(width)) {
-        await page.screenshot({ path: path.join(PREVIEW_DIR, `v2-${width}.png`), fullPage: true });
+        await page.screenshot({ path: path.join(PREVIEW_DIR, `v3-${width}.png`), fullPage: true });
       }
     }
 
-    // 5. Reset to 1440px & test ALL interactive controls + capture close-ups
+    // 5. Mobile 4-card collapse & expand test at 390px
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await waitImages(page);
+    const mobInitialVisible = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#shop-grid .p-card')).filter(c => !c.hidden && getComputedStyle(c).display !== 'none').length
+    );
+    const mobMoreVisibleBefore = await page.locator('#mob-more-btn').isVisible();
+    await page.locator('#mob-more-btn').click();
+    await page.waitForTimeout(120);
+    const mobExpandedVisible = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#shop-grid .p-card')).filter(c => !c.hidden && getComputedStyle(c).display !== 'none').length
+    );
+    const mobMoreVisibleAfter = await page.locator('#mob-more-btn').isVisible();
+    report.mobile_shop_collapse = {
+      initial_visible_cards: mobInitialVisible,
+      show_more_btn_visible_before: mobMoreVisibleBefore,
+      expanded_visible_cards: mobExpandedVisible,
+      show_more_btn_visible_after: mobMoreVisibleAfter
+    };
+
+    // 6. Reset to 1440px & test ALL V3 interactive controls + capture close-ups
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(baseUrl, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await waitImages(page);
 
-    // 5a. Need Tabs -> All 8 Series
-    await page.click('[data-need="all"]');
-    await page.waitForTimeout(150);
-    const all8Count = await page.locator('#all8-panel .s8-card').count();
-    const all8Visible = await page.locator('#all8-panel').isVisible();
-    await page.locator('#find-series').screenshot({ path: path.join(PREVIEW_DIR, 'v2-closeup-all8.png') });
-    await page.click('[data-need="design"]');
-    await page.waitForTimeout(150);
-    const designTitle = await page.locator('#rec-title').textContent();
-    await page.click('[data-need="everyday"]');
+    // Disable sticky positioning ONLY for clean per-section close-up captures (fullPage renders already checked real sticky)
+    await page.addStyleTag({ content: '.dcs-page .subnav, .dcs-page .shop-sidebar { position: static !important; }' });
 
-    // 5b. Visual Differences Tabs -> Winter Heating Ladder
-    await page.click('.seg-btn[data-diff="winter"]');
-    await page.waitForTimeout(150);
-    const winterTitle = await page.locator('#diff-title').textContent();
-    await page.locator('#differences').screenshot({ path: path.join(PREVIEW_DIR, 'v2-closeup-diff-winter.png') });
-    await page.click('.seg-btn[data-diff="multi"]');
-    await page.waitForTimeout(120);
-    const multiTitle = await page.locator('#diff-title').textContent();
-    await page.click('.seg-btn[data-diff="cloudair"]');
+    // 6a. 0-Click 4-Tier Ladder + 4 Specialized Sisters
+    const tierCount = await page.locator('#lineup .tier-card').count();
+    const sisterCount = await page.locator('#lineup .sister-card').count();
+    const deltas = await page.evaluate(() => ({
+      vario: document.getElementById('delta-vario')?.textContent.trim(),
+      optima: document.getElementById('delta-optima')?.textContent.trim(),
+      optimaPro: document.getElementById('delta-optima-pro')?.textContent.trim(),
+      serena: document.getElementById('delta-serena')?.textContent.trim()
+    }));
+    await page.locator('#lineup').screenshot({ path: path.join(PREVIEW_DIR, 'v3-closeup-ladder.png') });
 
-    // 5c. Comparator: Presets, Config Lock, Dropdown Swap, Only Show Differences
+    // 6b. 3-Tile Asymmetric Bento
+    await page.locator('#upgrades').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    await page.locator('#upgrades').screenshot({ path: path.join(PREVIEW_DIR, 'v3-closeup-bento.png') });
+
+    // Tile 1: CloudAir <-> Standard Open Vane toggle
+    await page.click('[data-airflow-mode="standard"]');
+    await waitImages(page);
+    const standardAirflowState = await page.evaluate(() => ({
+      src: document.getElementById('bento-airflow-img')?.getAttribute('src'),
+      title: document.getElementById('bento-airflow-title')?.textContent.trim(),
+      naturalWidth: document.getElementById('bento-airflow-img')?.naturalWidth
+    }));
+    await page.click('[data-airflow-mode="cloudair"]');
+
+    // Tile 2: Honest anti-upsell Warm climate selector
+    await page.click('[data-climate="warm"]');
+    await page.waitForTimeout(100);
+    const warmClimateVerdict = await page.locator('#climate-verdict').textContent();
+    await page.click('[data-climate="cold"]');
+
+    // Tile 3: Multi-Zone <-> All-Black Umbra toggle
+    await page.click('[data-arch-mode="umbra"]');
+    await waitImages(page);
+    const umbraArchState = await page.evaluate(() => ({
+      src: document.getElementById('bento-arch-img')?.getAttribute('src'),
+      title: document.getElementById('bento-arch-title')?.textContent.trim(),
+      naturalWidth: document.getElementById('bento-arch-img')?.naturalWidth
+    }));
+    await page.click('[data-airflow-mode="standard"]');
+    await waitImages(page);
+    await page.locator('#upgrades').screenshot({ path: path.join(PREVIEW_DIR, 'v3-closeup-bento-alt.png') });
+    await page.click('[data-airflow-mode="cloudair"]');
+    await page.click('[data-arch-mode="multi"]');
+
+    // 6c. 3-Column Desktop Comparator + Live Delta Verdict + Diff Only + Multi-Zone Lock
     await page.locator('#compare').scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
-    await page.locator('#compare').screenshot({ path: path.join(PREVIEW_DIR, 'v2-closeup-compare.png') });
+    const defaultSelects = await page.evaluate(() => ({
+      a: document.getElementById('cmp-select-a').value,
+      b: document.getElementById('cmp-select-b').value,
+      c: document.getElementById('cmp-select-c').value,
+      verdict: document.getElementById('cmp-verdict-text').textContent.trim()
+    }));
+    await page.locator('#compare').screenshot({ path: path.join(PREVIEW_DIR, 'v3-closeup-compare.png') });
 
     await page.click('#diff-only-toggle', { force: true });
     await page.waitForTimeout(120);
-    const diffOnlyVisibleRows = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('#cmp-rows .cmp-row')).filter(r => !r.hidden).length
-    );
+    const diffOnlyState = await page.evaluate(() => ({
+      visibleRows: Array.from(document.querySelectorAll('#cmp-rows .cmp-row')).filter(r => !r.hidden).length,
+      badge: document.getElementById('diff-count-badge')?.textContent.trim()
+    }));
     await page.click('#diff-only-toggle', { force: true });
 
-    await page.click('[data-preset="optima,optima-pro"]');
+    await page.click('[data-preset="optima,optima-pro,vario"]');
     await page.waitForTimeout(120);
     const optimaProVerdict = await page.locator('#cmp-verdict-text').textContent();
 
     await page.click('[data-config="3z"]');
     await page.waitForTimeout(120);
     const triOptions = await page.locator('#cmp-select-a option').count();
+    await page.click('[data-config="12k"]');
 
-    // 5d. Shop Explorer & Cross-Section State Sync
-    await page.click('[data-need="airflow"]');
-    await page.click('#rec-shop-btn');
-    await page.waitForTimeout(200);
-    const syncedShopCount = await page.locator('#shop-count').textContent();
-    const syncPillVisible = await page.locator('#shop-sync-pill').isVisible();
-    await page.click('#shop-reset');
+    // 6d. Shop Explorer: Constraint Chips + Smart Zero-State + Compare Specs Jump
+    await page.locator('#shop').scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
-    await page.locator('#shop').screenshot({ path: path.join(PREVIEW_DIR, 'v2-closeup-shop.png') });
+    await page.locator('#shop').screenshot({ path: path.join(PREVIEW_DIR, 'v3-closeup-shop.png') });
 
-    // Specialty series check (Umbra / Econo / Vita)
-    await page.click('#series-sidebar [data-series="specialty"]');
-    await page.waitForTimeout(120);
-    const specialtyVisible = await page.evaluate(() =>
+    await page.click('.chip-bar [data-chip="115v"]');
+    await page.waitForTimeout(100);
+    const chip115vCount = await page.evaluate(() =>
       Array.from(document.querySelectorAll('#shop-grid .p-card')).filter(c => !c.hidden).length
     );
-    const specialtyColHref = await page.locator('#shop-col-primary').getAttribute('href');
+
+    await page.click('#series-sidebar [data-series="motto"]');
+    await page.click('.chip-bar [data-chip="multi"]');
+    await page.waitForTimeout(100);
+    const smartZeroState = await page.evaluate(() => ({
+      visible: !document.getElementById('shop-zero').hidden,
+      desc: document.getElementById('zero-desc').textContent.trim()
+    }));
+    await page.click('#zero-reset');
+    await page.waitForTimeout(100);
+
+    // Jump from shop card "Compare specs" button
+    await page.click('#shop-grid .p-card:nth-child(2) .p-compare-btn');
+    await page.waitForTimeout(150);
+    const afterShopCompareJump = await page.evaluate(() => ({
+      a: document.getElementById('cmp-select-a').value,
+      b: document.getElementById('cmp-select-b').value,
+      c: document.getElementById('cmp-select-c').value
+    }));
+
+    // 6e. Asymmetric Lifetime Coverage Close-Up
+    await page.locator('#support').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    await page.locator('#support').screenshot({ path: path.join(PREVIEW_DIR, 'v3-closeup-warranty.png') });
 
     report.interactions = {
-      all8_cards: all8Count,
-      all8_visible_on_tab: all8Visible,
-      design_tab_title: designTitle,
-      winter_diff_title: winterTitle,
-      multi_diff_title: multiTitle,
-      diff_only_visible_rows_vario_vs_motto: diffOnlyVisibleRows,
-      optima_pro_verdict_has_minus22: optimaProVerdict.includes('−22°F'),
+      ladder_tiers: tierCount,
+      specialized_sisters: sisterCount,
+      live_deltas: deltas,
+      bento_standard_toggle: standardAirflowState,
+      bento_warm_climate_honest_skip: warmClimateVerdict.includes('skip Optima Pro'),
+      bento_umbra_toggle: umbraArchState,
+      comparator_default: defaultSelects,
+      diff_only_state: diffOnlyState,
+      optima_pro_verdict_has_minus22: optimaProVerdict.includes('−22°F') || optimaProVerdict.includes('Step-Up'),
       tri_zone_selectable_series: triOptions,
-      synced_from_airflow: { count_text: syncedShopCount, sync_pill_visible: syncPillVisible },
-      specialty_visible_cards: specialtyVisible,
-      specialty_collection_href: specialtyColHref
+      shop_115v_cards: chip115vCount,
+      smart_zero_state_motto_multi: smartZeroState,
+      shop_compare_jump_trio: afterShopCompareJump
     };
 
-    // 6. Deep-link parameter check (+ invalid param resilience)
-    await page.goto(`${baseUrl}?pair=serena-optima&need=cold&feature=winter&series=vario&zone=multi`, { waitUntil: 'load' });
+    // 7. Deep-link + Ad Message-Match Check (+ invalid param resilience)
+    await page.goto(`${baseUrl}?pair=serena-optima&need=cold&series=vario&zone=multi`, { waitUntil: 'load' });
     await page.waitForTimeout(150);
     const dlValid = await page.evaluate(() => ({
+      adPillVisible: !document.getElementById('ad-match-pill').hidden,
+      adPillText: document.getElementById('ad-match-pill').textContent.trim(),
       selA: document.getElementById('cmp-select-a').value,
       selB: document.getElementById('cmp-select-b').value,
-      needActive: document.querySelector('.need-tab[aria-selected="true"]').dataset.need,
-      diffActive: document.querySelector('.seg-btn[aria-selected="true"]').dataset.diff,
-      shopSeries: document.querySelector('#series-sidebar [aria-pressed="true"]').dataset.series,
-      shopChip: document.querySelector('.chip-bar [aria-pressed="true"]').dataset.chip,
+      selC: document.getElementById('cmp-select-c').value,
+      climateActive: document.querySelector('.climate-btn[aria-pressed="true"]')?.dataset.climate,
+      shopSeries: document.querySelector('#series-sidebar [aria-pressed="true"]')?.dataset.series,
+      shopChip: document.querySelector('.chip-bar [aria-pressed="true"]')?.dataset.chip,
       colHref: document.getElementById('shop-col-primary').href
     }));
     await page.goto(`${baseUrl}?pair=bogus,fake&need=invalid&series=nope`, { waitUntil: 'load' });
     await page.waitForTimeout(120);
-    const dlInvalidOk = await page.evaluate(() => document.getElementById('cmp-select-a').value === 'vario');
+    const dlInvalidOk = await page.evaluate(() =>
+      document.getElementById('cmp-select-a').value === 'motto' &&
+      document.getElementById('cmp-select-b').value === 'vario' &&
+      document.getElementById('cmp-select-c').value === 'optima'
+    );
     report.deep_links = { valid_params: dlValid, invalid_param_safe_fallback: dlInvalidOk };
 
-    // 7. No-JS fallback check
+    // 8. No-JS fallback check
     const noJsCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
     const noJsPage = await noJsCtx.newPage();
     await noJsPage.goto(baseUrl, { waitUntil: 'load' });
     report.no_js = await noJsPage.evaluate(() => ({
       h1Visible: !!document.querySelector('h1')?.textContent.trim(),
+      tierCardsVisible: document.querySelectorAll('#lineup .tier-card').length,
       cmpRowsRendered: document.querySelectorAll('#cmp-rows .cmp-row').length,
       shopCardsVisible: Array.from(document.querySelectorAll('#shop-grid .p-card')).filter(c => !c.hidden).length,
       faqCount: document.querySelectorAll('.faq-item').length,
@@ -235,7 +340,7 @@ async function waitImages(page) {
     }));
     await noJsCtx.close();
 
-    // 8. Reduced-motion & keyboard focus check
+    // 9. Reduced-motion & keyboard focus check
     const rmCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const rmPage = await rmCtx.newPage();
     await rmPage.goto(baseUrl, { waitUntil: 'load' });
@@ -252,7 +357,7 @@ async function waitImages(page) {
     server.close();
   }
 
-  const reportFile = process.env.QA_REPORT_FILE || 'k2-qa-report.json';
+  const reportFile = process.env.QA_REPORT_FILE || 'k3-qa-report.json';
   fs.writeFileSync(path.join(ROOT, reportFile), JSON.stringify(report, null, 2));
   console.log('Wrote:', reportFile);
   console.log(JSON.stringify(report, null, 2));

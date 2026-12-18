@@ -1,92 +1,44 @@
-# PLAN.md — Compare DELLA Mini Split Series Implementation & Verification Plan
+# PLAN.md — Compare DELLA Mini Split Series (V3 Calm-Mode Breakthrough Build)
 
 - **Project Folder:** `C:\Users\18041\Desktop\della-pages\Compare DELLA Mini Split Series`
-- **Primary Deliverable:** `compare-della-mini-split-series.html` (standalone Shopify-ready HTML with inline scoped CSS & vanilla ES6 JS; no theme nav/footer)
-- **Supporting Deliverables:** `sources.md`, `PRD.md`, `GEMINI_DESIGN_PROMPT.md`, `DESIGN.md`, `PLAN.md`, `HANDOFF.md`, `qa-browser.cjs`, `k1-qa-report.json`, `assets/`, `preview/`
-- **Execution Route:** Route B (Benchmark-locked to completed Della pages; bespoke 4K scenes + normalized official Shopify product assets + staged visual verification + 7-viewport Playwright QA)
+- **Deliverable:** `compare-della-mini-split-series.html` (standalone Shopify-ready 6-section hub; zero external JS libraries; live `/products/{handle}.js` price & stock hydration)
+- **Visual Assets Policy:** 100% bespoke modern-minimalist 4K scenes freshly generated for this page using `Mini Split for Mobile Home/assets/brand-references/` + official `serena-12k.webp` / `umbra-12k.webp`. Zero scenes reused from other Della pages (`room.webp` and `cta-closing.webp` retired).
 
 ---
 
-## 1. File & Asset Architecture
+## 1. V3 Asset Inventory
 
-```text
-Compare DELLA Mini Split Series/
-├── compare-della-mini-split-series.html   # Final standalone Shopify-ready landing page
-├── sources.md                             # Live verified SKU/collection/manual audit
-├── PRD.md                                 # Locked 7-section buying & comparison strategy
-├── GEMINI_DESIGN_PROMPT.md                # Full-page visual prompt (preserved for record)
-├── DESIGN.md                              # Visual tokens, component specs & asset rules
-├── PLAN.md                                # This build & QA execution plan
-├── HANDOFF.md                             # Final status, risks, ad-ops deep links & QA proof
-├── qa-browser.cjs                         # Automated 7-viewport Playwright QA suite
-├── k1-qa-report.json                      # Machine-verified QA output (versioned per round)
-├── assets/
-│   ├── Spectral-Regular.woff2
-│   ├── Spectral-PageFly-Medium.woff2
-│   ├── Spectral-Bold.woff2
-│   ├── Poppins-400.woff2
-│   ├── Poppins-600.woff2
-│   ├── hero-family-desktop.webp           # Bespoke 4K Della family hero
-│   ├── diff-cloudair.webp                 # Bespoke 4K CloudAir bedroom scene
-│   ├── diff-cold-winter.webp              # Bespoke 4K snowy winter exterior scene
-│   ├── diff-multi-zone.webp               # Bespoke 4K architectural multi-room cutaway
-│   ├── scene-umbra-black.webp             # Bespoke 4K matte-black Umbra living room
-│   ├── room.webp                          # Everyday residential living room
-│   ├── cta-closing.webp                   # Architectural closing banner scene
-│   ├── products/*.webp                    # 17 official SKUs normalized on #F5F3ED (800×800)
-│   └── compare/*.webp                     # Transparent studio cutouts for comparator
-└── preview/
-    ├── v2-1440.png                        # Full-page desktop screenshot
-    ├── v2-1280.png                        # Laptop screenshot
-    ├── v2-768.png                         # Tablet screenshot
-    ├── v2-390.png                         # Mobile screenshot
-    └── v2-above-fold-stage1.png           # Staged first-viewport + core section check
-```
+- **Fresh 4K Bespoke Scenes (`assets/`):**
+  - `v3-hero-desktop.webp` & `v3-hero-mobile.webp` (Product-Family Hero: white DELLA indoor + black Umbra indoor + blue-badge DELLA outdoor condenser in modern minimalist gallery)
+  - `v3-bento-cloudair-macro.webp` (4K macro close-up of CloudAir micro-perforated louver in sunlit minimalist bedroom)
+  - `v3-bento-standard-airflow.webp` (4K matching close-up of standard open-vane DELLA white unit for live toggle comparison)
+  - `v3-bento-winter.webp` (Authentic blue-badge DELLA outdoor unit on snow stand beside warm minimalist living room window)
+  - `v3-bento-multizone.webp` (Modern minimalist 2-story cutaway: 1 blue-badge DELLA condenser → 3 white DELLA wall units)
+  - `v3-bento-umbra.webp` (Modern minimalist quiet-luxury living room featuring authentic all-black DELLA Umbra unit)
+  - `v3-cta-closing.webp` (Serene modern minimalist living room with matte-white DELLA unit for closing CTA banner)
+- **Normalized Official Shopify Product Assets (`assets/products/*.webp` & `assets/compare/*.webp`):** 24 verified live SKU studio tiles & transparent cutouts covering all 8 wall-mounted series (`Econo`, `Motto`, `Umbra`, `Vita`, `Vario`, `Serena`, `Optima`, `Optima Pro`).
+- **Localized Fonts (`assets/`):** `Spectral-Regular.woff2`, `Spectral-PageFly-Medium.woff2`, `Spectral-Bold.woff2`, `Poppins-400.woff2`, `Poppins-600.woff2`.
 
 ---
 
-## 2. Canonical Product & Series Data Mapping (All 8 Wall-Mounted Series)
+## 2. Six-Section V3 Architecture & Interactive Wiring
 
-### 2.1 Comparator Configurations (Same-Config Apples-to-Apples)
-1. **`12k` (Single-Zone 12K — Default, all 8 series available):**
-   - `econo` (`econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft`, 17 SEER2, 115V, 5°F)
-   - `motto` (`della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft`, 20 SEER2, 115V, 5°F, 27 dB)
-   - `umbra` (`della-umbra-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft`, 20 SEER2, 115V, 5°F, All-Black)
-   - `vita` (`della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft`, 20 SEER2, 115V/230V, -4°F, 28 dB)
-   - `vario` (`vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft`, **20 SEER2 live**, 208–230V, -4°F, 28 dB; note 115V variant exists)
-   - `serena` (`della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft`, 22 SEER2, 115V/230V, 5°F, CloudAir)
-   - `optima` (`della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft`, 24 SEER2, 208–230V, -13°F, 30 dB, CloudAir; 115V 23 SEER2 option noted)
-   - `optima-pro` (`della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft`, 25 SEER2, 208–230V, -22°F, 30 dB, CloudAir)
-2. **`18k` (Single-Zone 18K — 6 series available):** `motto`, `umbra`, `vario`, `serena`, `optima`, `optima-pro` (all verified 208–230V handles from `sources.md`).
-3. **`2z` (Dual-Zone 9K+12K — 3 primary multi-zone series):** `vario` (20K), `optima` (18K CloudAir), `optima-pro` (20K CloudAir).
-4. **`3z` (Tri-Zone 9K+9K+12K — 3 primary multi-zone series):** `vario` (28K), `optima` (27K CloudAir), `optima-pro` (27K CloudAir).
-
-### 2.2 Curated Product Explorer Pool (Section 05 — 17 Verified SKUs)
-- **Default `All Top Picks` (9 visible cards, GEO priority order):** Vario 12K (230V), Optima Pro CloudAir 12K (-22°F), Motto 12K (115V), Serena CloudAir 12K, Optima CloudAir 12K (-13°F), Vario 18K, Vario 20K Dual-Zone (9K+12K), Optima CloudAir 18K Dual-Zone (9K+12K), Vario 28K Tri-Zone (9K+9K+12K).
-- **Extended Series Pool (visible when filtering by series/chips — 8 more verified SKUs):** Motto 9.1K (115V), Vario 24K, Vario 36K, Vario 35K Quad-Zone (9K+9K+9K+12K), Optima Pro CloudAir 20K Dual-Zone, Umbra 12K (115V All-Black), Econo 11.5K (115V), Vita 12K.
-- **Collection Destination Map:** Every series sidebar option dynamically updates the bottom collection button to the verified real handle in `sources.md`.
+1. **Section 01 — Hero + Sticky 5-Link Sub-Nav** (+ dynamic URL Ad Message-Match pill when paid query params arrive).
+2. **Section 02 — `The DELLA 4-Tier Lineup Ladder` (`#lineup`):**
+   - 4 core progression cards (`Motto` → `Vario` → `Optima CloudAir` → `Optima Pro CloudAir`) with live-computed `+$X` delta pills + concise `"Unlocks:"` bullets + 1-click Shop/Compare actions.
+   - 1-row `4 Specialized Wall-Mounted Series` strip (`Serena CloudAir`, `Umbra`, `Econo`, `Vita`) + Sizing Calculator strip.
+3. **Section 03 — `See What You Actually Upgrade To` (`#upgrades`):**
+   - 3-tile asymmetric Bento: Tile 1 CloudAir Macro ↔ Standard Airflow toggle; Tile 2 Cold-Climate Winter visual + 4 clickable US Climate Region pills w/ honest mild-climate anti-upsell advice; Tile 3 Multi-Zone Cutaway ↔ All-Black Umbra finish swatch toggle.
+4. **Section 04 — `Compare Series Side by Side` (`#compare`):**
+   - 3-column desktop progression (`Motto` | `Vario` | `Optima CloudAir`) collapsing to 2 columns on `<960px` mobile; 4 presets; 4 same-config locks (`12K`, `18K`, `Dual 9K+12K`, `Tri 9K+9K+12K`); `Only show differences` toggle; collapsible Technical Specs & Official Manuals; live-computed `+$X unlocks...` verdict strip; collapsed semantic 8-Series Reference Table.
+5. **Section 05 — `Shop by Series or Home Constraint` (`#shop`):**
+   - Left sticky Series Sidebar + 4 Hard-Constraint Chips (`115V Only`, `2–6 Rooms`, `CloudAir`, `Cold Climate`) w/ smart HVAC exclusivity note (`All multi-zone systems require 208–230V`); 17 curated official SKU cards w/ hardware identity micro-badges (`CloudAir`, `−22°F`, `115V`, `All-Black`, `3 Rooms`) + `Compare ↑` quick link + live Shopify `/products/{handle}.js` hydration + mobile 4-card expandable relief (`Show all X matching systems`).
+6. **Section 06 — `Same Lifetime Coverage Across All 8 Series` + 6-Item Split FAQ + Closing CTA (`#support` & `#faq`):**
+   - Asymmetric "1 Primary Lifetime Warranty + DIY Rental Kit Card + 3 Support/Tool Cards" block, 6-item Split FAQ w/ 1:1 `FAQPage` JSON-LD, and `v3-cta-closing.webp` closing banner.
 
 ---
 
-## 3. Step-by-Step Build Execution
-
-1. **Asset Preparation:**
-   - Generate 5 bespoke 4K editorial images via `image-generator` and convert to optimized WebP under `assets/`.
-   - Copy `Spectral-PageFly-Medium.woff2` and `cta-closing.webp` from `DELLA vs Senville/assets/` into `assets/`.
-   - Run Python asset normalizer to download live `cdn.shopify.com` images for all 17 SKUs, produce uniform `800×800` `#F5F3ED` studio tiles (`assets/products/`) and true-transparent cutouts (`assets/compare/`).
-2. **Staged Visual Validation (Stage 1):**
-   - Implement clean HTML/CSS/JS shell with Section 01 (Hero + Sub-Nav) and Section 02 (`Find Your Series` 6-tab interactive stage) using real content & final assets.
-   - Render via local HTTP server + Playwright Chrome (`1440px` & `390px`), inspect `preview/v2-above-fold-stage1.png`, confirm typography, hero balance, contrast, and spacing before expanding to Sections 03–07.
-3. **Full 7-Section Implementation (Stage 2):**
-   - Complete Section 03 (`What Makes Each Series Different?` 3-tab showcase + thermal ladder), Section 04 (Side-by-Side 2-column Comparator + Popular Presets + Config Lock + `Only show differences` + Dynamic Verdict + Technical Specs Drawer + 8-Series Semantic Overview Table), Section 05 (State-Synced Product Explorer + Shopify `/products/{handle}.js` Live Hydration), Section 06 (Premium Services + 3 Planning Utility Cards), Section 07 (Split 6-Item FAQ + Architectural Closing CTA).
-   - Wire cross-section state sync (`Need Tab → Shop`, `Step-Up Compare → Comparator`, `Difference CTA → Shop`, `Comparator Verdict → Shop`) and URL deep-link handler (`?pair=`, `?need=`, `?feature=`, `?series=`, `?zone=`, `?config=`).
-   - Add `window.dataLayer` analytics hooks and `FAQPage` JSON-LD verified 1:1 against visible FAQ text.
-4. **Automated & Visual QA (Stage 3):**
-   - Run `qa-browser.cjs` across `1440 / 1280 / 1024 / 768 / 430 / 390 / 360px` testing: zero horizontal overflow, zero broken images, zero console errors, all interactive controls, `Only show differences` row filtering, URL deep-link hydration, no-JS fallback readability, keyboard focus states, external `target="_blank" rel="noopener"`, and live FAQ JSON-LD text parity.
-   - Visually inspect full-page desktop (`1440px`), tablet (`768px`), and mobile (`390px`) screenshots, fix any visual defects, re-run QA, and write `HANDOFF.md`.
-
----
-
-## 4. Stop & Release Conditions
-- **Stop before git commit/push:** Do NOT run `git commit` or `git push` until owner reviews the QA report & rendered screenshots and explicitly approves committing/pushing.
-- **Stop if any live asset/handle fails verification:** Report explicitly in `HANDOFF.md` rather than silently fabricating product data.
+## 3. QA & Publishing Plan
+- Run upgraded `qa-browser.cjs` (`k3-qa-report.json`) across `1440 / 1280 / 1024 / 768 / 430 / 390 / 360px` checking 0px overflow, all bespoke V3 images loaded (`0` broken), 3-column desktop / 2-column mobile comparator, CloudAir macro toggle, US Climate honest advice toggle, Multi-Zone/Umbra toggle, live delta computation, mobile 4-card expand toggle, FAQ JSON-LD parity, No-JS fallback, keyboard focus, reduced motion, and 0 console/page errors.
+- Visually inspect `v3-1440.png`, `v3-1280.png`, `v3-768.png`, `v3-390.png`, plus close-ups of Ladder, Bento, Comparator, and Shop.
+- Remove retired `room.webp`, `cta-closing.webp`, and old `v2` preview screenshots if superseded, update `HANDOFF.md`, and push cleanly to `cleopatrahines/della-pages` (`master`) via clean `origin/master` worktree (keeping `Compare DELLA Mini Split Series` listed #1 in `index.html`).
