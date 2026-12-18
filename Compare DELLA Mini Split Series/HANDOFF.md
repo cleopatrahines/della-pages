@@ -3,7 +3,7 @@
 - **Project Path:** `C:\Users\18041\Desktop\della-pages\Compare DELLA Mini Split Series`
 - **Primary Deliverable:** `compare-della-mini-split-series.html` (standalone Shopify/PageFly-ready custom HTML, zero theme nav/footer)
 - **Last Updated:** 2026-12-18
-- **Implementation Status:** Complete & Multi-Viewport QA Verified (`k4-qa-report.json` — 100% pass across all 7 viewports; 0 broken images, 0 console/page errors, 0 reused scenes)
+- **Implementation Status:** Complete & Multi-Viewport QA Verified (`k6-qa-report.json` — 100% pass across all 7 viewports; 0 broken images, 0 console/page errors, all 8 bespoke Homary modern-minimalist scenes exported as 4K UHD `3840×2160` high-bitrate WebP)
 - **Commit / Push Status:** **Approved by owner (2026-12-18)** — scoped V3 publish synced to `cleopatrahines/della-pages` (`master`) with `Compare DELLA Mini Split Series` pinned #1 at the top of `index.html`.
 - **Published GitHub Pages URL:** `https://cleopatrahines.github.io/della-pages/Compare%20DELLA%20Mini%20Split%20Series/compare-della-mini-split-series.html` (top entry on `https://cleopatrahines.github.io/della-pages/`).
 
@@ -19,8 +19,8 @@
 | `PLAN.md` | V3 file map, asset inventory, canonical comparison matrix, and verification plan |
 | `sources.md` | Live-verified 2026-12-18 audit of all 8 wall-mounted series collections, official support manuals, 34+ live product endpoints, and discrepancy log (`Vario 12K` live `20 SEER2` vs legacy `23/21 SEER2` URL slug) |
 | `qa-browser.cjs` | Automated 7-viewport Playwright (`msedge`) QA harness verifying overflow, fonts, bespoke asset purity, external links, 1:1 FAQ JSON-LD parity, all V3 interactive controls, mobile 4-card expand, deep-links, no-JS fallback, and reduced motion |
-| `k1` / `k2` / `k3` / `k4-qa-report.json` | Complete audit trail (`k1/k2` V2 baseline; `k3` initial V3 pass; `k4` final V3 post-polish pass with 100% clean checks) |
-| `assets/` | Self-hosted `Spectral` (400/500/700) & `Poppins` (400/600) `.woff2` fonts; **8 freshly generated V3 modern-minimalist WebP scenes** (~621 KB total, zero reused scenes from other pages): `v3-hero-desktop.webp`, `v3-hero-mobile.webp`, `v3-bento-cloudair-macro.webp`, `v3-bento-standard-airflow.webp`, `v3-bento-winter.webp`, `v3-bento-multizone.webp`, `v3-bento-umbra.webp`, `v3-cta-closing.webp`; plus 24 normalized official Shopify studio tiles (`assets/products/*.webp`) & transparent comparator cutouts (`assets/compare/*.webp`) |
+| `k1`–`k6-qa-report.json` | Complete audit trail (`k1/k2` V2 baseline; `k3/k4` V3 initial build; `k5/k6` final 4K Homary interior photography rebuild with unobstructed Bento controls) |
+| `assets/` | Self-hosted `Spectral` (400/500/700) & `Poppins` (400/600) `.woff2` fonts; **8 freshly generated 4K Homary modern-minimalist architectural scene WebPs** (`quality=94, method=6`, zero reused scenes, zero collages/dollhouses): `v4-hero-desktop-4k.webp` (`3840×2160`), `v4-hero-mobile-4k.webp` (`2304×2120`), `v4-bento-cloudair-bedroom-4k.webp` (`3840×2160`), `v4-bento-open-living-4k.webp` (`3840×2160`), `v4-bento-winter-4k.webp` (`3840×2160`), `v4-bento-multizone-4k.webp` (`3840×2160`), `v4-bento-umbra-4k.webp` (`3840×2160`), `v4-cta-closing-4k.webp` (`3840×2160`); plus 24 normalized official Shopify studio tiles (`assets/products/*.webp`) & transparent comparator cutouts (`assets/compare/*.webp`) |
 | `preview/` | Final V3 visual proof: `v3-1440.png`, `v3-1280.png`, `v3-768.png`, `v3-390.png`, `v3-closeup-ladder.png`, `v3-closeup-bento.png`, `v3-closeup-bento-alt.png`, `v3-closeup-compare.png`, `v3-closeup-shop.png`, `v3-closeup-warranty.png` |
 
 ---
@@ -62,12 +62,12 @@ Generic organic traffic lands on the neutral URL. Paid campaigns can pass query 
 
 ---
 
-## 4. QA Verification Summary (`k4-qa-report.json`)
+## 4. QA Verification Summary (`k6-qa-report.json`)
 
 - **Viewports Checked (0px horizontal overflow across all 7):** `1440px`, `1280px`, `1024px`, `768px`, `430px`, `390px`, `360px`.
 - **Responsive Architecture Verified:** 3-col comparator active on `1440 / 1280 / 1024px`, strictly 2-col on `768 / 430 / 390 / 360px`; Shop Explorer displays `9` cards on desktop/tablet and `4` cards + expandable button (`→ 9`) on `430 / 390 / 360px`.
 - **Fonts Loaded:** `Spectral` on H1/headings/prices; `Poppins` on body/controls/tables.
-- **Images & Bespoke Visual Purity:** `29/29` images loaded (`0` broken); `forbidden_old_assets_found: []`; all 8 bespoke V3 scenes (`v3-*.webp`) verified loaded and visually inspected across default and toggled states (`v3-closeup-bento.png` + `v3-closeup-bento-alt.png`).
+- **Images & 4K Scene Purity:** `29/29` images loaded (`0` broken); `forbidden_old_assets_found: []`; all 8 bespoke Homary architectural scenes (`v4-*-4k.webp`) verified `3840×2160` (`2304×2120` mobile crop) with zero floating switchers overlapping DELLA units (`v3-closeup-bento.png` + `v3-closeup-bento-alt.png`).
 - **External Links & Scope Compliance:** `35/35` external links verified with `target="_blank" rel="noopener"`; zero Cassette/Ducted/Floor-Ceiling links or body text.
 - **FAQ JSON-LD Parity:** `6/6` schema items match decoded visible DOM text 1:1.
 - **Interactive Controls & Resilience:** Live deltas (`+$10`, `+$100`, `+$370`, `+$30`), CloudAir ↔ Standard toggle, Warm climate honest skip verdict, Multi-Zone ↔ Umbra toggle, `Only show differences` (`7 differences` badge), Tri-Zone 3-series dropdown lock, `115V Only` filter (`6` cards), smart zero-state (`Motto + Multi-Zone`), `Compare specs ↑` jump, valid & invalid URL deep-link fallback, No-JS fallback, `prefers-reduced-motion: reduce` (`0s`), keyboard `Tab` focus.

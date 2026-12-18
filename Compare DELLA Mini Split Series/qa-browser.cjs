@@ -86,10 +86,15 @@ async function waitImages(page) {
 
     report.bespoke_assets_audit = await page.evaluate(() => {
       const html = document.documentElement.outerHTML;
-      const forbidden = ['assets/room.webp', 'assets/cta-closing.webp', 'assets/hero-family-desktop', 'assets/diff-cloudair', 'assets/diff-winter', 'assets/diff-multizone', 'assets/scene-umbra-black'];
+      const forbidden = ['assets/room.webp', 'assets/cta-closing.webp', 'assets/v3-hero', 'assets/v3-bento', 'assets/v3-cta'];
       const foundForbidden = forbidden.filter(name => html.includes(name));
-      const v3Refs = Array.from(new Set((html.match(/assets\/v3-[a-z0-9-]+\.webp/g) || [])));
-      return { forbidden_old_assets_found: foundForbidden, v3_scene_refs: v3Refs };
+      const v4Refs = Array.from(new Set((html.match(/assets\/v4-[a-z0-9-]+\.webp/g) || [])));
+      const sceneDims = Array.from(document.querySelectorAll('img[src*="assets/v4-"]')).map(i => ({
+        src: i.getAttribute('src'),
+        w: i.naturalWidth,
+        h: i.naturalHeight
+      }));
+      return { forbidden_old_assets_found: foundForbidden, v4_4k_scene_refs: v4Refs, rendered_4k_dims: sceneDims };
     });
 
     // 2. Check all external links & strict 8-series wall-mounted scope

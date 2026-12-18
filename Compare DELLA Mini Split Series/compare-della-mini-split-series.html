@@ -9,7 +9,7 @@
   <meta property="og:title" content="Compare DELLA Mini Split Series | DELLA">
   <meta property="og:description" content="Understand all 8 DELLA wall-mounted mini split series at a glance—compare Motto, Vario, Serena CloudAir, Optima, Optima Pro, Umbra, Vita, and Econo side by side.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/v3-hero-desktop.webp">
+  <meta property="og:image" content="assets/v4-hero-desktop-4k.webp">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <style>
 @font-face{font-family:"Spectral";src:url("assets/Spectral-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -106,8 +106,8 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
 /* =========== 01. MODERN MINIMALIST PRODUCT-FAMILY HERO =========== */
 .dcs-page .hero{position:relative;min-height:clamp(500px,41vw,590px);display:flex;align-items:center;overflow:hidden;background:#f4f1ea}
 .dcs-page .hero-media{position:absolute;inset:0;z-index:0}
-.dcs-page .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,241,234,.92) 0%,rgba(244,241,234,.76) 36%,rgba(244,241,234,0) 60%);pointer-events:none}
-.dcs-page .hero-media img{width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+.dcs-page .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,241,234,.55) 0%,rgba(244,241,234,.22) 38%,rgba(244,241,234,0) 56%);pointer-events:none}
+.dcs-page .hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .dcs-page .hero-inner{position:relative;z-index:1;width:100%;padding:50px 0}
 .dcs-page .hero-copy{max-width:505px}
 .dcs-page .ad-match-pill{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:6px 14px;border-radius:var(--pill);background:var(--navy-800);color:var(--white);font-size:12px;font-weight:600}
@@ -185,13 +185,14 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
 .dcs-page .bento-card{background:var(--cream-50);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-soft)}
 .dcs-page .bento-card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
 
-.dcs-page .bento-media{position:relative;background:var(--sand-100);overflow:hidden;min-height:280px}
-.dcs-page .bento-card--wide .bento-media{min-height:420px}
+.dcs-page .bento-media{position:relative;background:var(--sand-100);overflow:hidden;aspect-ratio:16/9}
+.dcs-page .bento-card--wide .bento-media{aspect-ratio:auto;min-height:440px}
 .dcs-page .bento-media img{width:100%;height:100%;object-fit:cover;transition:opacity .25s var(--ease)}
-.dcs-page .media-switcher{position:absolute;left:16px;top:16px;z-index:2;display:inline-flex;gap:4px;padding:4px;border-radius:var(--pill);background:rgba(255,254,251,.94);backdrop-filter:blur(8px);border:1px solid rgba(14,25,82,.12);box-shadow:0 6px 18px rgba(11,19,61,.14)}
+.dcs-page .media-switcher{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--pill);background:var(--sand-100);border:1px solid var(--line);align-self:flex-start}
 .dcs-page .media-sw-btn{min-height:34px;padding:0 14px;border-radius:var(--pill);font:600 12px/1 var(--sans);color:var(--ink-700);display:inline-flex;align-items:center;gap:6px;transition:all .18s var(--ease)}
-.dcs-page .media-sw-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white)}
-.dcs-page .media-caption{position:absolute;left:16px;bottom:16px;z-index:2;padding:7px 13px;border-radius:var(--pill);background:rgba(11,19,61,.82);color:var(--white);font-size:12px;font-weight:600}
+.dcs-page .media-sw-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white);box-shadow:0 2px 8px rgba(11,19,61,.16)}
+.dcs-page .media-sw-btn[aria-pressed="true"] .swatch-dot{border-color:rgba(255,255,255,.78)}
+.dcs-page .media-caption{position:absolute;left:14px;bottom:14px;z-index:2;padding:6px 12px;border-radius:var(--pill);background:rgba(11,19,61,.78);backdrop-filter:blur(6px);color:var(--white);font-size:11.5px;font-weight:600}
 
 .dcs-page .bento-body{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .dcs-page .bento-kicker{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600)}
@@ -395,8 +396,8 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
 .dcs-page .cta-wrap{padding:0 0 72px}
 .dcs-page .cta-card{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--navy-900);min-height:330px;display:flex;align-items:center}
 .dcs-page .cta-media{position:absolute;inset:0;z-index:0}
-.dcs-page .cta-media img{width:100%;height:100%;object-fit:cover;object-position:72% 45%}
-.dcs-page .cta-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,61,.95) 0%,rgba(11,19,61,.84) 46%,rgba(11,19,61,.18) 100%)}
+.dcs-page .cta-media img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.dcs-page .cta-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,61,.88) 0%,rgba(11,19,61,.74) 44%,rgba(11,19,61,.1) 70%,rgba(11,19,61,0) 100%)}
 .dcs-page .cta-body{position:relative;z-index:1;max-width:540px;padding:44px 48px;color:var(--white)}
 .dcs-page .cta-body h2{color:var(--white);margin-bottom:12px}
 .dcs-page .cta-body p{color:rgba(255,255,255,.86);font-size:15px;line-height:1.6;margin-bottom:24px}
@@ -447,8 +448,7 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
   .dcs-page .sisters-wrap{padding:16px 14px}
   .dcs-page .sisters-grid,.dcs-page .warranty-steps{grid-template-columns:minmax(0,1fr)}
   .dcs-page .bento-body{padding:20px}
-  .dcs-page .media-switcher{left:10px;top:10px}
-  .dcs-page .media-sw-btn{padding:0 10px;font-size:11px;min-height:32px}
+  .dcs-page .media-sw-btn{padding:0 11px;font-size:11.5px;min-height:34px}
   /* Strict 2-column mobile comparator — zero horizontal overflow */
   .dcs-page .cmp-corner{display:none}
   .dcs-page .cmp-head{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -486,8 +486,8 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
   <section class="hero" aria-labelledby="dcs-hero-title">
     <div class="hero-media">
       <picture>
-        <source media="(max-width: 860px)" srcset="assets/v3-hero-mobile.webp">
-        <img src="assets/v3-hero-desktop.webp" alt="DELLA modern minimalist wall-mounted mini split family featuring matte-white indoor unit, all-black Umbra unit, and white outdoor condenser with blue DELLA badge" width="1344" height="756" fetchpriority="high">
+        <source media="(max-width: 860px)" srcset="assets/v4-hero-mobile-4k.webp">
+        <img src="assets/v4-hero-desktop-4k.webp" alt="Sunlit modern-minimalist living room with curved cream boucle sofa, fluted walnut and travertine coffee table, oak herringbone floors, and matte-white DELLA wall-mounted mini split" width="3840" height="2160" fetchpriority="high">
       </picture>
     </div>
     <div class="hero-inner">
@@ -710,17 +710,17 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
       </div>
 
       <div class="bento-grid">
-        <!-- Tile 1 (Wide Hero Bento): CloudAir Micro-Perforated Macro Toggle -->
+        <!-- Tile 1 (Wide Hero Bento): CloudAir Bedroom vs Open-Plan Standard Living Room -->
         <article class="bento-card bento-card--wide">
           <div class="bento-media">
-            <img id="bento-airflow-img" src="assets/v3-bento-cloudair-macro.webp" alt="4K architectural close-up of DELLA CloudAir micro-perforated indoor louver in a sunlit minimalist bedroom" width="1344" height="756" loading="lazy">
-            <div class="media-switcher" role="group" aria-label="Compare indoor louver hardware">
-              <button type="button" class="media-sw-btn" aria-pressed="true" data-airflow-mode="cloudair">CloudAir™ Micro-Louver</button>
-              <button type="button" class="media-sw-btn" aria-pressed="false" data-airflow-mode="standard">Standard Open Vane</button>
-            </div>
+            <img id="bento-airflow-img" src="assets/v4-bento-cloudair-bedroom-4k.webp" alt="Sunlit modern-minimalist master bedroom featuring a matte-white DELLA CloudAir wall-mounted mini split with micro-perforated draft-free louver above a curved boucle platform bed" width="3840" height="2160" loading="lazy">
             <span class="media-caption" id="bento-airflow-cap">CloudAir™ · Serena, Optima &amp; Optima Pro</span>
           </div>
           <div class="bento-body">
+            <div class="media-switcher" role="group" aria-label="Compare indoor airflow rooms">
+              <button type="button" class="media-sw-btn" aria-pressed="true" data-airflow-mode="cloudair">CloudAir™ Bedroom</button>
+              <button type="button" class="media-sw-btn" aria-pressed="false" data-airflow-mode="standard">Standard Open-Plan</button>
+            </div>
             <span class="bento-kicker">Hardware Upgrade · Bedroom &amp; Office Comfort</span>
             <h3 class="bento-title" id="bento-airflow-title">Comfort Without the Direct Draft</h3>
             <p class="bento-copy" id="bento-airflow-copy">Instead of pushing a single cold jet across the room, CloudAir routes air through hundreds of precision louver micro-holes—ideal when the wall unit hangs near a bed, nursery, or desk.</p>
@@ -740,7 +740,7 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
         <!-- Tile 2: Cold-Climate Reality + Honest US State Climate Selector -->
         <article class="bento-card">
           <div class="bento-media">
-            <img src="assets/v3-bento-winter.webp" alt="Modern minimalist snow-covered American home with elevated white DELLA cold-climate outdoor heat pump beside a warm sunlit living room window" width="1344" height="756" loading="lazy">
+            <img src="assets/v4-bento-winter-4k.webp" alt="Crisp winter exterior photograph of a white DELLA cold-climate outdoor heat pump condenser on a snow stand beside cedar siding and a warm sunlit minimalist living room" width="3840" height="2160" loading="lazy">
             <span class="media-caption">Ultra Heat (−13°F) · Ultra Hyper Heat (−22°F)</span>
           </div>
           <div class="bento-body">
@@ -763,17 +763,17 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
           </div>
         </article>
 
-        <!-- Tile 3: Multi-Zone Architectural Cutaway ↔ All-Black Umbra Finish Switcher -->
+        <!-- Tile 3: Multi-Zone Connected Rooms ↔ All-Black Umbra Finish Switcher -->
         <article class="bento-card">
           <div class="bento-media">
-            <img id="bento-arch-img" src="assets/v3-bento-multizone.webp" alt="Modern minimalist two-story home cutaway showing one DELLA outdoor condenser serving living room, master bedroom, and home office" width="1344" height="756" loading="lazy">
+            <img id="bento-arch-img" src="assets/v4-bento-multizone-4k.webp" alt="Modern minimalist American home showing two connected rooms—living room and sunlit adjoining home office—each with its own matte-white DELLA wall-mounted mini split" width="3840" height="2160" loading="lazy">
+            <span class="media-caption" id="bento-arch-cap">Vario · Optima · Optima Pro (1–6 Zones)</span>
+          </div>
+          <div class="bento-body">
             <div class="media-switcher" role="group" aria-label="Switch between Multi-Zone architecture and All-Black Umbra finish">
               <button type="button" class="media-sw-btn" aria-pressed="true" data-arch-mode="multi">Multi-Zone (2–6 Rooms)</button>
               <button type="button" class="media-sw-btn" aria-pressed="false" data-arch-mode="umbra"><span class="swatch-dot" aria-hidden="true"></span>All-Black Umbra</button>
             </div>
-            <span class="media-caption" id="bento-arch-cap">Vario · Optima · Optima Pro (1–6 Zones)</span>
-          </div>
-          <div class="bento-body">
             <span class="bento-kicker" id="bento-arch-kicker">Architecture &amp; Aesthetics</span>
             <h3 class="bento-title" id="bento-arch-title">One Outdoor Unit. Up to 6 Comfort Zones.</h3>
             <p class="bento-copy" id="bento-arch-copy"><strong>Motto, Umbra, and Econo are single-zone only.</strong> If you’re conditioning two to six independent rooms on one condenser, choose <strong>Vario</strong>, <strong>Optima</strong>, or <strong>Optima Pro</strong> (plus Vita &amp; Serena multi-zone options).</p>
@@ -1499,7 +1499,7 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
     <div class="container">
       <div class="cta-card">
         <div class="cta-media">
-          <img src="assets/v3-cta-closing.webp" alt="Modern minimalist sunlit living room with sleek white DELLA wall-mounted mini split" width="1344" height="756" loading="lazy">
+          <img src="assets/v4-cta-closing-4k.webp" alt="Golden-hour modern minimalist living room with cream boucle sofa, fluted oak side table, glowing ceramic lamp, and matte-white DELLA wall-mounted mini split" width="3840" height="2160" loading="lazy">
         </div>
         <div class="cta-body">
           <h2 class="h2" id="cta-title">Ready to Choose Your DELLA Mini Split?</h2>
@@ -1725,14 +1725,14 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
       airflowBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.airflowMode === mode ? 'true' : 'false'); });
       var img = document.getElementById('bento-airflow-img');
       if (mode === 'cloudair') {
-        img.src = 'assets/v3-bento-cloudair-macro.webp';
-        img.alt = '4K architectural close-up of DELLA CloudAir micro-perforated indoor louver in a sunlit minimalist bedroom';
+        img.src = 'assets/v4-bento-cloudair-bedroom-4k.webp';
+        img.alt = 'Sunlit modern-minimalist master bedroom featuring a matte-white DELLA CloudAir wall-mounted mini split with micro-perforated draft-free louver above a curved boucle platform bed';
         document.getElementById('bento-airflow-cap').textContent = 'CloudAir™ · Serena, Optima & Optima Pro';
         document.getElementById('bento-airflow-title').textContent = 'Comfort Without the Direct Draft';
         document.getElementById('bento-airflow-copy').textContent = 'Instead of pushing a single cold jet across the room, CloudAir routes air through hundreds of precision louver micro-holes—ideal when the wall unit hangs near a bed, nursery, or desk.';
       } else {
-        img.src = 'assets/v3-bento-standard-airflow.webp';
-        img.alt = '4K close-up of standard matte-white DELLA wall-mounted mini split indoor unit with open directional vane';
+        img.src = 'assets/v4-bento-open-living-4k.webp';
+        img.alt = 'Sunlit modern-minimalist open-plan walnut and stone living room featuring a standard matte-white DELLA wall-mounted mini split with open horizontal vane';
         document.getElementById('bento-airflow-cap').textContent = 'Standard Open Vane · Econo, Motto, Umbra, Vita & Vario';
         document.getElementById('bento-airflow-title').textContent = 'Strong Direct Throw for Open Spaces';
         document.getElementById('bento-airflow-copy').textContent = 'Standard open horizontal vanes push air farther across open-plan living rooms, garages, and workshops where fast circulation matters more than gentle overhead diffusion.';
@@ -1764,8 +1764,8 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
       var img = document.getElementById('bento-arch-img');
       var cta = document.getElementById('bento-arch-cta');
       if (mode === 'multi') {
-        img.src = 'assets/v3-bento-multizone.webp';
-        img.alt = 'Modern minimalist two-story home cutaway showing one DELLA outdoor condenser serving three rooms';
+        img.src = 'assets/v4-bento-multizone-4k.webp';
+        img.alt = 'Modern minimalist American home showing two connected rooms—living room and sunlit adjoining home office—each with its own matte-white DELLA wall-mounted mini split';
         document.getElementById('bento-arch-cap').textContent = 'Vario · Optima · Optima Pro (1–6 Zones)';
         document.getElementById('bento-arch-kicker').textContent = 'Architecture & Aesthetics';
         document.getElementById('bento-arch-title').textContent = 'One Outdoor Unit. Up to 6 Comfort Zones.';
@@ -1774,8 +1774,8 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
         cta.dataset.jumpSeries = 'vario'; cta.dataset.jumpChip = 'multi';
         document.getElementById('bento-arch-cta-text').textContent = 'Shop Multi-Zone Systems';
       } else {
-        img.src = 'assets/v3-bento-umbra.webp';
-        img.alt = 'Modern minimalist living room featuring sleek all-black DELLA Umbra wall-mounted mini split';
+        img.src = 'assets/v4-bento-umbra-4k.webp';
+        img.alt = 'Modern minimalist living room with fluted walnut panels, curved cream boucle sofa, and sleek all-black DELLA Umbra wall-mounted mini split';
         document.getElementById('bento-arch-cap').textContent = 'Umbra Series · Matte/Satin All-Black Finish';
         document.getElementById('bento-arch-kicker').textContent = 'Design-Led Single-Zone Finish';
         document.getElementById('bento-arch-title').textContent = 'Built to Blend Into Modern Dark Accents';

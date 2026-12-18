@@ -1,0 +1,209 @@
+{
+  "version": "v3",
+  "checked_at": "2026-12-18T09:18:51.231Z",
+  "viewports": [
+    {
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "comparatorColCVisible": true,
+      "renderedShopCards": 9
+    },
+    {
+      "width": 1280,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "comparatorColCVisible": true,
+      "renderedShopCards": 9
+    },
+    {
+      "width": 1024,
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "comparatorColCVisible": true,
+      "renderedShopCards": 9
+    },
+    {
+      "width": 768,
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "comparatorColCVisible": false,
+      "renderedShopCards": 9
+    },
+    {
+      "width": 430,
+      "innerWidth": 430,
+      "scrollWidth": 430,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "comparatorColCVisible": false,
+      "renderedShopCards": 4
+    },
+    {
+      "width": 390,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "comparatorColCVisible": false,
+      "renderedShopCards": 4
+    },
+    {
+      "width": 360,
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "comparatorColCVisible": false,
+      "renderedShopCards": 4
+    }
+  ],
+  "images": {
+    "total": 29,
+    "broken": []
+  },
+  "bespoke_assets_audit": {
+    "forbidden_old_assets_found": [],
+    "v4_4k_scene_refs": [
+      "assets/v4-hero-desktop-4k.webp",
+      "assets/v4-hero-mobile-4k.webp",
+      "assets/v4-bento-cloudair-bedroom-4k.webp",
+      "assets/v4-bento-winter-4k.webp",
+      "assets/v4-bento-multizone-4k.webp",
+      "assets/v4-cta-closing-4k.webp",
+      "assets/v4-bento-open-living-4k.webp",
+      "assets/v4-bento-umbra-4k.webp"
+    ],
+    "rendered_4k_dims": [
+      {
+        "src": "assets/v4-hero-desktop-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-bento-cloudair-bedroom-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-bento-winter-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-bento-multizone-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-cta-closing-4k.webp",
+        "w": 3840,
+        "h": 2160
+      }
+    ]
+  },
+  "links": {
+    "total_external": 35,
+    "missing_target_or_rel": [],
+    "has_cassette_or_ducted_links": [],
+    "has_cassette_or_ducted_text": false
+  },
+  "faq_schema_parity": {
+    "visible_count": 6,
+    "schema_count": 6,
+    "exact_match": true,
+    "mismatches": []
+  },
+  "interactions": {
+    "ladder_tiers": 4,
+    "specialized_sisters": 4,
+    "live_deltas": {
+      "vario": "+$10 vs Motto",
+      "optima": "+$100 vs Vario",
+      "optimaPro": "+$370 vs Optima",
+      "serena": "+$30 vs Motto"
+    },
+    "bento_standard_toggle": {
+      "src": "assets/v4-bento-open-living-4k.webp",
+      "title": "Strong Direct Throw for Open Spaces",
+      "naturalWidth": 3840
+    },
+    "bento_warm_climate_honest_skip": true,
+    "bento_umbra_toggle": {
+      "src": "assets/v4-bento-umbra-4k.webp",
+      "title": "Built to Blend Into Modern Dark Accents",
+      "naturalWidth": 3840
+    },
+    "comparator_default": {
+      "a": "motto",
+      "b": "vario",
+      "c": "optima",
+      "verdict": "+$110 Step-Up Stepping from Motto Series to Optima CloudAir unlocks CloudAir™ soft airflow, −13°F (−25°C) heating, 24 SEER2, 1–6 zone scalability, R-454B refrigerant. Stick with Motto if you prefer a simpler budget for mild climates."
+    },
+    "diff_only_state": {
+      "visibleRows": 7,
+      "badge": "7 differences"
+    },
+    "optima_pro_verdict_has_minus22": true,
+    "tri_zone_selectable_series": 3,
+    "shop_115v_cards": 6,
+    "smart_zero_state_motto_multi": {
+      "visible": true,
+      "desc": "Motto is a single-zone only series. Switch to Vario, Optima, or Optima Pro for 2–6 room multi-zone setups."
+    },
+    "shop_compare_jump_trio": {
+      "a": "vario",
+      "b": "optima",
+      "c": "optima-pro"
+    }
+  },
+  "mobile_shop_collapse": {
+    "initial_visible_cards": 4,
+    "show_more_btn_visible_before": true,
+    "expanded_visible_cards": 9,
+    "show_more_btn_visible_after": false
+  },
+  "deep_links": {
+    "valid_params": {
+      "adPillVisible": true,
+      "adPillText": "Cold-Climate Series Guide (−13°F to −22°F)",
+      "selA": "serena",
+      "selB": "optima",
+      "selC": "optima-pro",
+      "climateActive": "extreme",
+      "shopSeries": "vario",
+      "shopChip": "multi",
+      "colHref": "https://dellahome.com/collections/vario-series-multi-zone"
+    },
+    "invalid_param_safe_fallback": true
+  },
+  "no_js": {
+    "h1Visible": true,
+    "tierCardsVisible": 4,
+    "cmpRowsRendered": 7,
+    "shopCardsVisible": 9,
+    "faqCount": 6,
+    "overflow": false
+  },
+  "reduced_motion": {
+    "activeTag": "A",
+    "transitionDuration": "0s"
+  },
+  "console_errors": [],
+  "page_errors": []
+}
