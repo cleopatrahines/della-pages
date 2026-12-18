@@ -1,0 +1,213 @@
+const path = require('path');
+const fs = require('fs');
+const http = require('http');
+const { chromium } = require('C:/Users/18041/Documents/Playground/node_modules/playwright');
+
+const ROOT = __dirname;
+const PREVIEW = path.join(ROOT, 'preview');
+fs.mkdirSync(PREVIEW, { recursive: true });
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml',
+  '.css': 'text/css',
+  '.js': 'application/javascript',
+};
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+      const filePath = path.join(ROOT, cleanUrl === '/' ? 'della-vs-mrcool-mini-split.html' : cleanUrl);
+      if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        res.writeHead(404);
+        res.end('Not Found');
+        return;
+      }
+      const ext = path.extname(filePath).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      fs.createReadStream(filePath).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      resolve({ server, url: `http://127.0.0.1:${port}/della-vs-mrcool-mini-split.html` });
+    });
+  });
+}
+
+(async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const report = {
+    testedAt: new Date().toISOString(),
+    overflow: {},
+    consoleErrors: [],
+    pageErrors: [],
+    images: {},
+    links: {},
+    schema: {},
+    interactions: {},
+    noJs: {},
+  };
+
+  try {
+    // 1. Desktop 1440 full check + closeups + interactions
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    page.on('console', m => { if (m.type() === 'error') report.consoleErrors.push(m.text()); });
+    page.on('pageerror', e => report.pageErrors.push(e.message));
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(700);
+
+    // Trigger all scroll reveals & lazy images so full-page screenshot is crisp
+    await page.evaluate(async () => {
+      const imgs = [...document.querySelectorAll('img')];
+      imgs.forEach(img => { img.loading = 'eager'; });
+      for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+        window.scrollTo(0, y);
+        await new Promise(r => setTimeout(r, 80));
+      }
+      window.scrollTo(0, 0);
+      await new Promise(r => setTimeout(r, 400));
+    });
+
+    // Check images
+    report.images = await page.evaluate(() => {
+      const imgs = [...document.querySelectorAll('img')];
+      const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'));
+      return { total: imgs.length, broken };
+    });
+
+    // Check links & schema
+    report.links = await page.evaluate(() => {
+      const ext = [...document.querySelectorAll('a[href^="http"]')];
+      const missingRel = ext.filter(a => a.target !== '_blank' || !(a.rel || '').includes('noopener')).map(a => a.href);
+      return { externalCount: ext.length, missingRel };
+    });
+    report.schema = await page.evaluate(() => {
+      const script = document.querySelector('script[type="application/ld+json"]');
+      const parsed = JSON.parse(script.textContent);
+      const types = (parsed['@graph'] || [parsed]).map(n => n['@type']);
+      const faqNode = (parsed['@graph'] || []).find(n => n['@type'] === 'FAQPage');
+      return { valid: true, types, faqCount: faqNode ? faqNode.mainEntity.length : 0 };
+    });
+
+    // Full desktop screenshot & clean closeups (pause sticky subnav only during section crop capture)
+    await page.screenshot({ path: path.join(PREVIEW, '1440.png'), fullPage: true });
+    await page.locator('.hero').screenshot({ path: path.join(PREVIEW, 'hero-closeup.png') });
+    await page.addStyleTag({ content: '.subnav{position:static!important}' });
+    await page.locator('#verdict').screenshot({ path: path.join(PREVIEW, 'verdict-stage-closeup.png') });
+    await page.locator('#cost-reality').screenshot({ path: path.join(PREVIEW, 'cost-ledger-closeup.png') });
+    await page.locator('#spec-sheet').screenshot({ path: path.join(PREVIEW, 'spec-sheet-closeup.png') });
+    await page.locator('#systems').screenshot({ path: path.join(PREVIEW, 'products-grid-closeup.png') });
+    await page.locator('#tradeoffs').screenshot({ path: path.join(PREVIEW, 'tradeoffs-closeup.png') });
+    await page.locator('.cta').screenshot({ path: path.join(PREVIEW, 'cta-closeup.png') });
+    await page.addStyleTag({ content: '.subnav{position:sticky!important}' });
+
+    // Interactive checks
+    // a. Verdict tabs
+    await page.click('#gtab-diy');
+    const diySelected = await page.getAttribute('#gtab-diy', 'aria-selected');
+    const diyPanelVisible = await page.locator('#gpanel-diy').isVisible();
+    await page.click('#gtab-lines');
+
+    // b. Cost ledger Pro + Cold
+    await page.click('#tab-cost-pro');
+    await page.click('#tier-cold');
+    const coldProTitle = await page.locator('#c-della-model').textContent();
+    const coldProCompStatus = await page.locator('#c-comp-status').textContent();
+    await page.click('#tier-everyday');
+    await page.click('#tab-cost-diy');
+
+    // c. Spec sheet tabs
+    await page.click('#tab-cold');
+    const coldSpecVisible = await page.locator('#panel-cold').isVisible();
+    await page.click('#tab-multi');
+    const multiSpecVisible = await page.locator('#panel-multi').isVisible();
+    await page.click('#tab-everyday');
+
+    // d. Explorer sidebar & chips
+    await page.click('.side-btn[data-group="diy12"]');
+    const diy12Count = await page.locator('#systems-grid .p-card:not([hidden])').count();
+    await page.click('.side-btn[data-group="multi"]');
+    const multiCount = await page.locator('#systems-grid .p-card:not([hidden])').count();
+    await page.click('.f-chip[data-cap="115v"]');
+    const emptyVisible = await page.locator('#systems-empty').isVisible();
+    await page.click('#empty-reset');
+    const resetCount = await page.locator('#systems-grid .p-card:not([hidden])').count();
+
+    // e. Tradeoffs accordion
+    await page.locator('.steps li').nth(2).locator('.step-btn').click();
+    const step3Open = await page.locator('.steps li').nth(2).evaluate(el => el.classList.contains('is-open'));
+
+    report.interactions = {
+      verdictTabs: diySelected === 'true' && diyPanelVisible,
+      costLedger: coldProTitle.includes('Optima Pro') && coldProCompStatus.includes('DIY Premium'),
+      specTabs: coldSpecVisible && multiSpecVisible,
+      explorerCounts: { diy12Count, multiCount, emptyVisible, resetCount },
+      tradeoffAccordion: step3Open,
+    };
+
+    // Deep-link test
+    await page.goto(`${url}?match=cold&install=pro`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    report.interactions.deepLink = {
+      costModePro: await page.getAttribute('#tab-cost-pro', 'aria-selected') === 'true',
+      costTierCold: await page.getAttribute('#tier-cold', 'aria-pressed') === 'true',
+      specCold: await page.locator('#panel-cold').isVisible(),
+      explorerCold: await page.locator('.side-btn[data-group="cold"]').evaluate(el => el.classList.contains('is-active')),
+    };
+    await ctx.close();
+
+    // 2. Responsive width sweep (overflow + screenshots)
+    for (const width of [1440, 1280, 1024, 768, 390, 360]) {
+      const rCtx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });
+      const rPage = await rCtx.newPage();
+      await rPage.goto(url, { waitUntil: 'networkidle' });
+      await rPage.evaluate(async () => {
+        [...document.querySelectorAll('img')].forEach(i => { i.loading = 'eager'; });
+        for (let y = 0; y <= document.body.scrollHeight; y += 600) {
+          window.scrollTo(0, y);
+          await new Promise(r => setTimeout(r, 40));
+        }
+        window.scrollTo(0, 0);
+        await new Promise(r => setTimeout(r, 250));
+      });
+      const ov = await rPage.evaluate(() => ({
+        innerWidth: window.innerWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+      }));
+      report.overflow[width] = ov;
+      if (width === 1280) await rPage.screenshot({ path: path.join(PREVIEW, '1280.png'), fullPage: true });
+      if (width === 390) {
+        await rPage.screenshot({ path: path.join(PREVIEW, '390.png'), fullPage: true });
+        await rPage.addStyleTag({ content: '.subnav{position:static!important}.buybar{display:none!important}' });
+        await rPage.locator('#systems').screenshot({ path: path.join(PREVIEW, 'mobile-cards-closeup.png') });
+      }
+      if (width === 360) await rPage.screenshot({ path: path.join(PREVIEW, '360.png'), fullPage: true });
+      await rCtx.close();
+    }
+
+    // 3. No-JS degradation check
+    const njCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+    const njPage = await njCtx.newPage();
+    await njPage.goto(url, { waitUntil: 'load' });
+    report.noJs = await njPage.evaluate(() => ({
+      h1Opacity: getComputedStyle(document.querySelector('h1')).opacity,
+      cardsTotal: document.querySelectorAll('#systems-grid .p-card').length,
+      overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+    }));
+    await njCtx.close();
+
+    fs.writeFileSync(path.join(ROOT, 'qa-report.json'), JSON.stringify(report, null, 2));
+    console.log(JSON.stringify(report, null, 2));
+  } finally {
+    await browser.close();
+    server.close();
+  }
+})();

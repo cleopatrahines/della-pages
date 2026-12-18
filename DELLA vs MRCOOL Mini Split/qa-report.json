@@ -1,0 +1,76 @@
+{
+  "testedAt": "2026-12-18T09:52:10.462Z",
+  "overflow": {
+    "360": {
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflowPx": 0
+    },
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0
+    },
+    "768": {
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflowPx": 0
+    },
+    "1024": {
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflowPx": 0
+    },
+    "1280": {
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflowPx": 0
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowPx": 0
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "images": {
+    "total": 30,
+    "broken": []
+  },
+  "links": {
+    "externalCount": 34,
+    "missingRel": []
+  },
+  "schema": {
+    "valid": true,
+    "types": [
+      "WebPage",
+      "FAQPage"
+    ],
+    "faqCount": 6
+  },
+  "interactions": {
+    "verdictTabs": true,
+    "costLedger": true,
+    "specTabs": true,
+    "explorerCounts": {
+      "diy12Count": 3,
+      "multiCount": 3,
+      "emptyVisible": true,
+      "resetCount": 9
+    },
+    "tradeoffAccordion": true,
+    "deepLink": {
+      "costModePro": true,
+      "costTierCold": true,
+      "specCold": true,
+      "explorerCold": true
+    }
+  },
+  "noJs": {
+    "h1Opacity": "1",
+    "cardsTotal": 9,
+    "overflowPx": 0
+  }
+}
