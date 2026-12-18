@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-18T09:52:10.462Z",
+  "testedAt": "2026-12-18T10:05:30.441Z",
   "overflow": {
     "360": {
       "innerWidth": 360,
@@ -35,11 +35,12 @@
   "consoleErrors": [],
   "pageErrors": [],
   "images": {
-    "total": 30,
-    "broken": []
+    "total": 22,
+    "broken": [],
+    "duplicateSrcs": []
   },
   "links": {
-    "externalCount": 34,
+    "externalCount": 38,
     "missingRel": []
   },
   "schema": {
@@ -50,19 +51,25 @@
     ],
     "faqCount": 6
   },
+  "bugRegressions": {
+    "noFakeStaticStock": true,
+    "proHidesRentalKitAndShowsProCard": true,
+    "multiZoneFinalCtasDistinct": true,
+    "compareColdSyncsCostTier": true,
+    "rentalFeeProtectedFromDepositOverwrite": true,
+    "zeroRepeatedImages": true
+  },
   "interactions": {
-    "verdictTabs": true,
-    "costLedger": true,
-    "specTabs": true,
+    "compareTabs": true,
     "explorerCounts": {
       "diy12Count": 3,
       "multiCount": 3,
       "emptyVisible": true,
       "resetCount": 9
     },
-    "tradeoffAccordion": true,
     "deepLink": {
       "costModePro": true,
+      "proPanelVisible": true,
       "costTierCold": true,
       "specCold": true,
       "explorerCold": true
