@@ -1,0 +1,124 @@
+{
+  "checked_at": "2026-12-18T08:33:41.735Z",
+  "viewports": [
+    {
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "visibleShopCards": 9
+    },
+    {
+      "width": 1280,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "visibleShopCards": 9
+    },
+    {
+      "width": 1024,
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "visibleShopCards": 9
+    },
+    {
+      "width": 768,
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "visibleShopCards": 9
+    },
+    {
+      "width": 430,
+      "innerWidth": 430,
+      "scrollWidth": 430,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "visibleShopCards": 9
+    },
+    {
+      "width": 390,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "visibleShopCards": 9
+    },
+    {
+      "width": 360,
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+      "visibleShopCards": 9
+    }
+  ],
+  "images": {
+    "total": 31,
+    "broken": []
+  },
+  "links": {
+    "total_external": 31,
+    "missing_target_or_rel": [],
+    "has_cassette_or_ducted": []
+  },
+  "faq_schema_parity": {
+    "visible_count": 6,
+    "schema_count": 6,
+    "exact_match": true,
+    "mismatches": []
+  },
+  "interactions": {
+    "all8_cards": 8,
+    "all8_visible_on_tab": true,
+    "design_tab_title": "Umbra Series (All-Black)",
+    "winter_diff_title": "Built for Colder Winters",
+    "multi_diff_title": "One Outdoor Unit. Multiple Comfort Zones.",
+    "diff_only_visible_rows_vario_vs_motto": 5,
+    "optima_pro_verdict_has_minus22": true,
+    "tri_zone_selectable_series": 3,
+    "synced_from_airflow": {
+      "count_text": "Showing 1 of 17 curated systems",
+      "sync_pill_visible": true
+    },
+    "specialty_visible_cards": 3,
+    "specialty_collection_href": "https://dellahome.com/collections/jbp-series"
+  },
+  "deep_links": {
+    "valid_params": {
+      "selA": "serena",
+      "selB": "optima",
+      "needActive": "cold",
+      "diffActive": "winter",
+      "shopSeries": "vario",
+      "shopChip": "multi",
+      "colHref": "https://dellahome.com/collections/vario-series-multi-zone"
+    },
+    "invalid_param_safe_fallback": true
+  },
+  "no_js": {
+    "h1Visible": true,
+    "cmpRowsRendered": 7,
+    "shopCardsVisible": 9,
+    "faqCount": 6,
+    "overflow": false
+  },
+  "reduced_motion": {
+    "activeTag": "A",
+    "transitionDuration": "0s"
+  },
+  "console_errors": [],
+  "page_errors": []
+}

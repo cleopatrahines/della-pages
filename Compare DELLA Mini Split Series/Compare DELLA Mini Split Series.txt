@@ -1,0 +1,57 @@
+
+
+
+
+
+我现在需要为 dellahome.com 创建 Compare DELLA Mini Split Series 专题落地页面，承接研究型自然流量，同时作为广告落地页，做成html文档放到 C:\Users\18041\Desktop\della-pages\Compare DELLA Mini Split Series 目录下面，，项目相关文件也放在这里，各个系列的信息可以看看"C:\Users\18041\Desktop\Della GEO资料.docx"、以及研究用户手册、https://support.dellahome.com/hc/en-us/categories/39323161385883-User-Manuals-Troubleshoot
+
+
+品牌视觉、ui设计、字体、按钮、样式必须严格参考:
+"C:\Users\18041\Desktop\della-pages\della页面设计规范\della-memorial-day-design-system.md"
+"C:\Users\18041\Desktop\della-pages\della页面设计规范\page.pf-ef33e2e6.json.txt"
+"C:\Users\18041\Desktop\della-pages\della页面设计规范\pf-ef33e2e6.liquid.txt"
+C:\Users\18041\Desktop\della-pages\memorial-day-sale     这里面是一些参考图
+https://dellahome.com/pages/coupon-code
+
+
+
+可以参考的我已经做好的专题页面：
+https://cleopatrahines.github.io/della-pages/DELLA%20vs%20Senville%20Mini%20Split/della-vs-senville-mini-split.html
+https://cleopatrahines.github.io/della-pages/Mini%20Split%20for%20Whole%20House/mini-split-for-whole-house.html
+https://cleopatrahines.github.io/della-pages/Mini%20Split%20for%20Bedroom/mini-split-for-bedroom.html
+https://cleopatrahines.github.io/della-pages/mini-split-for-apartment.html
+https://cleopatrahines.github.io/della-pages/mini-split-for-shed.html
+https://cleopatrahines.github.io/della-pages/mini-split-for-basement.html
+
+
+
+
+你觉得这个页面在视觉设计、交互体验、ui和ux等用户体验方面需要什么，我觉得好看的页面强烈建议你参考学习他们优秀的设计品质：
+https://dellahome.com/pages/coupon-code
+https://store.insta360.com/product/x6
+https://store.insta360.com/product/go-ultra
+https://www.ecoflow.com/us/delta-pro-ultra
+https://www.ecoflow.com/us/smart-home-panel-2
+https://us.govee.com/products/govee-tv-backlight-3-pro
+https://us.govee.com/
+https://www.anker.com/products/a2687-anker-prime-charger-160w-3-ports-gan
+https://www.dreametech.com/collections/robot-vacuum-and-mop-combo
+
+
+你帮我研究一下，我希望你是一名资深 Shopify 前端工程师 + Della HVAC DTC 电商落地页营销增长策略专家，告诉我这个页面结构怎么设计呢，从这个页面的第一性价值来说，我希望这个是一个专题转化购买引导页面，不是有很多文字信息的那种
+
+
+
+这个方案是最好的吗，从这个页面的第一性价值来考虑，不要顺着我的思路回答，如果这个方案不是最优，请直接指出更好的方向，请你先站在反对者角度，猛烈反驳我的方案 再站在支持者角度，说它哪里有价值 最后给出一个折中但更现实的方案，长期有效的方案
+
+
+
+
+
+
+
+
+
+
+
+
