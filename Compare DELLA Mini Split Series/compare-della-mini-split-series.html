@@ -277,17 +277,40 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
 .dcs-page .cmp-verdict-copy{flex:1 1 540px;font-size:14px;line-height:1.6;color:var(--navy-900)}
 .dcs-page .verdict-chip{display:inline-block;padding:2px 9px;border-radius:var(--pill);background:var(--navy-800);color:var(--white);font-size:12px;font-weight:600;margin-right:6px}
 
-.dcs-page .all8-drawer{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.dcs-page .all8-drawer summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;font:600 13.5px/1.3 var(--sans);color:var(--navy-800);cursor:pointer;list-style:none}
-.dcs-page .all8-drawer summary::-webkit-details-marker{display:none}
-.dcs-page .all8-drawer summary::after{content:"+";font-size:18px;font-weight:400}
-.dcs-page .all8-drawer[open] summary::after{content:"−"}
-.dcs-page .all8-table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
-.dcs-page .all8-table{width:100%;border-collapse:collapse;font-size:13px;min-width:740px}
-.dcs-page .all8-table th{text-align:left;padding:12px 16px;background:var(--sky-50);color:var(--navy-900);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line-blue)}
-.dcs-page .all8-table td{padding:11px 16px;border-bottom:1px solid #efede7;color:var(--ink-700);vertical-align:top}
-.dcs-page .all8-table tr:last-child td{border-bottom:0}
-.dcs-page .all8-table td:first-child{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--navy-900);white-space:nowrap}
+/* Full English Master Series Comparison Matrix (Always Open, GEO-Ready) */
+.dcs-page .matrix-wrap{margin-top:42px;scroll-margin-top:calc(var(--hdr,0px) + 74px)}
+.dcs-page .matrix-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.dcs-page .matrix-head h3{font-size:clamp(24px,2.4vw,32px);line-height:1.14;margin-bottom:6px}
+.dcs-page .matrix-head p{font-size:14.5px;color:var(--ink-600);max-width:600px}
+.dcs-page .matrix-filter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--pill);background:var(--sand-100);border:1px solid var(--line)}
+.dcs-page .mx-btn{min-height:36px;padding:0 14px;border-radius:var(--pill);font:600 12.5px/1 var(--sans);color:var(--ink-600);transition:all .18s var(--ease)}
+.dcs-page .mx-btn:hover{color:var(--navy-900)}
+.dcs-page .mx-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white);box-shadow:0 2px 8px rgba(11,19,61,.16)}
+.dcs-page .matrix-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-soft)}
+.dcs-page .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dcs-page .matrix-table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;min-width:920px}
+.dcs-page .matrix-table thead th{text-align:left;padding:14px 16px;background:var(--navy-800);color:var(--white);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.dcs-page .matrix-table tbody tr.mx-group td{padding:9px 16px;background:var(--sand-100);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-600)}
+.dcs-page .matrix-table tbody tr.mx-row{transition:background .15s var(--ease)}
+.dcs-page .matrix-table tbody tr.mx-row:hover{background:#f7faff}
+.dcs-page .matrix-table tbody tr.mx-row td{padding:14px 16px;border-bottom:1px solid #efede7;color:var(--ink-700);vertical-align:top}
+.dcs-page .matrix-table tbody tr.mx-row:last-child td{border-bottom:0}
+.dcs-page .mx-c-series{min-width:148px}
+.dcs-page .mx-series-link{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--blue-600);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(70,111,203,.42);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dcs-page .mx-series-link:hover{color:var(--navy-800);text-decoration-color:var(--navy-800)}
+.dcs-page .mx-subtag{display:block;width:fit-content;margin-top:5px;font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:var(--pill);background:var(--sky-50);color:var(--navy-800);border:1px solid var(--line-blue);white-space:nowrap}
+.dcs-page .mx-subtag--dark{background:#181a1f;color:var(--white);border-color:#181a1f}
+.dcs-page .mx-sys{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:var(--pill);background:var(--sand-100);color:var(--ink-700);white-space:nowrap}
+.dcs-page .mx-sys--mz{background:var(--blue-100);color:var(--navy-800)}
+.dcs-page .mx-pos{min-width:290px;color:var(--ink-700)}
+.dcs-page .mx-spec{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy-900);font-weight:500}
+.dcs-page .mx-spec small{display:block;font-size:12px;font-weight:400;color:var(--ink-600);margin-top:2px;white-space:normal}
+.dcs-page .mx-climate{min-width:175px;font-variant-numeric:tabular-nums;color:var(--navy-900);font-weight:500}
+.dcs-page .mx-climate small{display:block;font-size:12px;font-weight:400;color:var(--ink-600);margin-top:2px}
+.dcs-page .mx-ref{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:var(--pill);white-space:nowrap}
+.dcs-page .mx-ref--454{background:var(--blue-100);color:var(--navy-800);border:1px solid var(--line-blue)}
+.dcs-page .mx-ref--32{background:var(--sand-100);color:var(--ink-700);border:1px solid var(--line)}
+.dcs-page .matrix-foot{padding:12px 18px;background:var(--cream-50);border-top:1px solid var(--line);font-size:12px;color:var(--ink-400);line-height:1.5}
 
 /* =========== 05. BREAKTHROUGH #3B: SHOP BY SERIES OR CONSTRAINT =========== */
 .dcs-page .shop-layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:28px;align-items:start}
@@ -424,6 +447,21 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
   .dcs-page .series-list::-webkit-scrollbar{display:none}
   .dcs-page .series-btn{width:auto;white-space:nowrap;flex:none}
   .dcs-page .sidebar-tip{display:none}
+  /* Tablet & mobile stacked cards for 11-row Master Series Comparison Table — zero horizontal swipe */
+  .dcs-page .matrix-table{min-width:0;display:block}
+  .dcs-page .matrix-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .dcs-page .matrix-table tbody{display:block}
+  .dcs-page .matrix-table tbody tr.mx-group{display:block}
+  .dcs-page .matrix-table tbody tr.mx-group td{display:block;padding:10px 14px}
+  .dcs-page .matrix-table tbody tr.mx-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:16px 14px;border-bottom:1px solid var(--line)}
+  .dcs-page .matrix-table tbody tr.mx-row td{padding:0;border:0;min-width:0}
+  .dcs-page .matrix-table tbody tr.mx-row td::before{content:attr(data-label);display:block;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-400);margin-bottom:3px}
+  .dcs-page .matrix-table tbody tr.mx-row td.mx-c-series{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;min-width:0}
+  .dcs-page .matrix-table tbody tr.mx-row td.mx-c-series::before{display:none}
+  .dcs-page .matrix-table tbody tr.mx-row td.mx-c-series .mx-subtag{margin-top:0}
+  .dcs-page .matrix-table tbody tr.mx-row td.mx-c-pos{grid-column:1/-1;min-width:0}
+  .dcs-page .mx-climate{min-width:0}
+  .dcs-page .mx-spec{white-space:normal}
 }
 @media(max-width:860px){
   .dcs-page .hero{display:flex;flex-direction:column;min-height:0;background:#f4f1ea}
@@ -521,6 +559,7 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
         <a href="#lineup" class="is-active">4-Tier Lineup</a>
         <a href="#upgrades">Key Upgrades</a>
         <a href="#compare">Side-by-Side</a>
+        <a href="#series-matrix">Full Spec Chart</a>
         <a href="#shop">Shop Series</a>
         <a href="#support">Coverage &amp; FAQs</a>
       </div>
@@ -952,33 +991,173 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
         </div>
       </div>
 
-      <details class="all8-drawer">
-        <summary>View all 8 wall-mounted DELLA series in one reference table (Econo through Optima Pro)</summary>
-        <div class="all8-table-wrap">
-          <table class="all8-table">
-            <thead>
-              <tr>
-                <th>Series (Code)</th>
-                <th>Zones</th>
-                <th>SEER2 Range</th>
-                <th>Operating Temp Range*</th>
-                <th>Core Distinction</th>
-                <th>Refrigerant</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Econo (IF)</td><td>Single-Zone</td><td>17</td><td>5°F to 122°F (by model)</td><td>Lowest upfront single-room budget entry</td><td>R-32</td></tr>
-              <tr><td>Motto (JA)</td><td>Single-Zone</td><td>19 – 20.5</td><td>5°F to 118°F</td><td>Everyday smart comfort with 115V &amp; 230V bestsellers</td><td>R-32</td></tr>
-              <tr><td>Umbra (JPB)</td><td>Single-Zone</td><td>19 – 20.5</td><td>5°F to 118°F (updated)</td><td>All-black indoor finish for modern interiors</td><td>R-32</td></tr>
-              <tr><td>Vita (TC/QC)</td><td>Single &amp; Multi (1–5)</td><td>20 – 25</td><td>−4°F (1Z) / −13°F (MZ)</td><td>Year-round smart R-32 mid-tier</td><td>R-32</td></tr>
-              <tr><td>Vario (TL)</td><td>Single &amp; Multi (1–6)</td><td>19 – 22.5</td><td>−4°F (1Z) / −13°F to −22°F (MZ)</td><td>Core bestseller: widest 9K–36K &amp; multi-zone lineup</td><td>R-454B</td></tr>
-              <tr><td>Serena (M)</td><td>Single &amp; Multi (1–2)</td><td>22</td><td>5°F (1Z) / −13°F (MZ)</td><td>CloudAir quiet, soft indirect airflow for bedrooms</td><td>R-32</td></tr>
-              <tr><td>Optima (TP)</td><td>Single &amp; Multi (1–6)</td><td>22 – 24</td><td>−13°F to 131°F</td><td>Ultra Heat cold-climate performance + CloudAir option</td><td>R-454B</td></tr>
-              <tr><td>Optima Pro (TPH)</td><td>Single &amp; Multi (1–6)</td><td>22.5 – 27</td><td>−22°F to 131°F</td><td>Flagship Ultra Hyper Heat + CloudAir soft comfort</td><td>R-454B</td></tr>
-            </tbody>
-          </table>
+      <!-- ALWAYS-OPEN ENGLISH MASTER COMPARISON CHART (CANONICAL DELLA SERIES REFERENCE) -->
+      <div class="matrix-wrap" id="series-matrix" aria-labelledby="matrix-title">
+        <div class="matrix-head">
+          <div>
+            <span class="eyebrow">Complete Series Overview</span>
+            <h3 id="matrix-title">DELLA Mini Split Series Comparison Chart</h3>
+            <p>Every DELLA wall-mounted series and specialty indoor unit compared by system form, core positioning, SEER2 efficiency, operating climate range, and refrigerant.</p>
+          </div>
+          <div class="matrix-filter" role="group" aria-label="Filter series comparison chart">
+            <button type="button" class="mx-btn" aria-pressed="true" data-mx-filter="all">All Lines (11)</button>
+            <button type="button" class="mx-btn" aria-pressed="false" data-mx-filter="wall">Wall-Mounted (8)</button>
+            <button type="button" class="mx-btn" aria-pressed="false" data-mx-filter="specialty">Ceiling &amp; Ducted (3)</button>
+          </div>
         </div>
-      </details>
+
+        <div class="matrix-card">
+          <div class="matrix-scroll">
+            <table class="matrix-table" id="series-matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Series</th>
+                  <th scope="col">System Type</th>
+                  <th scope="col">Core Positioning &amp; Best Use</th>
+                  <th scope="col">SEER2*</th>
+                  <th scope="col">Climate Range*</th>
+                  <th scope="col">Refrigerant</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="mx-group" data-mx-group="wall"><td colspan="6">Wall-Mounted Mini Split Series (8)</td></tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/if-series" target="_blank" rel="noopener">Econo</a>
+                    <span class="mx-subtag">Entry Budget</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys">Single-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Practical entry-level heating and cooling focused on upfront value—ideal for bedrooms, studies, and standalone rooms.</td>
+                  <td class="mx-spec" data-label="SEER2">17</td>
+                  <td class="mx-climate" data-label="Climate Range">Varies by model<small>Confirm on product page</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--32">R-32</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/ja-series" target="_blank" rel="noopener">Motto</a>
+                    <span class="mx-subtag">115V &amp; 230V</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys">Single-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Everyday smart heating and cooling with practical efficiency and 115V/230V choices—DELLA’s core single-room series for bedrooms, home offices, and additions.</td>
+                  <td class="mx-spec" data-label="SEER2">19–20.5</td>
+                  <td class="mx-climate" data-label="Climate Range">5°F to 118°F</td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--32">R-32</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/jbp-series" target="_blank" rel="noopener">Umbra</a>
+                    <span class="mx-subtag mx-subtag--dark">All-Black Finish</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys">Single-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Defined by its sleek all-black indoor cabinet for design-conscious interiors across bedrooms, living rooms, and modern home offices.</td>
+                  <td class="mx-spec" data-label="SEER2">19–20.5</td>
+                  <td class="mx-climate" data-label="Climate Range">5°F to 118°F (updated)<small>Select legacy: 19°F to 118°F</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--32">R-32</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/qc-series" target="_blank" rel="noopener">Vita</a>
+                    <span class="mx-subtag">Year-Round R-32</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys mx-sys--mz">Single-Zone / Multi-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Balanced everyday smart heating, cooling, and efficiency in both single-room and multi-room layouts—well suited for year-round comfort and partial home upgrades.</td>
+                  <td class="mx-spec" data-label="SEER2">1Z: 20–21<small>MZ: 22–25</small></td>
+                  <td class="mx-climate" data-label="Climate Range">1Z: −4°F to 127°F<small>MZ: −13°F to 131°F</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--32">R-32</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/tl-series" target="_blank" rel="noopener">Vario</a>
+                    <span class="mx-subtag">Most Popular</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys mx-sys--mz">Single-Zone / Multi-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Broadest capacity and multi-zone lineup—DELLA’s core bestseller for bedrooms, garages, open living/dining areas, and whole-home multi-room zoning.</td>
+                  <td class="mx-spec" data-label="SEER2">1Z: 19–23*<small>MZ: 19–22.5</small></td>
+                  <td class="mx-climate" data-label="Climate Range">1Z: −4°F to 122°F<small>MZ: −13°F to 131°F (select −22°F)</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--454">R-454B</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/serena-series" target="_blank" rel="noopener">Serena</a>
+                    <span class="mx-subtag">CloudAir™ Option</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys mx-sys--mz">Single-Zone / Multi-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Focused on everyday efficiency and smart comfort; Serena CloudAir upgrades to quiet, soft, indirect draft-free airflow for bedrooms, home offices, and living spaces.</td>
+                  <td class="mx-spec" data-label="SEER2">1Z: 22<small>MZ: 22</small></td>
+                  <td class="mx-climate" data-label="Climate Range">1Z: 5°F to 125°F<small>MZ: −13°F to 125°F</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--32">R-32</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/tp-series" target="_blank" rel="noopener">Optima</a>
+                    <span class="mx-subtag">Ultra Heat · CloudAir™</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys mx-sys--mz">Single-Zone / Multi-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Built for Ultra Heat cold-climate performance and high efficiency; Optima CloudAir adds gentle draft-free airflow for winter heating, bedrooms, and multi-room homes.</td>
+                  <td class="mx-spec" data-label="SEER2">1Z: 23–24<small>MZ: 22–24</small></td>
+                  <td class="mx-climate" data-label="Climate Range">1Z: −13°F to 131°F<small>MZ: −13°F to 131°F (select −22°F)</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--454">R-454B</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="wall">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/ultra-hyper-heat-22-f" target="_blank" rel="noopener">Optima Pro</a>
+                    <span class="mx-subtag">−22°F Hyper Heat</span>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys mx-sys--mz">Single-Zone / Multi-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Flagship Ultra Hyper Heat tier for severe sub-zero heating; Optima Pro CloudAir pairs peak winter capability with quiet, soft indirect indoor airflow.</td>
+                  <td class="mx-spec" data-label="SEER2">1Z: 22.5–25<small>MZ: 24–27</small></td>
+                  <td class="mx-climate" data-label="Climate Range">−22°F to 131°F</td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--454">R-454B</span></td>
+                </tr>
+
+                <tr class="mx-group" data-mx-group="specialty"><td colspan="6">Specialty Indoor Form Factors — Ceiling, Concealed Ducted &amp; Floor/Ceiling (3)</td></tr>
+
+                <tr class="mx-row" data-mx-cat="specialty">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/ceiling-cassette-mini-split" target="_blank" rel="noopener">Ceiling Cassette Mini Split</a>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys mx-sys--mz">Single-Zone / Multi-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Recessed ceiling indoor head offering multi-directional airflow with minimal wall footprint—ideal for drop-ceiling living areas, open plans, offices, retail, and light commercial spaces.</td>
+                  <td class="mx-spec" data-label="SEER2">1Z: 20.5–23<small>MZ: 22–27</small></td>
+                  <td class="mx-climate" data-label="Climate Range">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F to 131°F (by condenser)</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--454">R-454B</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="specialty">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/concealed-ducted-mini-split" target="_blank" rel="noopener">Concealed Ducted Mini Split</a>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys mx-sys--mz">Single-Zone / Multi-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Hidden ducted air handler distributing air through discreet vents for visual cleanliness and flexible register placement in ceilings or attics across bedrooms, living rooms, and offices.</td>
+                  <td class="mx-spec" data-label="SEER2">1Z: 19–20.3<small>MZ: 18.5–22</small></td>
+                  <td class="mx-climate" data-label="Climate Range">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F to 131°F (by condenser)</small></td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--454">R-454B</span></td>
+                </tr>
+
+                <tr class="mx-row" data-mx-cat="specialty">
+                  <td class="mx-c-series" data-label="Series">
+                    <a class="mx-series-link" href="https://dellahome.com/collections/floor-ceiling-mini-split" target="_blank" rel="noopener">Floor/Ceiling Mini Split</a>
+                  </td>
+                  <td data-label="System Type"><span class="mx-sys">Single-Zone</span></td>
+                  <td class="mx-pos mx-c-pos" data-label="Core Positioning &amp; Best Use">Mounts low along the wall or suspended from the ceiling with wide-angle airflow—suited for sunrooms, glass-heavy walls, lofts, guest rooms, and open spaces without upper wall space.</td>
+                  <td class="mx-spec" data-label="SEER2">20–20.5</td>
+                  <td class="mx-climate" data-label="Climate Range">−13°F to 131°F</td>
+                  <td data-label="Refrigerant"><span class="mx-ref mx-ref--454">R-454B</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="matrix-foot">*SEER2 ratings and ambient operating ranges vary by exact model, voltage, and outdoor condenser pairing (for example, current live Vario 12K listings display 20 SEER2; confirm exact AHRI ratings on each product page). Listed low-temperature limits indicate operating ranges rather than guaranteed full rated heating output.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1933,6 +2112,20 @@ body{margin:0;background:#fffefb;font-family:"Poppins","Helvetica Neue",Arial,sa
     var c = (state.config === '2z' || state.config === '3z') ? 'multi' : 'all';
     setShopFilter(s, c, 'Synced from ' + SERIES_META[focus].name + ' comparison', true);
     document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ================= MASTER SERIES COMPARISON MATRIX FILTER ================= */
+  var mxBtns = Array.from(document.querySelectorAll('[data-mx-filter]'));
+  var mxRows = Array.from(document.querySelectorAll('#series-matrix-table tbody tr.mx-row'));
+  var mxGroups = Array.from(document.querySelectorAll('#series-matrix-table tbody tr.mx-group'));
+  mxBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.dataset.mxFilter;
+      mxBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mxFilter === mode ? 'true' : 'false'); });
+      mxRows.forEach(function(r){ r.hidden = (mode !== 'all' && r.dataset.mxCat !== mode); });
+      mxGroups.forEach(function(g){ g.hidden = (mode !== 'all' && g.dataset.mxGroup !== mode); });
+      track('series_matrix_filter', { filter: mode });
+    });
   });
 
   /* ================= SECTION 05: SHOP EXPLORER + MOBILE 4-CARD EXPAND ================= */

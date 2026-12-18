@@ -3,7 +3,7 @@
 - **Project Path:** `C:\Users\18041\Desktop\della-pages\Compare DELLA Mini Split Series`
 - **Primary Deliverable:** `compare-della-mini-split-series.html` (standalone Shopify/PageFly-ready custom HTML, zero theme nav/footer)
 - **Last Updated:** 2026-12-18
-- **Implementation Status:** Complete & Multi-Viewport QA Verified (`k6-qa-report.json` — 100% pass across all 7 viewports; 0 broken images, 0 console/page errors, all 8 bespoke Homary modern-minimalist scenes exported as 4K UHD `3840×2160` high-bitrate WebP)
+- **Implementation Status:** Complete & Multi-Viewport QA Verified (`k8-qa-report.json` — 100% pass across all 7 viewports; 0 broken images, 0 console/page errors, all 8 bespoke Homary modern-minimalist scenes exported as 4K UHD `3840×2160` high-bitrate WebP, plus always-open 11-row English DELLA Master Series Comparison Chart)
 - **Commit / Push Status:** **Approved by owner (2026-12-18)** — scoped V3 publish synced to `cleopatrahines/della-pages` (`master`) with `Compare DELLA Mini Split Series` pinned #1 at the top of `index.html`.
 - **Published GitHub Pages URL:** `https://cleopatrahines.github.io/della-pages/Compare%20DELLA%20Mini%20Split%20Series/compare-della-mini-split-series.html` (top entry on `https://cleopatrahines.github.io/della-pages/`).
 
@@ -19,7 +19,7 @@
 | `PLAN.md` | V3 file map, asset inventory, canonical comparison matrix, and verification plan |
 | `sources.md` | Live-verified 2026-12-18 audit of all 8 wall-mounted series collections, official support manuals, 34+ live product endpoints, and discrepancy log (`Vario 12K` live `20 SEER2` vs legacy `23/21 SEER2` URL slug) |
 | `qa-browser.cjs` | Automated 7-viewport Playwright (`msedge`) QA harness verifying overflow, fonts, bespoke asset purity, external links, 1:1 FAQ JSON-LD parity, all V3 interactive controls, mobile 4-card expand, deep-links, no-JS fallback, and reduced motion |
-| `k1`–`k6-qa-report.json` | Complete audit trail (`k1/k2` V2 baseline; `k3/k4` V3 initial build; `k5/k6` final 4K Homary interior photography rebuild with unobstructed Bento controls) |
+| `k1`–`k8-qa-report.json` | Complete audit trail (`k1/k2` V2 baseline; `k3/k4` V3 initial build; `k5/k6` 4K Homary interior photography rebuild; `k7/k8` always-open 11-row English DELLA Series Comparison Chart + tablet/mobile zero-swipe cards) |
 | `assets/` | Self-hosted `Spectral` (400/500/700) & `Poppins` (400/600) `.woff2` fonts; **8 freshly generated 4K Homary modern-minimalist architectural scene WebPs** (`quality=94, method=6`, zero reused scenes, zero collages/dollhouses): `v4-hero-desktop-4k.webp` (`3840×2160`), `v4-hero-mobile-4k.webp` (`2304×2120`), `v4-bento-cloudair-bedroom-4k.webp` (`3840×2160`), `v4-bento-open-living-4k.webp` (`3840×2160`), `v4-bento-winter-4k.webp` (`3840×2160`), `v4-bento-multizone-4k.webp` (`3840×2160`), `v4-bento-umbra-4k.webp` (`3840×2160`), `v4-cta-closing-4k.webp` (`3840×2160`); plus 24 normalized official Shopify studio tiles (`assets/products/*.webp`) & transparent comparator cutouts (`assets/compare/*.webp`) |
 | `preview/` | Final V3 visual proof: `v3-1440.png`, `v3-1280.png`, `v3-768.png`, `v3-390.png`, `v3-closeup-ladder.png`, `v3-closeup-bento.png`, `v3-closeup-bento-alt.png`, `v3-closeup-compare.png`, `v3-closeup-shop.png`, `v3-closeup-warranty.png` |
 
@@ -38,7 +38,7 @@
   - **Tile 3:** 2-story minimalist Multi-Zone architectural cutaway ↔ `All-Black Umbra` minimalist living room toggle.
 - **04. 3-Column Desktop / 2-Column Mobile Upgrade Comparator:**
   - Defaults to `Motto` | `Vario` | `Optima CloudAir` at `12K` on desktop (`>960px`) and collapses strictly to 2 zero-overflow columns (`Motto` vs `Vario`) on tablet/mobile (`<=960px`).
-  - Live `+$X Step-Up` verdict bar summarizing exact unlocked hardware + when to skip, 4 popular presets, 4 matched capacity locks (`12K / 18K / Dual 9K+12K / Tri 9K+9K+12K`), `Only show differences` toggle, collapsible Technical Specs & Official Manuals, and semantic 8-series overview table drawer.
+  - Live `+$X Step-Up` verdict bar summarizing exact unlocked hardware + when to skip, 4 popular presets, 4 matched capacity locks (`12K / 18K / Dual 9K+12K / Tri 9K+9K+12K`), `Only show differences` toggle, collapsible Technical Specs & Official Manuals, and an **always-open 11-row English Master Series Comparison Chart** (`#series-matrix`, canonical `Della GEO资料.docx` 6-column table with clickable live collection links, filterable `All Lines (11) / Wall-Mounted (8) / Ceiling & Ducted (3)`, converting cleanly to zero-swipe stacked cards at `<=960px`).
 - **05. Hardware-Identity Badged Shop Explorer:**
   - Sticky series sidebar + real-world home constraint chips (`115V Only`, `2–6 Rooms`, `CloudAir Soft Breeze`, `Cold Climate`, `Single-Zone`) + smart zero-state guidance (e.g., `Motto + Multi-Zone` explains Motto is single-zone only).
   - Hardware micro-badges on every `#F5F3ED` studio tile (`CloudAir™`, `−13°F Ultra Heat`, `115V`, `−22°F Hyper Heat`, `All-Black Umbra`), `Compare ↑` jump button on all 17 curated SKUs, and **mobile 4-card collapse** (`Show all 9 matching systems`) eliminating excessive mobile scroll.

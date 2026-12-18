@@ -97,15 +97,15 @@ async function waitImages(page) {
       return { forbidden_old_assets_found: foundForbidden, v4_4k_scene_refs: v4Refs, rendered_4k_dims: sceneDims };
     });
 
-    // 2. Check all external links & strict 8-series wall-mounted scope
+    // 2. Check all external links & confirm specialty indoor units appear ONLY in the canonical overview chart
     report.links = await page.evaluate(() => {
       const ext = Array.from(document.querySelectorAll('a[href^="http"]'));
-      const bodyText = document.body.innerText;
+      const shopAndCmpLinks = Array.from(document.querySelectorAll('#lineup a[href^="http"], #compare .cmp-card a[href^="http"], #shop a[href^="http"]'));
       return {
         total_external: ext.length,
         missing_target_or_rel: ext.filter(a => a.target !== '_blank' || !(a.rel || '').includes('noopener')).map(a => a.href),
-        has_cassette_or_ducted_links: ext.filter(a => /cassette|ducted|floor-ceiling/i.test(a.href)).map(a => a.href),
-        has_cassette_or_ducted_text: /ceiling cassette|concealed ducted|floor.?ceiling/i.test(bodyText)
+        specialty_leaked_into_shop_or_comparator: shopAndCmpLinks.filter(a => /cassette|ducted|floor-ceiling/i.test(a.href)).map(a => a.href),
+        matrix_series_links: document.querySelectorAll('#series-matrix-table .mx-series-link').length
       };
     });
 
@@ -257,6 +257,23 @@ async function waitImages(page) {
     const triOptions = await page.locator('#cmp-select-a option').count();
     await page.click('[data-config="12k"]');
 
+    // 6c-2. Always-Open 11-Row English Master Series Comparison Chart + Filter Pills
+    await page.locator('#series-matrix').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    const matrixAllCount = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#series-matrix-table tr.mx-row')).filter(r => !r.hidden).length
+    );
+    await page.locator('#series-matrix').screenshot({ path: path.join(PREVIEW_DIR, 'v3-closeup-matrix.png') });
+    await page.click('[data-mx-filter="wall"]');
+    const matrixWallCount = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#series-matrix-table tr.mx-row')).filter(r => !r.hidden).length
+    );
+    await page.click('[data-mx-filter="specialty"]');
+    const matrixSpecCount = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#series-matrix-table tr.mx-row')).filter(r => !r.hidden).length
+    );
+    await page.click('[data-mx-filter="all"]');
+
     // 6d. Shop Explorer: Constraint Chips + Smart Zero-State + Compare Specs Jump
     await page.locator('#shop').scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
@@ -303,6 +320,7 @@ async function waitImages(page) {
       diff_only_state: diffOnlyState,
       optima_pro_verdict_has_minus22: optimaProVerdict.includes('−22°F') || optimaProVerdict.includes('Step-Up'),
       tri_zone_selectable_series: triOptions,
+      matrix_row_counts: { all: matrixAllCount, wall: matrixWallCount, specialty: matrixSpecCount },
       shop_115v_cards: chip115vCount,
       smart_zero_state_motto_multi: smartZeroState,
       shop_compare_jump_trio: afterShopCompareJump
