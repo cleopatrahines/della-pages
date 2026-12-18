@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1440,
+    "documentHeight": 10392,
+    "overflow": false,
+    "heroSource": "v4-hero-desktop-4k.webp",
+    "heroDimensions": [
+      3840,
+      2160
+    ],
+    "heroRect": [
+      1440,
+      590
+    ],
+    "ctaDimensions": [
+      3840,
+      2160
+    ],
+    "headings": 1,
+    "pageErrors": []
+  },
+  {
+    "width": 390,
+    "documentHeight": 18265,
+    "overflow": false,
+    "heroSource": "v4-hero-mobile-4k.webp",
+    "heroDimensions": [
+      2160,
+      1944
+    ],
+    "heroRect": [
+      390,
+      350
+    ],
+    "ctaDimensions": [
+      3840,
+      2160
+    ],
+    "headings": 1,
+    "pageErrors": [],
+    "fullPageScreenshot": {
+      "file": "v3-390.png",
+      "size": [
+        390,
+        18265
+      ],
+      "captureMethod": "Three browser screenshot clips at original pixels, joined vertically to avoid the full-page Chrome texture-height repetition."
+    }
+  }
+]

@@ -1,0 +1,354 @@
+{
+  "all_pass": true,
+  "files": [
+    {
+      "file": "v4-hero-desktop-4k.webp",
+      "expected": [
+        3840,
+        2160
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 452218,
+      "detail_crops": [
+        {
+          "file": "v4-hero-desktop-4k-hardware.png",
+          "bounds_px": [
+            2304,
+            389,
+            2995,
+            648
+          ],
+          "dimensions": [
+            691,
+            259
+          ]
+        },
+        {
+          "file": "v4-hero-desktop-4k-stone-linen.png",
+          "bounds_px": [
+            2381,
+            1426,
+            3149,
+            1879
+          ],
+          "dimensions": [
+            768,
+            453
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v4-hero-mobile-4k.webp",
+      "expected": [
+        2160,
+        1944
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        2160,
+        1944
+      ],
+      "bytes": 593538,
+      "detail_crops": [
+        {
+          "file": "v4-hero-mobile-4k-hardware.png",
+          "bounds_px": [
+            605,
+            29,
+            1253,
+            350
+          ],
+          "dimensions": [
+            648,
+            321
+          ]
+        },
+        {
+          "file": "v4-hero-mobile-4k-stone-linen.png",
+          "bounds_px": [
+            583,
+            1400,
+            1426,
+            1847
+          ],
+          "dimensions": [
+            843,
+            447
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v4-bento-cloudair-bedroom-4k.webp",
+      "expected": [
+        3840,
+        2160
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 834312,
+      "detail_crops": [
+        {
+          "file": "v4-bento-cloudair-bedroom-4k-hardware.png",
+          "bounds_px": [
+            1574,
+            410,
+            2458,
+            756
+          ],
+          "dimensions": [
+            884,
+            346
+          ]
+        },
+        {
+          "file": "v4-bento-cloudair-bedroom-4k-textile.png",
+          "bounds_px": [
+            1459,
+            1469,
+            2266,
+            1879
+          ],
+          "dimensions": [
+            807,
+            410
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v4-bento-open-living-4k.webp",
+      "expected": [
+        3840,
+        2160
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 1379868,
+      "detail_crops": [
+        {
+          "file": "v4-bento-open-living-4k-hardware.png",
+          "bounds_px": [
+            2189,
+            540,
+            2688,
+            756
+          ],
+          "dimensions": [
+            499,
+            216
+          ]
+        },
+        {
+          "file": "v4-bento-open-living-4k-material.png",
+          "bounds_px": [
+            1459,
+            1469,
+            2150,
+            1879
+          ],
+          "dimensions": [
+            691,
+            410
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v4-bento-winter-4k.webp",
+      "expected": [
+        3840,
+        2160
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 1392370,
+      "detail_crops": [
+        {
+          "file": "v4-bento-winter-4k-hardware.png",
+          "bounds_px": [
+            384,
+            605,
+            1574,
+            1490
+          ],
+          "dimensions": [
+            1190,
+            885
+          ]
+        },
+        {
+          "file": "v4-bento-winter-4k-snow-wood.png",
+          "bounds_px": [
+            154,
+            1469,
+            883,
+            1987
+          ],
+          "dimensions": [
+            729,
+            518
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v4-bento-multizone-4k.webp",
+      "expected": [
+        3840,
+        2160
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 1225454,
+      "detail_crops": [
+        {
+          "file": "v4-bento-multizone-4k-hardware-left.png",
+          "bounds_px": [
+            691,
+            302,
+            1306,
+            540
+          ],
+          "dimensions": [
+            615,
+            238
+          ]
+        },
+        {
+          "file": "v4-bento-multizone-4k-hardware-right.png",
+          "bounds_px": [
+            2842,
+            583,
+            3226,
+            778
+          ],
+          "dimensions": [
+            384,
+            195
+          ]
+        },
+        {
+          "file": "v4-bento-multizone-4k-material.png",
+          "bounds_px": [
+            614,
+            1274,
+            1421,
+            1706
+          ],
+          "dimensions": [
+            807,
+            432
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v4-bento-umbra-4k.webp",
+      "expected": [
+        3840,
+        2160
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 805854,
+      "detail_crops": [
+        {
+          "file": "v4-bento-umbra-4k-hardware.png",
+          "bounds_px": [
+            1651,
+            346,
+            2458,
+            670
+          ],
+          "dimensions": [
+            807,
+            324
+          ]
+        },
+        {
+          "file": "v4-bento-umbra-4k-material.png",
+          "bounds_px": [
+            2650,
+            1296,
+            3456,
+            1771
+          ],
+          "dimensions": [
+            806,
+            475
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v4-cta-closing-4k.webp",
+      "expected": [
+        3840,
+        2160
+      ],
+      "valid": true,
+      "format": "WEBP",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 390408,
+      "detail_crops": [
+        {
+          "file": "v4-cta-closing-4k-hardware.png",
+          "bounds_px": [
+            2650,
+            410,
+            3341,
+            713
+          ],
+          "dimensions": [
+            691,
+            303
+          ]
+        },
+        {
+          "file": "v4-cta-closing-4k-textile-light.png",
+          "bounds_px": [
+            2419,
+            1231,
+            3187,
+            1663
+          ],
+          "dimensions": [
+            768,
+            432
+          ]
+        }
+      ]
+    }
+  ]
+}

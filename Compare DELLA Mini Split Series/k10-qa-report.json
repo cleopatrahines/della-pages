@@ -1,0 +1,194 @@
+{
+  "version": "v5-editorial",
+  "checked_at": "2026-12-18T10:24:02.388Z",
+  "hygiene_audit": {
+    "banned_terms_found": [],
+    "progress_bar_elements": 0,
+    "faq_mentions_hspf2": true
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+      "docHeight": 8724,
+      "colCVisibleDefault": false,
+      "selectedShopCards": 2
+    },
+    {
+      "width": 1280,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+      "docHeight": 8656,
+      "colCVisibleDefault": false,
+      "selectedShopCards": 2
+    },
+    {
+      "width": 1024,
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+      "docHeight": 9500,
+      "colCVisibleDefault": false,
+      "selectedShopCards": 2
+    },
+    {
+      "width": 768,
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+      "docHeight": 11656,
+      "colCVisibleDefault": false,
+      "selectedShopCards": 2
+    },
+    {
+      "width": 430,
+      "innerWidth": 430,
+      "scrollWidth": 430,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+      "docHeight": 13941,
+      "colCVisibleDefault": false,
+      "selectedShopCards": 2
+    },
+    {
+      "width": 390,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+      "docHeight": 14241,
+      "colCVisibleDefault": false,
+      "selectedShopCards": 2
+    },
+    {
+      "width": 360,
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflow": false,
+      "h1Font": "Spectral, Georgia, serif",
+      "bodyFont": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+      "docHeight": 14427,
+      "colCVisibleDefault": false,
+      "selectedShopCards": 2
+    }
+  ],
+  "images": {
+    "total": 15,
+    "broken": [],
+    "scenes_4k": [
+      {
+        "src": "assets/v4-hero-desktop-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-bento-cloudair-bedroom-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-bento-winter-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-bento-multizone-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-bento-umbra-4k.webp",
+        "w": 3840,
+        "h": 2160
+      },
+      {
+        "src": "assets/v4-cta-closing-4k.webp",
+        "w": 3840,
+        "h": 2160
+      }
+    ]
+  },
+  "links": {
+    "total_external": 38,
+    "missing_target_or_rel": [],
+    "all_8_series_collection_links_present": true,
+    "matrix_series_links": 11
+  },
+  "faq_schema_parity": {
+    "visible_count": 6,
+    "schema_count": 6,
+    "exact_match": true,
+    "mismatches": []
+  },
+  "comparator_logic_tests": {
+    "desktop_vs_mobile_vario_motto_identical": true,
+    "vario_motto_headline": "Vario is $10 more than Motto at Single-Zone 12K",
+    "serena_vs_umbra_tradeoff": {
+      "headline": "Umbra is $60 more than Serena CloudAir at Single-Zone 12K",
+      "gain": "All-black indoor cabinet.",
+      "keeps": "$60 lower listed price; CloudAir micro-perforated louver; higher 22 SEER2 cooling efficiency (vs 20 SEER2); multi-zone availability.",
+      "skip": "Choose Serena CloudAir if softer airflow and higher cooling efficiency matter more than a black cabinet."
+    },
+    "serena_vs_umbra_recognizes_cloudair_loss": true,
+    "add_3rd_col_syncs_shop": {
+      "hasClass": true,
+      "shopCards": 3
+    },
+    "remove_3rd_col_syncs_shop": {
+      "hasClass": false,
+      "shopCards": 2
+    },
+    "lineset_transparency": {
+      "aLine": "Includes 16.4 ft line set",
+      "bLine": "Base unit (line set optional)",
+      "summaryNote": "Note: Vario includes a 16.4 ft line set; Optima's base price excludes optional line-set lengths."
+    }
+  },
+  "interactions": {
+    "lineup_items": 4,
+    "need_rows": 8,
+    "standard_airflow_src": "assets/v4-bento-open-living-4k.webp",
+    "mild_temp_skips_optima_pro": true,
+    "diff_only_visible_rows_vario_optima": 6,
+    "matrix_counts": {
+      "all": 11,
+      "wall": 8,
+      "specialty": 3
+    }
+  },
+  "deep_links": {
+    "valid": {
+      "noteVisible": true,
+      "selA": "serena",
+      "selB": "optima",
+      "tempActive": "-22f"
+    },
+    "invalid_safe_fallback": true
+  },
+  "no_js": {
+    "h1Visible": true,
+    "selectedCards": 2,
+    "matrixRows": 11,
+    "faqCount": 6,
+    "overflow": false
+  },
+  "reduced_motion": {
+    "activeTag": "A",
+    "transitionDuration": "0s"
+  },
+  "console_errors": [],
+  "page_errors": []
+}

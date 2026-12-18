@@ -100,3 +100,24 @@ All handles below returned `HTTP 200 OK` from `https://dellahome.com/products/{h
    - Old `della-serena-series-18000-btu-dual-zone-*` handles returned 404. While `https://dellahome.com/collections/serena-series-multi-zone` is live (12 SKUs), Serena is represented in the V1 comparator via verified `12K` & `18K` Single-Zone CloudAir SKUs and routed to the live Serena Multi-Zone collection when users look for multi-room Serena options.
 4. **Noise dB Measurement Parity:**
    - Different PDPs publish either quiet-mode indoor dBA (`26–30 dB`) or max/outdoor dB (`45 dB` on some multi-zone listings). Only compare indoor dBA across models where comparable indoor ratings exist; never place an outdoor 45 dB figure next to an indoor 27 dB figure.
+
+## 5. New architectural scene imagery (2026-12-18)
+
+Eight unique AI-generated architectural photographs follow the Architectural Mineral Minimalism brief. The white indoor and outdoor unit references are the files `della-indoor-white.png`, `della-outdoor-wall.png`, and `della-system-blue.png` from `Mini Split for Mobile Home/assets/brand-references`. Serena/CloudAir and Umbra use the matching indoor units from `assets/products/serena-12k.webp` and `assets/products/umbra-12k.webp`.
+
+The selected image-generation sources were 1672 × 941 (desktop scenes) and 1192 × 1320 (mobile). A real 4× [Real-ESRGAN General x4v3 neural super-resolution model](https://huggingface.co/qualcomm/Real-ESRGAN-General-x4v3) ran locally through ONNX Runtime DirectML. Source-faithful local detail reconstruction used the [FSRCNN 4× pretrained neural model](https://github.com/Saafke/FSRCNN_Tensorflow) around selected tiny logos, displays, and grille details. The neural results were then cropped and reduced to the delivery dimensions, encoded in WebP quality 94 with method 6. The outputs are AI-super-resolved 4K scene assets; the generator's native frames were smaller.
+
+| Asset | Selected image-generation source |
+|---|---|
+| `v4-hero-desktop-4k.webp` | `exec-942b34a1-2f52-4a5e-a274-ab35d43915dc.png` |
+| `v4-hero-mobile-4k.webp` | `exec-6d5caa45-697d-476b-9545-9810ab529f97.png` |
+| `v4-bento-cloudair-bedroom-4k.webp` | `exec-22f65df3-59da-44d1-8fcd-2187a65cea1a.png` |
+| `v4-bento-open-living-4k.webp` | `exec-a443ba88-83e6-4268-850e-7afcd431af18.png` |
+| `v4-bento-winter-4k.webp` | `exec-71fac8e8-175b-4822-bb94-0c9737f77fe9.png` |
+| `v4-bento-multizone-4k.webp` | `exec-9221a855-5a52-4afc-b3ff-41fb076b689a.png` |
+| `v4-bento-umbra-4k.webp` | `exec-fe0d83ce-f16c-4403-895c-8acd0a2a56e5.png` |
+| `v4-cta-closing-4k.webp` | `exec-ec4da142-3f30-4856-8e9e-76c4f916a0e8.png` |
+
+Original generator files are in the Codex generation folder for this task. `validate-4k.py` checks format and output dimensions and exports unscaled detail crops in `preview/v4-4k-details/`.
+
+Winter image orientation revision: the condenser, raised stand and mounting pad were edited to align parallel to the exterior wall, then processed through the same neural super-resolution pipeline.
