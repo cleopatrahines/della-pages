@@ -208,6 +208,13 @@ async function waitImages(page) {
 
     // 7. Capture clean section close-ups & test remaining interactive widgets
     await page.addStyleTag({ content: '.dcs-page .subnav { position: static !important; }' });
+    await page.locator('.hero').screenshot({ path: path.join(PREVIEW_DIR, 'v5-closeup-hero-1440.png') });
+    await page.locator('.cta-card').screenshot({ path: path.join(PREVIEW_DIR, 'v5-closeup-cta-1440.png') });
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.waitForTimeout(120);
+    await page.locator('.hero').screenshot({ path: path.join(PREVIEW_DIR, 'v5-closeup-hero-1920.png') });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(100);
     await page.locator('#choose').screenshot({ path: path.join(PREVIEW_DIR, 'v5-closeup-lineup.png') });
     await page.locator('#compare').screenshot({ path: path.join(PREVIEW_DIR, 'v5-closeup-compare.png') });
     await page.locator('#differences').screenshot({ path: path.join(PREVIEW_DIR, 'v5-closeup-stories.png') });
