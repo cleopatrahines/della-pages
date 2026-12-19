@@ -15,12 +15,14 @@
 
 ## Page order
 
-1. Hero: H1 and one sentence, no buttons. On phones the hero photo is skipped so the finder sits in the first screen.
+1. Hero: H1 and one sentence, no buttons, open-living photo (v4-bento-open-living-4k) with the Senville cream fade. On phones the hero photo is skipped so the finder sits in the first screen.
 2. `#match` Find Your Series: form on the left, result on the right (stacked under 1024px). Phones get a bottom bar with the current match while the answers are on screen.
 3. `#ladder` Every DELLA Series at the Same Size: one table, four size tabs synced with the finder, rows sorted by price with a 16 ft line set included, the match row marked. Cards on screens under 960px.
 4. `#differences` What Changes Between Series: CloudAir, heating limit, multi-zone, Umbra. Each band has one button that sets the finder.
 5. `#series-matrix` series-level reference chart (ranges, plus ceiling cassette, ducted, floor/ceiling).
-6. Warranty and support strip, 8 FAQs (synced 1:1 with FAQPage JSON-LD), closing CTA.
+6. Trust bar copied from DELLA vs Senville (shipping, 30-day returns, 24/7 support, lifetime coverage), 8 FAQs in the Senville FAQ layout (synced 1:1 with FAQPage JSON-LD), Senville-style closing CTA.
+
+Sizes, tokens and section spacing match the DELLA vs Senville page (container 1240, H2 34-50px, section gap 112px) since 2026-12-19 v2. Copy rule: short, no defensive caveats; the tool and tables carry the detail.
 
 ## Data rules
 

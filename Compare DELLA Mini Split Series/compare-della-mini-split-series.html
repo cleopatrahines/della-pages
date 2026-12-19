@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare DELLA Mini Split Series: Motto, Vario, Serena, Optima &amp; Optima Pro | DELLA</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1952'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3ED%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Compare DELLA mini split series side by side: Econo, Motto, Umbra, Vita, Vario, Serena CloudAir, Optima CloudAir, and Optima Pro. See differences in airflow, heating limits, SEER2, 115V options, multi-zone support, and pricing.">
+  <meta name="description" content="Compare all eight DELLA mini split series at the same size: Econo, Motto, Umbra, Vita, Vario, Serena CloudAir, Optima CloudAir and Optima Pro. Price with line set, heating limit, HSPF2, SEER2 and circuit.">
   <meta property="og:title" content="Compare DELLA Mini Split Series | DELLA">
   <meta property="og:description" content="Compare Motto, Vario, Serena CloudAir, Optima CloudAir, Optima Pro, Umbra, Vita, and Econo side by side by airflow, heating range, efficiency, and system type.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/v4-hero-desktop-4k.webp">
+  <meta property="og:image" content="assets/v4-bento-open-living-4k.webp">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <style>
 @font-face{font-family:"Spectral";src:url("assets/Spectral-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -19,341 +19,351 @@
 @font-face{font-family:"Inter Tight";src:url("assets/InterTight-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url("assets/InterTight-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
-/* Scoped page tokens */
+/* Tokens and scale match the DELLA vs Senville page */
 .dcs-page{
-  --navy-900:#0b133d;
-  --navy-800:#0e1952;
-  --navy-700:#1c2a6b;
-  --blue-500:#5884e7;
-  --blue-600:#466fcb;
-  --blue-100:#edf2ff;
-  --sky-50:#f4f8fd;
-  --cream-50:#fffefb;
-  --sand-100:#f5f3ed;
-  --sand-200:#ebe7dd;
-  --ink-700:#2c3560;
-  --ink-600:#4f5878;
-  --ink-400:#77809a;
-  --line:#e4e1d8;
-  --line-blue:#d4e0f4;
-  --white:#ffffff;
-  --ok:#1f7a55;
-  --warn:#9b2d2d;
+  --navy-900:#0b133d;--navy-800:#0e1952;--navy-700:#1c2a6b;
+  --blue-500:#5884e7;--blue-600:#3f64c4;--blue-300:#9db8ff;--blue-100:#edf2ff;
+  --sky-100:#d8f0f7;--sky-50:#f4f8fd;--cream-50:#fffefb;--sand-100:#f5f3ed;--sand-200:#ebe7dd;
+  --ink-700:#2c3560;--ink-600:#4a5275;--ink-400:#80879f;--line:#e4e1d8;--white:#fff;
   --serif:"Spectral",Georgia,serif;
   --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --container:1200px;
-  --gutter:clamp(16px,4vw,40px);
-  --r-sm:4px;
-  --r-md:8px;
-  --r-lg:12px;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  background:var(--cream-50);
-  color:var(--navy-900);
-  font:400 16px/1.6 var(--sans);
-  -webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
+  --container:1240px;--gutter:clamp(20px,4vw,48px);
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--pill:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);--t-fast:.2s;--t-mid:.36s;
+  --shadow-soft:0 1px 2px rgba(11,19,61,.05),0 14px 34px -16px rgba(11,19,61,.16);
+  --gap:112px;--gap-end:64px;
+  display:block;background:var(--cream-50);color:var(--navy-900);
+  font:400 17px/1.6 var(--sans);letter-spacing:.15px;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
 }
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,0px) + 64px);-webkit-text-size-adjust:100%}
-body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif}
+.dcs-page *,.dcs-page *::before,.dcs-page *::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,0px) + 76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:#fffefb}
 .dcs-page img{display:block;max-width:100%;height:auto}
 .dcs-page a{color:inherit}
-.dcs-page button,.dcs-page select{font:inherit;color:inherit}
-.dcs-page button{background:none;border:0;cursor:pointer;padding:0}
-.dcs-page h1,.dcs-page h2,.dcs-page h3,.dcs-page h4,.dcs-page p,.dcs-page figure,.dcs-page dl,.dcs-page dd,.dcs-page ul{margin:0}
+.dcs-page button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.dcs-page h1,.dcs-page h2,.dcs-page h3,.dcs-page h4,.dcs-page p,.dcs-page figure,.dcs-page dl,.dcs-page dd,.dcs-page dt,.dcs-page ul{margin:0}
 .dcs-page ul{padding:0;list-style:none}
-.dcs-page h1,.dcs-page h2,.dcs-page h3,.dcs-page h4{font-family:var(--serif);font-weight:400;color:var(--navy-900)}
+.dcs-page h1,.dcs-page h2,.dcs-page h3,.dcs-page h4{font-family:var(--serif);font-weight:500;color:var(--navy-900)}
 .dcs-page [hidden]{display:none!important}
-.dcs-page :focus-visible{outline:2px solid var(--blue-500);outline-offset:3px;border-radius:3px}
+.dcs-page :focus-visible{outline:2px solid var(--blue-500);outline-offset:3px;border-radius:4px}
 .dcs-page .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.dcs-page .container{width:min(100% - var(--gutter)*2,var(--container));margin-inline:auto;min-width:0}
+.dcs-page .container{width:min(100% - var(--gutter)*2,var(--container));margin-inline:auto}
+.dcs-page .h2{font-size:clamp(34px,3.6vw,50px);line-height:1.08;letter-spacing:-1.2px}
+.dcs-page .h3{font-size:clamp(24px,2.2vw,30px);line-height:1.18;letter-spacing:-.5px}
 
-/* Typography & controls */
-.dcs-page .h2{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.018em}
-.dcs-page .h3{font-size:clamp(22px,2.1vw,28px);line-height:1.18;letter-spacing:-.014em}
-.dcs-page .lead{font-size:16px;color:var(--ink-600);line-height:1.6}
-
-.dcs-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-sm);font:600 14.5px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
-.dcs-page .btn svg{width:15px;height:15px;flex:none;transition:transform .2s var(--ease)}
+/* Buttons and links */
+.dcs-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid transparent;border-radius:var(--pill);font:500 15.5px/1 var(--sans);letter-spacing:.1px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-mid) var(--ease),transform .15s var(--ease)}
+.dcs-page .btn:active{transform:scale(.97)}
+.dcs-page .btn svg{width:16px;height:16px;flex:none;transition:transform var(--t-fast) var(--ease)}
 .dcs-page .btn:hover svg{transform:translateX(3px)}
-.dcs-page .btn-navy{background:var(--navy-800);color:var(--white);border-color:var(--navy-800)}
-.dcs-page .btn-navy:hover{background:var(--navy-700);border-color:var(--navy-700);color:var(--white)}
-.dcs-page .btn-outline{background:var(--white);color:var(--navy-900);border-color:rgba(14,25,82,.26)}
-.dcs-page .btn-outline:hover{background:var(--sky-50);border-color:var(--navy-800);color:var(--navy-900)}
-.dcs-page .btn-white{background:var(--white);color:var(--navy-900);border-color:var(--white)}
-.dcs-page .btn-white:hover{background:var(--blue-100);border-color:var(--blue-100);color:var(--navy-900)}
-.dcs-page .btn-ghost-white{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
+.dcs-page .btn-navy{background:var(--navy-800);color:var(--white)}
+.dcs-page .btn-navy:hover{background:var(--navy-700);box-shadow:0 12px 26px -12px rgba(14,25,82,.58)}
+.dcs-page .btn-white{background:var(--white);color:var(--navy-900)}
+.dcs-page .btn-white:hover{background:var(--sky-100)}
+.dcs-page .btn-ghost-white{border-color:rgba(255,255,255,.6);color:var(--white)}
 .dcs-page .btn-ghost-white:hover{background:var(--white);color:var(--navy-900);border-color:var(--white)}
-.dcs-page .btn-sm{min-height:40px;padding:0 16px;font-size:14px}
-
-.dcs-page .link-arrow{display:inline-flex;align-items:center;gap:6px;font:600 14.5px/1.3 var(--sans);color:var(--navy-800);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgba(14,25,82,.35);transition:color .18s var(--ease),text-decoration-color .18s var(--ease)}
-.dcs-page .link-arrow:hover{color:var(--blue-600);text-decoration-color:currentColor}
-.dcs-page .link-arrow svg{width:14px;height:14px;flex:none;transition:transform .18s var(--ease)}
+.dcs-page .link-arrow{display:inline-flex;align-items:center;gap:8px;font:500 15.5px/1.3 var(--sans);color:var(--navy-800);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:rgba(14,25,82,.3);transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
+.dcs-page .link-arrow:hover{color:var(--navy-700);text-decoration-color:currentColor}
+.dcs-page .link-arrow svg{width:16px;height:16px;flex:none;transition:transform var(--t-fast) var(--ease)}
 .dcs-page .link-arrow:hover svg{transform:translateX(3px)}
 
-/* Section rhythm */
-.dcs-page .sec{padding:64px 0;scroll-margin-top:calc(var(--hdr,0px) + 56px)}
-.dcs-page .sec--tight{padding:52px 0}
-.dcs-page .sec--spacious{padding:76px 0}
+/* Sections */
+.dcs-page :is(.sec,.faq){padding:var(--gap) 0}
+.dcs-page :is(.sec,.faq):not(.bg-white) + :is(.sec,.faq,.cta):not(.bg-white){padding-top:0}
 .dcs-page .bg-white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dcs-page .bg-sand{background:var(--sand-100);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dcs-page .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;margin-bottom:32px}
+.dcs-page .sec-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:40px}
+.dcs-page .sec-bar > *{min-width:0}
+.dcs-page .sec-bar p{flex-basis:100%;margin-top:-6px;color:var(--ink-600);font-size:17px}
 
+/* Hero */
+.dcs-page .hero{position:relative;height:clamp(360px,27vw,440px);overflow:hidden;background:#ebe9e4}
+.dcs-page .hero-media{position:absolute;inset:0;display:block}
+.dcs-page .hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.dcs-page .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,252,246,.95) 0%,rgba(255,252,246,.84) 34%,rgba(255,252,246,.3) 52%,rgba(255,252,246,0) 64%);pointer-events:none}
+.dcs-page .hero .container{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center}
+.dcs-page .hero-copy{width:min(100%,600px)}
+.dcs-page .hero h1{font-size:clamp(46px,4.4vw,66px);line-height:.98;letter-spacing:-2px;margin-bottom:18px}
+.dcs-page .hero-sub{color:var(--ink-700);font-size:19px;line-height:1.58}
 
-/* 01. Hero */
-.dcs-page .hero{position:relative;min-height:clamp(300px,24vw,360px);display:flex;align-items:center;overflow:hidden;background:#e6e7e5}
-.dcs-page .hero-media{position:absolute;inset:0;z-index:0}
-.dcs-page .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,244,241,.48) 0%,rgba(244,244,241,.2) 38%,rgba(244,244,241,0) 48%);pointer-events:none}
-.dcs-page .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.dcs-page .hero-inner{position:relative;z-index:1;width:100%;padding:36px 0}
-.dcs-page .hero-copy{max-width:min(540px,40vw)}
-.dcs-page .hero h1{font-size:clamp(36px,4vw,52px);line-height:1.06;letter-spacing:-.022em;margin-bottom:12px;color:var(--navy-900)}
-.dcs-page .hero-sub{font-size:17px;line-height:1.58;color:var(--ink-700)}
-
-/* Section navigation bar */
-.dcs-page .subnav{position:sticky;top:var(--hdr,0px);z-index:30;background:rgba(255,254,251,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dcs-page .subnav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px}
-.dcs-page .subnav-brand{font:500 15.5px/1 var(--serif);color:var(--navy-900);white-space:nowrap}
-.dcs-page .subnav-links{display:flex;align-items:center;gap:24px;overflow-x:auto;min-width:0;scrollbar-width:none}
+/* Sub-nav */
+.dcs-page .subnav{position:sticky;top:var(--hdr,0px);z-index:30;background:rgba(255,254,251,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.dcs-page .subnav .container{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.dcs-page .subnav-title{font:500 20px/1 var(--serif);letter-spacing:-.3px;white-space:nowrap}
+.dcs-page .subnav-links{display:flex;align-self:stretch;gap:2px;margin:0 auto 0 28px;overflow-x:auto;scrollbar-width:none}
 .dcs-page .subnav-links::-webkit-scrollbar{display:none}
-.dcs-page .subnav-links a{position:relative;display:inline-flex;align-items:center;min-height:52px;font-size:14px;font-weight:500;color:var(--ink-600);text-decoration:none;white-space:nowrap;transition:color .18s var(--ease)}
+.dcs-page .subnav-links a{position:relative;display:flex;align-items:center;padding:0 13px;color:var(--ink-600);font-size:14.5px;text-decoration:none;white-space:nowrap;transition:color var(--t-fast) var(--ease)}
+.dcs-page .subnav-links a::after{content:"";position:absolute;left:13px;right:13px;bottom:0;height:2px;background:var(--navy-800);transform:scaleX(0);transition:transform var(--t-mid) var(--ease)}
 .dcs-page .subnav-links a:hover,.dcs-page .subnav-links a.is-active{color:var(--navy-900)}
-.dcs-page .subnav-links a.is-active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--navy-800)}
-
-/* 04. What Changes Between Series (4 Independent Editorial Bands) */
-.dcs-page .diff-stack{display:flex;flex-direction:column;gap:56px}
-.dcs-page .story-band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px 48px;align-items:center}
-.dcs-page .story-band--rev{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
-.dcs-page .story-media{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--sand-100);aspect-ratio:16/9}
-.dcs-page .story-media img{width:100%;height:100%;object-fit:cover}
-.dcs-page .story-body{display:flex;flex-direction:column;gap:14px}
-.dcs-page .story-copy{font-size:15.5px;line-height:1.62;color:var(--ink-600)}
-.dcs-page .story-callout{padding:14px 16px;border-left:3px solid var(--navy-800);background:var(--sky-50);font-size:14px;line-height:1.55;color:var(--navy-900)}
-.dcs-page .zone-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:6px;border-top:1px solid var(--line)}
-.dcs-page .zone-split h4{font-family:var(--sans);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--navy-900);margin-bottom:4px}
-.dcs-page .zone-split p{font-size:14px;color:var(--ink-600);line-height:1.5}
-.dcs-page .col-directory{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
-.dcs-page .col-dir-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-400);margin-bottom:12px;display:block}
-.dcs-page .col-dir-links{display:flex;flex-wrap:wrap;gap:10px 24px}
-/* 06. Full Specifications Table (Clean Editorial Grid, Sticky Col 1 on Small Screens) */
-.dcs-page .matrix-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
-.dcs-page .matrix-head p{font-size:15px;color:var(--ink-600);margin-top:6px}
-.dcs-page .matrix-filter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:var(--r-sm);background:var(--sand-100);border:1px solid var(--line)}
-.dcs-page .mx-btn{min-height:34px;padding:0 13px;border-radius:3px;font:500 13.5px/1 var(--sans);color:var(--ink-600);transition:all .16s var(--ease)}
-.dcs-page .mx-btn:hover{color:var(--navy-900)}
-.dcs-page .mx-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white);font-weight:600}
-
-.dcs-page .matrix-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.dcs-page .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.dcs-page .matrix-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.48;min-width:920px}
-.dcs-page .matrix-table thead th{text-align:left;padding:13px 16px;background:var(--navy-800);color:var(--white);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.dcs-page .matrix-table tbody tr.mx-group td{padding:8px 16px;background:var(--sand-100);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-600)}
-.dcs-page .matrix-table tbody tr.mx-row td{padding:13px 16px;border-bottom:1px solid #efede7;color:var(--ink-700);vertical-align:top;background:var(--white)}
-.dcs-page .matrix-table tbody tr.mx-row:hover td{background:#f8fbfe}
-.dcs-page .matrix-table tbody tr.mx-row:last-child td{border-bottom:0}
-.dcs-page .mx-series-link{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--navy-800);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(14,25,82,.35);white-space:nowrap}
-.dcs-page .mx-series-link:hover{color:var(--blue-600);text-decoration-color:currentColor}
-.dcs-page .mx-pos{min-width:240px}
-.dcs-page .mx-num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy-900)}
-.dcs-page .mx-num small{display:block;font-size:12.5px;color:var(--ink-600);margin-top:2px;white-space:normal}
-.dcs-page .matrix-foot{padding:12px 16px;background:var(--cream-50);border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-400);line-height:1.5}
-.dcs-page .matrix-swipe-hint{display:none;font-size:12.5px;color:var(--ink-400);margin-bottom:8px}
-
-/* 07. Ownership Support Strip, Compact FAQ & Closing CTA */
-.dcs-page .support-strip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 48px;align-items:start}
-.dcs-page .support-strip p{font-size:15px;color:var(--ink-600);line-height:1.62;margin-top:10px}
-.dcs-page .support-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-top:4px}
-.dcs-page .support-point{border-top:1px solid rgba(14,25,82,.16);padding-top:10px}
-.dcs-page .support-point strong{display:block;font-size:14.5px;color:var(--navy-900);margin-bottom:3px}
-.dcs-page .support-point span{display:block;font-size:13.5px;color:var(--ink-600);line-height:1.48}
-.dcs-page .support-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}
-
-.dcs-page .faq-grid{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);gap:32px 52px;align-items:start}
-.dcs-page .faq-list{border-top:1px solid var(--line)}
-.dcs-page .faq-item{border-bottom:1px solid var(--line)}
-.dcs-page .faq-item summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:16px;min-height:58px;padding:16px 0;font:500 19px/1.3 var(--serif);color:var(--navy-900);cursor:pointer;list-style:none;transition:color .18s var(--ease)}
-.dcs-page .faq-item summary::-webkit-details-marker{display:none}
-.dcs-page .faq-item summary::after{content:"";justify-self:end;width:8px;height:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);transition:transform .18s var(--ease)}
-.dcs-page .faq-item summary:hover,.dcs-page .faq-item[open] summary{color:var(--blue-600)}
-.dcs-page .faq-item[open] summary::after{transform:translateY(3px) rotate(225deg)}
-.dcs-page .faq-ans{padding:0 28px 18px 0;font-size:15px;line-height:1.65;color:var(--ink-600)}
-
-.dcs-page .cta-wrap{padding:0 0 68px}
-.dcs-page .cta-card{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--navy-900);min-height:370px;display:flex;align-items:center}
-.dcs-page .cta-media{position:absolute;inset:0;z-index:0}
-.dcs-page .cta-media img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
-.dcs-page .cta-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,61,.9) 0%,rgba(11,19,61,.76) 44%,rgba(11,19,61,.08) 68%,rgba(11,19,61,0) 100%)}
-.dcs-page .cta-body{position:relative;z-index:1;max-width:520px;padding:40px 44px;color:var(--white)}
-.dcs-page .cta-body h2{color:var(--white);margin-bottom:10px}
-.dcs-page .cta-body p{color:rgba(255,255,255,.86);font-size:15.5px;line-height:1.58;margin-bottom:22px}
-.dcs-page .cta-actions{display:flex;flex-wrap:wrap;gap:12px}
-/* Motion tokens */
-.dcs-page{--t-fast:.16s;--t-mid:.24s}
-.dcs-page .sec-title{margin-bottom:24px}
-.dcs-page .subnav-cta{flex:none}
+.dcs-page .subnav-links a.is-active::after{transform:scaleX(1)}
+.dcs-page .subnav .btn{min-height:42px;padding:0 22px;font-size:14.5px}
 
 /* 01. Find your series */
-.dcs-page .fit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
-.dcs-page .fit-form{display:grid;gap:20px;padding:22px;border-radius:var(--r-md);background:var(--sand-100);border:1px solid var(--line)}
+.dcs-page #match{padding-top:56px}
+.dcs-page .fit{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:stretch}
+.dcs-page .fit-form{display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:28px;border-radius:var(--r-lg);background:var(--sand-100)}
 .dcs-page fieldset{margin:0;padding:0;border:0;min-width:0}
-.dcs-page .field-label{display:block;float:left;width:100%;margin-bottom:9px;padding:0;color:var(--navy-900);font-size:15px;font-weight:600;line-height:1.35}
-.dcs-page .seg-radio{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:var(--r-sm);background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.dcs-page .field-label{display:block;float:left;width:100%;margin-bottom:10px;padding:0;color:var(--navy-900);font:500 19px/1.25 var(--serif);letter-spacing:-.2px}
+.dcs-page .seg-radio{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:var(--r-md);background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
 .dcs-page .seg-radio.seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .dcs-page .seg-radio.seg-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dcs-page .seg-radio.seg-3.seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dcs-page .seg-radio label{position:relative;display:block}
-.dcs-page .seg-radio label[hidden]{display:none}
 .dcs-page .seg-radio input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.dcs-page .seg-radio span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border-radius:3px;color:var(--ink-600);font-size:14px;font-weight:500;text-align:center;line-height:1.2;transition:background var(--t-mid) var(--ease),color var(--t-mid) var(--ease)}
+.dcs-page .seg-radio span{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 10px;border-radius:10px;color:var(--ink-600);font-size:15.5px;font-weight:500;text-align:center;line-height:1.2;transition:background var(--t-mid) var(--ease),color var(--t-mid) var(--ease)}
 .dcs-page .seg-radio label:hover span{color:var(--navy-900)}
 .dcs-page .seg-radio input:checked + span{background:var(--navy-800);color:var(--white)}
 .dcs-page .seg-radio input:focus-visible + span{outline:2px solid var(--blue-500);outline-offset:2px}
-.dcs-page .seg-wrap[hidden]{display:none}
 
-.dcs-page .fit-result{border:1px solid var(--line);border-radius:var(--r-md);background:var(--white);overflow:hidden}
-.dcs-page .fit-pick{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 22px;align-items:center;padding:22px 24px}
-.dcs-page .fit-pick img{grid-row:1/3;width:100%;aspect-ratio:1/1;object-fit:contain;transition:opacity var(--t-mid) var(--ease)}
+.dcs-page .fit-result{display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--white);box-shadow:0 0 0 1px var(--line),var(--shadow-soft);overflow:hidden}
+.dcs-page .fit-pick{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 28px;align-items:center;padding:32px}
+.dcs-page .fit-pick img{grid-row:1/3;width:100%;aspect-ratio:1/1;object-fit:contain}
 .dcs-page .fit-pick > div{align-self:end}
-.dcs-page .fit-pick h3{font-size:clamp(23px,2.1vw,28px);line-height:1.15;letter-spacing:-.012em}
-.dcs-page .fit-kit{margin-top:6px;color:var(--ink-600);font-size:14.5px;line-height:1.5}
-.dcs-page .fit-buy{grid-column:2;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:6px}
-.dcs-page .fit-price{font:700 28px/1 var(--serif);letter-spacing:-.01em;color:var(--navy-900);font-variant-numeric:tabular-nums}
-.dcs-page .fit-flag{margin:0 24px;padding:12px 14px;border-left:3px solid var(--navy-800);background:var(--sky-50);font-size:14.5px;line-height:1.5;color:var(--navy-900)}
-.dcs-page .fit-alts{border-top:1px solid var(--line);margin-top:18px}
-.dcs-page .fit-flag[hidden] + .fit-alts{margin-top:0}
-.dcs-page .fit-alts li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid #efede7}
-.dcs-page .fit-alts li[hidden]{display:none}
-.dcs-page .fit-alt-k{font-size:14px;color:var(--ink-600)}
-.dcs-page .fit-alt-k strong{font:700 20px/1 var(--serif);color:var(--navy-900);font-variant-numeric:tabular-nums}
-.dcs-page .fit-alt-v{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--navy-900)}
-.dcs-page .fit-alt-name{font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(14,25,82,.3);transition:text-decoration-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-.dcs-page .fit-alt-v:hover .fit-alt-name{color:var(--blue-600);text-decoration-color:currentColor}
-.dcs-page .fit-alt-why{font-size:14px;color:var(--ink-600);line-height:1.45}
-.dcs-page .fit-note{padding:12px 24px 18px;color:var(--ink-400);font-size:13px;line-height:1.5}
+.dcs-page .fit-pick h3{font-size:clamp(30px,2.6vw,38px);line-height:1.1;letter-spacing:-.8px}
+.dcs-page .fit-kit{margin-top:10px;color:var(--ink-600);font-size:16.5px;line-height:1.5}
+.dcs-page .fit-buy{grid-column:2;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}
+.dcs-page .fit-price{font:700 36px/1 var(--serif);letter-spacing:-.4px;color:var(--navy-900);font-variant-numeric:tabular-nums}
+.dcs-page .fit-flag{margin:0 32px 24px;padding:14px 18px;border-radius:var(--r-sm);background:var(--sky-50);font-size:16px;line-height:1.5}
+.dcs-page .fit-alts{border-top:1px solid var(--line)}
+.dcs-page .fit-alts li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;align-items:center;padding:20px 32px;border-bottom:1px solid #efede7}
+.dcs-page .fit-alt-k{font-size:15.5px;color:var(--ink-600)}
+.dcs-page .fit-alt-k strong{font:700 25px/1 var(--serif);color:var(--navy-900);font-variant-numeric:tabular-nums}
+.dcs-page .fit-alt-v{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--navy-900)}
+.dcs-page .fit-alt-name{font:500 19px/1.25 var(--serif);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:rgba(14,25,82,.3);transition:text-decoration-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.dcs-page .fit-alt-v:hover .fit-alt-name{color:var(--navy-700);text-decoration-color:currentColor}
+.dcs-page .fit-alt-why{font-size:15.5px;color:var(--ink-600);line-height:1.45}
+.dcs-page .fit-note{margin-top:auto;padding:16px 32px 22px;color:var(--ink-400);font-size:14.5px;line-height:1.5}
 .dcs-page .fit-bar{display:none}
-@media(max-width:767px){
-  .dcs-page .fit-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,254,251,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,19,61,.08);font-size:14.5px;color:var(--navy-900);transform:translateY(110%);transition:transform var(--t-mid) var(--ease);pointer-events:none}
-  .dcs-page .fit-bar.is-on{transform:none;pointer-events:auto}
-  .dcs-page .fit-bar strong{font:700 18px/1 var(--serif);margin-left:4px;font-variant-numeric:tabular-nums}
-}
 
-/* 02. Same-size ladder */
-.dcs-page .tab-group{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:var(--r-sm);background:var(--sand-100);border:1px solid var(--line)}
-.dcs-page .tab-btn{min-height:36px;padding:0 13px;border-radius:3px;font:500 13.5px/1 var(--sans);color:var(--ink-600);transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+/* 02. Same-size table */
+.dcs-page .tab-group{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--pill);background:var(--sand-100)}
+.dcs-page .tab-btn{min-height:44px;padding:0 20px;border-radius:var(--pill);font:500 15px/1 var(--sans);color:var(--ink-600);transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
 .dcs-page .tab-btn:hover{color:var(--navy-900)}
-.dcs-page .tab-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white);font-weight:600}
-.dcs-page .lad-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.dcs-page .lad-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
-.dcs-page .lad-table thead th{text-align:left;padding:12px 14px;background:var(--navy-800);color:var(--white);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.dcs-page .lad-table td,.dcs-page .lad-table tbody th{padding:12px 14px;border-bottom:1px solid #efede7;vertical-align:middle;text-align:left;color:var(--navy-900);font-weight:400;transition:background var(--t-mid) var(--ease)}
+.dcs-page .tab-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white)}
+.dcs-page .lad-card{background:var(--white);border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--line),var(--shadow-soft);overflow:hidden}
+.dcs-page .lad-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.dcs-page .lad-table thead th{text-align:left;padding:16px 18px;background:var(--navy-800);color:var(--white);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.dcs-page .lad-table td,.dcs-page .lad-table tbody th{padding:16px 18px;border-bottom:1px solid #efede7;vertical-align:middle;text-align:left;color:var(--navy-900);font-weight:400;transition:background var(--t-mid) var(--ease)}
 .dcs-page .lad-table tbody tr:last-child > *{border-bottom:0}
-.dcs-page .lad-table tbody th{display:flex;align-items:center;gap:12px;min-width:220px}
-.dcs-page .lad-table tbody th img{width:56px;height:auto;flex:none}
-.dcs-page .lad-name{display:block;font:500 17px/1.2 var(--serif);color:var(--navy-900)}
-.dcs-page .lad-model{display:block;font-size:12.5px;color:var(--ink-400);margin-top:2px}
-.dcs-page .lad-price{display:block;font:700 18px/1.2 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
-.dcs-page .cost-sub{display:block;font-size:12.5px;color:var(--ink-600);margin-top:2px}
+.dcs-page .lad-table tbody th{display:flex;align-items:center;gap:16px;min-width:240px}
+.dcs-page .lad-table tbody th img{width:64px;height:auto;flex:none}
+.dcs-page .lad-name{display:block;font:500 20px/1.2 var(--serif)}
+.dcs-page .lad-model{display:block;font-size:13.5px;color:var(--ink-400);margin-top:2px}
+.dcs-page .lad-tag{display:block;margin-top:4px;font:600 13px/1.2 var(--sans);color:var(--blue-600)}
+.dcs-page .lad-price{display:block;font:700 21px/1.2 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dcs-page .cost-sub{display:block;font-size:13.5px;color:var(--ink-600);margin-top:2px}
 .dcs-page .lad-go{text-align:right!important;white-space:nowrap}
 .dcs-page .lad-row.is-pick > *{background:var(--blue-100)}
-.dcs-page .lad-tag{display:block;margin-top:4px;font:600 12.5px/1.2 var(--sans);color:var(--blue-600)}
 .dcs-page .lad-row.is-pair > *{background:var(--sky-50)}
-.dcs-page .lad-foot{padding:12px 16px;background:var(--cream-50);border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-400);line-height:1.55}
-.dcs-page .col-dir-label{font:600 12px/1.2 var(--sans)}
-.dcs-page .story-links{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.dcs-page .lad-foot{padding:16px 20px;background:var(--cream-50);border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-400);line-height:1.55}
+.dcs-page .col-directory{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 28px;margin-top:36px}
+.dcs-page .col-dir-label{font:500 22px/1.2 var(--serif)}
+.dcs-page .col-dir-links{display:flex;flex-wrap:wrap;gap:10px 24px}
 
-@media(max-width:1024px){
+/* 03. What changes */
+.dcs-page .diff-stack{display:flex;flex-direction:column;gap:88px}
+.dcs-page .story-band{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px 72px;align-items:center}
+.dcs-page .story-band--rev{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+.dcs-page .story-media{border-radius:var(--r-lg);overflow:hidden;background:var(--sand-100);aspect-ratio:5/4}
+.dcs-page .story-media img{width:100%;height:100%;object-fit:cover}
+.dcs-page .story-body{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.dcs-page .story-copy{font-size:17.5px;line-height:1.65;color:var(--ink-600)}
+.dcs-page .temp-list{width:100%;border-top:1px solid var(--navy-900)}
+.dcs-page .temp-list div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.dcs-page .temp-list dt{font:500 26px/1.1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.dcs-page .temp-list dd{font-size:16.5px;color:var(--ink-700)}
+.dcs-page .zone-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;padding-top:18px;border-top:1px solid var(--line)}
+.dcs-page .zone-split h4{font-size:21px;line-height:1.2;margin-bottom:6px}
+.dcs-page .zone-split p{font-size:16.5px;color:var(--ink-600);line-height:1.55}
+.dcs-page .story-links{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+
+/* 04. Reference chart */
+.dcs-page .mx-filter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--pill);background:var(--sand-100)}
+.dcs-page .mx-btn{min-height:44px;padding:0 20px;border-radius:var(--pill);font:500 15px/1 var(--sans);color:var(--ink-600);transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.dcs-page .mx-btn:hover{color:var(--navy-900)}
+.dcs-page .mx-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white)}
+.dcs-page .matrix-card{background:var(--white);border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.dcs-page .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dcs-page .matrix-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;min-width:940px}
+.dcs-page .matrix-table thead th{text-align:left;padding:16px 18px;background:var(--navy-800);color:var(--white);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.dcs-page .matrix-table tr.mx-group td{padding:10px 18px;background:var(--sand-100);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-600)}
+.dcs-page .matrix-table tr.mx-row td{padding:16px 18px;border-bottom:1px solid #efede7;color:var(--ink-700);vertical-align:top;background:var(--white)}
+.dcs-page .matrix-table tr.mx-row:last-child td{border-bottom:0}
+.dcs-page .mx-series-link{font:500 19px/1.2 var(--serif);color:var(--navy-800);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgba(14,25,82,.3);white-space:nowrap}
+.dcs-page .mx-series-link:hover{text-decoration-color:currentColor}
+.dcs-page .mx-num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy-900)}
+.dcs-page .mx-num small{display:block;font-size:13.5px;color:var(--ink-600);margin-top:2px}
+.dcs-page .matrix-foot{padding:16px 20px;background:var(--cream-50);border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-400);line-height:1.5}
+
+/* Trust bar: same as DELLA vs Senville */
+.dcs-page .trust{background:var(--sand-100)}
+.dcs-page .trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.dcs-page .trust-item{display:flex;align-items:flex-start;gap:16px;padding:42px 26px;border-left:1px solid var(--sand-200);text-decoration:none}
+.dcs-page .trust-item:first-child{border-left:0;padding-left:0}
+.dcs-page .trust-item:hover h3{text-decoration:underline;text-underline-offset:4px}
+.dcs-page .trust-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border:1px solid var(--navy-900);border-radius:50%;color:var(--navy-900);transition:background var(--t-mid) var(--ease),color var(--t-mid) var(--ease)}
+.dcs-page .trust-item:hover .trust-icon{background:var(--navy-800);color:var(--white)}
+.dcs-page .trust-icon svg{width:22px;height:22px}
+.dcs-page .trust-item h3{margin:2px 0 6px;font-size:20px;line-height:1.2;letter-spacing:-.3px}
+.dcs-page .trust-item p{color:var(--ink-600);font-size:14.5px;line-height:1.5}
+
+/* FAQ: same as DELLA vs Senville */
+.dcs-page .trust + .faq{padding-top:var(--gap)}
+.dcs-page .faq-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.45fr);grid-template-areas:"title title" "help list";grid-template-rows:auto 1fr;column-gap:72px;align-items:start}
+.dcs-page .faq-side{display:contents}
+.dcs-page .faq-side .h2{grid-area:title;margin-bottom:38px}
+.dcs-page .faq-grid > .faq-list{grid-area:list}
+.dcs-page .faq-help{grid-area:help;display:flex;align-items:center;gap:16px;padding:22px;border-radius:var(--r-md);background:var(--sand-100)}
+.dcs-page .faq-help-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy-800);color:var(--white)}
+.dcs-page .faq-help-icon svg{width:21px;height:21px}
+.dcs-page .faq-help strong{display:block;margin-bottom:2px;font:500 20px/1.2 var(--serif)}
+.dcs-page .faq-help a{font-size:15px}
+.dcs-page .faq-list{border-top:1px solid var(--navy-900)}
+.dcs-page .faq-item{border-bottom:1px solid var(--line)}
+.dcs-page .faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;font:400 22px/1.35 var(--serif);letter-spacing:-.3px;list-style:none;cursor:pointer;transition:color var(--t-fast) var(--ease)}
+.dcs-page .faq-item summary::-webkit-details-marker{display:none}
+.dcs-page .faq-item summary:hover{color:var(--navy-700)}
+.dcs-page .faq-plus{position:relative;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;transition:background var(--t-mid) var(--ease),border-color var(--t-mid) var(--ease),color var(--t-mid) var(--ease)}
+.dcs-page .faq-plus::before,.dcs-page .faq-plus::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform var(--t-mid) var(--ease)}
+.dcs-page .faq-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.dcs-page .faq-item summary:hover .faq-plus{border-color:var(--navy-800)}
+.dcs-page .faq-item[open] .faq-plus{background:var(--navy-800);border-color:var(--navy-800);color:var(--white)}
+.dcs-page .faq-item[open] .faq-plus::after{transform:translate(-50%,-50%) rotate(0)}
+.dcs-page .faq-a p{padding:0 54px 26px 0;color:var(--ink-600);font-size:16px;line-height:1.68}
+
+/* Closing CTA: same as DELLA vs Senville */
+.dcs-page .cta{padding:var(--gap) 0 var(--gap-end)}
+.dcs-page .cta-card{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--navy-900);color:var(--white);isolation:isolate}
+.dcs-page .cta-media{position:absolute;inset:0;z-index:-1}
+.dcs-page .cta-media img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.dcs-page .cta-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0b133d 0%,#0b133d 34%,rgba(11,19,61,.78) 44%,rgba(11,19,61,.16) 56%,rgba(11,19,61,0) 64%)}
+.dcs-page .cta-copy{padding:86px 72px;width:min(100%,640px)}
+.dcs-page .cta h2{margin-bottom:16px;color:var(--white);font-size:clamp(34px,3.4vw,46px)}
+.dcs-page .cta p{margin-bottom:32px;color:rgba(255,255,255,.84);font-size:18px;line-height:1.6}
+.dcs-page .cta p a{color:var(--white);text-underline-offset:4px}
+.dcs-page .cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Responsive */
+@media(max-width:1100px){
+  .dcs-page{--gap:88px}
+  .dcs-page .hero::after{background:linear-gradient(90deg,rgba(255,252,246,.95) 0%,rgba(255,252,246,.86) 52%,rgba(255,252,246,.38) 74%,rgba(255,252,246,0) 88%)}
   .dcs-page .fit{grid-template-columns:minmax(0,1fr)}
-  .dcs-page .fit-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcs-page .fit-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcs-page .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .dcs-page .trust-item{padding:32px 24px}
+  .dcs-page .trust-item:nth-child(3){border-left:0;padding-left:0}
+  .dcs-page .trust-item:nth-child(n+3){border-top:1px solid var(--sand-200)}
+  .dcs-page .cta-copy{padding:72px 48px}
+  .dcs-page .story-band,.dcs-page .story-band--rev{gap:40px 48px}
 }
 @media(max-width:960px){
-  .dcs-page .subnav-brand{display:none}
-  .dcs-page .story-band,.dcs-page .story-band--rev,.dcs-page .support-strip,.dcs-page .faq-grid{grid-template-columns:minmax(0,1fr)}
+  .dcs-page .story-band,.dcs-page .story-band--rev{grid-template-columns:minmax(0,1fr)}
   .dcs-page .story-band--rev .story-media{order:-1}
-  .dcs-page .matrix-table thead th:first-child,.dcs-page .matrix-table tbody tr.mx-row td:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--line)}
+  .dcs-page .story-media{aspect-ratio:16/10}
+  .dcs-page .matrix-table thead th:first-child,.dcs-page .matrix-table tr.mx-row td:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--line)}
   .dcs-page .matrix-table thead th:first-child{z-index:3}
-  /* ladder becomes one card per series */
   .dcs-page .lad-table thead{display:none}
   .dcs-page .lad-table,.dcs-page .lad-table tbody,.dcs-page .lad-table tr{display:block}
   .dcs-page .lad-table tbody[hidden]{display:none}
-  .dcs-page .lad-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .dcs-page .lad-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
   .dcs-page .lad-table tbody tr:last-child{border-bottom:0}
   .dcs-page .lad-row > *{border-bottom:0!important;padding:0!important;background:none!important}
   .dcs-page .lad-row.is-pick{background:var(--blue-100)}
   .dcs-page .lad-row.is-pair{background:var(--sky-50)}
   .dcs-page .lad-table tbody th{grid-column:1/3;min-width:0}
   .dcs-page .lad-row td:nth-of-type(1){grid-column:3;text-align:right;align-self:center}
-  .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go){margin-top:10px;font-size:14px}
-  .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go)::before{content:attr(data-label);display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-400);margin-bottom:2px}
-  .dcs-page .lad-go{grid-column:3;align-self:end;text-align:right!important;margin-top:10px}
+  .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go){margin-top:12px;font-size:15.5px}
+  .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go)::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-400);margin-bottom:2px}
+  .dcs-page .lad-go{grid-column:3;align-self:end;margin-top:12px}
 }
 @media(max-width:860px){
-  .dcs-page .hero{flex-direction:column;min-height:0}
-  .dcs-page .hero-media{position:relative;order:2;width:100%;aspect-ratio:3/2;max-height:300px}
-  .dcs-page .hero-media::after{display:none}
-  .dcs-page .hero-media img{object-position:center 30%}
-  .dcs-page .hero-inner{order:1;padding:24px 0 18px}
-  .dcs-page .hero-copy{max-width:none}
+  .dcs-page{--gap:80px}
+  .dcs-page .sec-bar{margin-bottom:28px}
+  .dcs-page .faq-grid{grid-template-columns:1fr;grid-template-areas:"title" "list" "help";grid-template-rows:auto}
+  .dcs-page .faq-side .h2{margin-bottom:24px}
+  .dcs-page .faq-help{margin-top:24px}
+  .dcs-page .subnav-title{display:none}
+  .dcs-page .subnav-links{margin:0 0 0 -13px;flex:1}
 }
 @media(max-width:767px){
-  .dcs-page .sec{padding:44px 0}
-  .dcs-page .sec--tight{padding:40px 0}
-  .dcs-page .sec--spacious{padding:52px 0}
-  .dcs-page .hero h1{font-size:34px}
-  .dcs-page .hero-sub{font-size:16px}
-  .dcs-page .hero-media{display:none}
-  .dcs-page .subnav-cta{display:none}
-  .dcs-page .fit-form{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+  .dcs-page{--gap:72px;--gap-end:96px}
+  .dcs-page .h2{font-size:32px;letter-spacing:-.8px}
+  .dcs-page .hero{height:auto;background:var(--cream-50)}
+  .dcs-page .hero-media,.dcs-page .hero::after{display:none}
+  .dcs-page .hero .container{padding:28px 0 26px}
+  .dcs-page .hero h1{font-size:42px;letter-spacing:-1.2px;margin-bottom:12px}
+  .dcs-page .hero-sub{font-size:16.5px}
+  .dcs-page .subnav .container{height:56px}
+  .dcs-page .subnav .btn{display:none}
+  .dcs-page .subnav-links a{font-size:14px;padding:0 11px}
+  .dcs-page #match{padding-top:32px}
+  .dcs-page .fit-form{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}
+  .dcs-page .field-label{font-size:17.5px;margin-bottom:8px}
   .dcs-page .seg-radio.seg-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dcs-page .fit-pick{grid-template-columns:96px minmax(0,1fr);gap:6px 14px;padding:16px}
+  .dcs-page .seg-radio span{font-size:14.5px;min-height:46px}
+  .dcs-page .fit-pick{grid-template-columns:104px minmax(0,1fr);gap:10px 16px;padding:20px 18px}
   .dcs-page .fit-pick img{grid-row:auto}
   .dcs-page .fit-pick > div{align-self:center}
-  .dcs-page .fit-pick h3{font-size:21px}
-  .dcs-page .fit-kit{font-size:13.5px}
+  .dcs-page .fit-pick h3{font-size:25px;letter-spacing:-.4px}
+  .dcs-page .fit-kit{font-size:14.5px;margin-top:6px}
   .dcs-page .fit-buy{grid-column:1/-1;justify-content:space-between}
   .dcs-page .fit-buy .btn{flex:1;min-width:0}
-  .dcs-page .fit-flag{margin:0 16px}
-  .dcs-page .fit-alts li{grid-template-columns:minmax(0,1fr);padding:12px 16px}
-  .dcs-page .fit-note{padding:10px 16px 16px}
-  .dcs-page .tab-group{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dcs-page .tab-btn{padding:6px 8px;line-height:1.2}
-  .dcs-page .zone-split,.dcs-page .support-meta{grid-template-columns:minmax(0,1fr)}
-  .dcs-page .cta-media img{object-position:72% 15%}
-  .dcs-page .cta-media::after{background:linear-gradient(180deg,rgba(11,19,61,.92) 0%,rgba(11,19,61,.84) 100%)}
-  .dcs-page .cta-body{padding:28px 22px}
+  .dcs-page .fit-price{font-size:30px}
+  .dcs-page .fit-flag{margin:0 18px 18px}
+  .dcs-page .fit-alts li{grid-template-columns:minmax(0,1fr);padding:14px 18px}
+  .dcs-page .fit-alt-name{font-size:17.5px}
+  .dcs-page .fit-note{padding:12px 18px 18px}
+  .dcs-page .fit-bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:var(--pill);background:rgba(255,254,251,.96);box-shadow:0 14px 34px -10px rgba(11,19,61,.35),0 0 0 1px var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14.5px;transform:translateY(140%);transition:transform var(--t-mid) var(--ease);pointer-events:none}
+  .dcs-page .fit-bar.is-on{transform:none;pointer-events:auto}
+  .dcs-page .fit-bar strong{font:700 18px/1 var(--serif);margin-left:4px;font-variant-numeric:tabular-nums}
+  .dcs-page .fit-bar .btn{min-height:44px;padding:0 20px;font-size:14.5px}
+  .dcs-page .tab-group,.dcs-page .mx-filter{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:var(--r-md)}
+  .dcs-page .mx-filter{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dcs-page .tab-btn,.dcs-page .mx-btn{padding:8px 10px;line-height:1.2;border-radius:10px}
+  .dcs-page .diff-stack{gap:64px}
+  .dcs-page .zone-split{grid-template-columns:minmax(0,1fr)}
+  .dcs-page .trust-grid{grid-template-columns:1fr}
+  .dcs-page .trust-item,.dcs-page .trust-item:nth-child(3){padding:24px 0;border-left:0}
+  .dcs-page .trust-item:nth-child(n+2){border-top:1px solid var(--sand-200)}
+  .dcs-page .faq-item summary{font-size:19px;padding:20px 0}
+  .dcs-page .faq-a p{padding-right:0}
+  .dcs-page .cta-card::after{background:linear-gradient(180deg,rgba(11,19,61,.9) 0%,rgba(11,19,61,.82) 100%)}
+  .dcs-page .cta-copy{padding:48px 24px}
   .dcs-page .cta-actions .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .dcs-page *,.dcs-page *::before,.dcs-page *::after{transition:none!important;animation:none!important}
+  .dcs-page *,.dcs-page *::before,.dcs-page *::after{transition:none!important}
 }
 
   </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+</svg>
 <main class="dcs-page" id="dcs-top">
 
-  <!-- Hero: page name and the one-line answer, no buttons -->
   <section class="hero" aria-labelledby="dcs-hero-title">
-    <div class="hero-media">
-      <picture>
-        <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-        <source media="(max-width: 860px)" srcset="assets/v4-hero-mobile-4k.webp">
-        <img src="assets/v4-hero-desktop-4k.webp" alt="DELLA wall-mounted mini split in a living room" width="3840" height="2160" fetchpriority="high">
-      </picture>
-    </div>
-    <div class="hero-inner">
-      <div class="container">
-        <div class="hero-copy">
-          <h1 id="dcs-hero-title">Compare DELLA Mini Split Series</h1>
-          <p class="hero-sub">All eight wall-mounted series carry the same parts coverage. They differ in how cold they heat, how soft the airflow feels, and the circuit they need.</p>
-        </div>
+    <picture class="hero-media">
+      <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <img src="assets/v4-bento-open-living-4k.webp" alt="DELLA wall-mounted mini split in a sunlit open living room" width="3840" height="2160" fetchpriority="high">
+    </picture>
+    <div class="container">
+      <div class="hero-copy">
+        <h1 id="dcs-hero-title">Compare DELLA<br>Mini Split Series</h1>
+        <p class="hero-sub">Eight wall-mounted series. They differ in how cold they heat, how the air feels, and the circuit they need.</p>
       </div>
     </div>
   </section>
 
-  <nav class="subnav" aria-label="Page sections">
-    <div class="container subnav-inner">
-      <span class="subnav-brand">DELLA Series Guide</span>
+  <nav class="subnav" aria-label="On this page">
+    <div class="container">
+      <span class="subnav-title">DELLA Series</span>
       <div class="subnav-links">
         <a href="#match" class="is-active">Your Match</a>
         <a href="#ladder">All Series</a>
@@ -361,18 +371,20 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
         <a href="#series-matrix">Full Specs</a>
         <a href="#faq">FAQs</a>
       </div>
-      <a class="btn btn-navy btn-sm subnav-cta" href="#match">Find Your Series</a>
+      <a class="btn btn-navy" href="#match">Find Your Series</a>
     </div>
   </nav>
 
   <!-- 01. Find your series. Input: space, winter low, circuit, extra want. Output: one listing at its real price, plus the step down and the step up -->
   <section class="sec" id="match" aria-labelledby="match-title">
     <div class="container">
-      <h2 class="h2 sec-title" id="match-title">Find Your Series</h2>
+      <div class="sec-bar">
+        <h2 class="h2" id="match-title">Find Your Series</h2>
+      </div>
       <div class="fit">
         <form class="fit-form" id="fit-form" action="#match" onsubmit="return false">
-          <fieldset class="seg-wrap">
-            <legend class="field-label">Space to heat and cool</legend>
+          <fieldset>
+            <legend class="field-label">Space</legend>
             <div class="seg-radio seg-2">
               <label><input type="radio" name="size" value="12k" checked><span>1 room, up to 550 sq ft</span></label>
               <label><input type="radio" name="size" value="18k"><span>1 room, up to 1,000 sq ft</span></label>
@@ -380,8 +392,8 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
               <label><input type="radio" name="size" value="3z"><span>3 rooms</span></label>
             </div>
           </fieldset>
-          <fieldset class="seg-wrap">
-            <legend class="field-label">Coldest nights where you live</legend>
+          <fieldset>
+            <legend class="field-label">Coldest nights</legend>
             <div class="seg-radio seg-4">
               <label><input type="radio" name="winter" value="5"><span>Above 5°F</span></label>
               <label><input type="radio" name="winter" value="-4" checked><span>Down to −4°F</span></label>
@@ -389,14 +401,14 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
               <label><input type="radio" name="winter" value="-22"><span>Below −13°F</span></label>
             </div>
           </fieldset>
-          <fieldset class="seg-wrap" id="fit-volt-field">
-            <legend class="field-label">Circuit for the unit</legend>
+          <fieldset id="fit-volt-field">
+            <legend class="field-label">Circuit</legend>
             <div class="seg-radio">
               <label><input type="radio" name="volt" value="115" checked><span>115V</span></label>
               <label><input type="radio" name="volt" value="230"><span>208-230V</span></label>
             </div>
           </fieldset>
-          <fieldset class="seg-wrap">
+          <fieldset>
             <legend class="field-label">Also want</legend>
             <div class="seg-radio seg-3">
               <label><input type="radio" name="want" value="none" checked><span>Nothing else</span></label>
@@ -415,7 +427,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
             </div>
             <div class="fit-buy">
               <span class="fit-price" id="fit-price">$769.96</span>
-              <a class="btn btn-navy" id="fit-cta" href="https://dellahome.com/products/della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=51676421456160" data-track-pdp="match">View This System <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+              <a class="btn btn-navy" id="fit-cta" href="https://dellahome.com/products/della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=51676421456160" data-track-pdp="match">View This System <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
           <p class="fit-flag" id="fit-flag" hidden></p>
@@ -426,11 +438,11 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
             </li>
             <li id="fit-more">
               <span class="fit-alt-k">Spend <strong>$200</strong> more</span>
-              <a class="fit-alt-v" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft?variant=51670293283104" data-track-pdp="more"><span class="fit-alt-name">Optima CloudAir 12K, $969.96</span><span class="fit-alt-why">Adds CloudAir airflow, heats down to −13°F</span></a>
+              <a class="fit-alt-v" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft?variant=51670293283104" data-track-pdp="more"><span class="fit-alt-name">Optima CloudAir 12K, $969.96</span><span class="fit-alt-why">Adds CloudAir airflow, heating down to −13°F</span></a>
             </li>
           </ul>
-          <div class="fit-bar" id="fit-bar"><span><span id="fit-bar-name">Vita 12K</span> <strong id="fit-bar-price">$769.96</strong></span><a class="btn btn-navy btn-sm" href="#fit-result">See Your Match</a></div>
-          <p class="fit-note" id="fit-note">Price includes a 16 ft line set. Listed prices on Dec 19, 2026, before tax and installation.</p>
+          <div class="fit-bar" id="fit-bar"><span><span id="fit-bar-name">Vita 12K</span> <strong id="fit-bar-price">$769.96</strong></span><a class="btn btn-navy" href="#fit-result">See Your Match</a></div>
+          <p class="fit-note" id="fit-note">16 ft line set included. Prices as of Dec 19, 2026.</p>
         </div>
       </div>
     </div>
@@ -439,18 +451,18 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
   <!-- 02. Every series at the same size, sorted by real price -->
   <section class="sec bg-white" id="ladder" aria-labelledby="ladder-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-bar">
         <h2 class="h2" id="ladder-title">Every DELLA Series at the Same Size</h2>
         <div class="tab-group" role="group" aria-label="System size">
-          <button type="button" class="tab-btn" data-size-btn="12k" aria-pressed="true">1 room, up to 550 sq ft</button>
-          <button type="button" class="tab-btn" data-size-btn="18k" aria-pressed="false">1 room, up to 1,000 sq ft</button>
-          <button type="button" class="tab-btn" data-size-btn="2z" aria-pressed="false">2 rooms (9K + 12K)</button>
-          <button type="button" class="tab-btn" data-size-btn="3z" aria-pressed="false">3 rooms (9K + 9K + 12K)</button>
+            <button type="button" class="tab-btn" data-size-btn="12k" aria-pressed="true">1 room, up to 550 sq ft</button>
+            <button type="button" class="tab-btn" data-size-btn="18k" aria-pressed="false">1 room, up to 1,000 sq ft</button>
+            <button type="button" class="tab-btn" data-size-btn="2z" aria-pressed="false">2 rooms (9K + 12K)</button>
+            <button type="button" class="tab-btn" data-size-btn="3z" aria-pressed="false">3 rooms (9K + 9K + 12K)</button>
         </div>
       </div>
       <div class="lad-card">
         <table class="lad-table" id="ladder-table">
-          <caption class="sr-only">DELLA wall-mounted mini split series compared at the same capacity, lowest price first</caption>
+          <caption class="sr-only">DELLA wall-mounted mini split series at the same capacity, lowest price first</caption>
           <thead>
             <tr>
               <th scope="col">Series</th>
@@ -672,7 +684,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
               </tr>
             </tbody>
         </table>
-        <p class="lad-foot">Prices are dellahome.com listed prices on Dec 19, 2026, lowest first. A 16 ft line set is in the box on most single-zone units; Optima CloudAir adds it as a line set option, and multi-zone kits add one per indoor unit ($70 each). HSPF2 is the Region IV heating rating shown on each product page. Heating limits are the lowest outdoor temperature the unit runs at, not full rated output at that temperature.</p>
+        <p class="lad-foot">Lowest price first. dellahome.com prices on Dec 19, 2026. HSPF2 is the Region IV rating on each product page.</p>
       </div>
       <div class="col-directory">
         <h3 class="col-dir-label">Shop each series</h3>
@@ -693,65 +705,67 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
   </section>
 
   <!-- 03. What changes between series -->
-  <section class="sec sec--spacious" id="differences" aria-labelledby="diff-title">
+  <section class="sec" id="differences" aria-labelledby="diff-title">
     <div class="container">
-      <div class="sec-head">
-        <h2 class="h2" id="diff-title">What Changes Between Series?</h2>
+      <div class="sec-bar">
+        <h2 class="h2" id="diff-title">What Changes Between Series</h2>
       </div>
-
       <div class="diff-stack">
         <article class="story-band">
           <div class="story-media">
-            <img src="assets/v4-bento-cloudair-bedroom-4k.webp" alt="DELLA CloudAir mini split in a bedroom" width="3840" height="2160" loading="lazy">
+            <img src="assets/v4-bento-cloudair-bedroom-4k.webp" alt="DELLA CloudAir mini split above a bed" width="3840" height="2160" loading="lazy">
           </div>
           <div class="story-body">
             <h3 class="h3">A softer breeze where you sleep</h3>
-            <p class="story-copy">Serena CloudAir, Optima CloudAir and Optima Pro push air through a micro-perforated louver, so it spreads across the room instead of landing on the bed or desk. The other five series use an open vane that throws air farther, which suits living rooms, garages and workshops.</p>
-            <p class="story-copy">At 12K, Serena CloudAir is the lowest-priced way to get CloudAir. Optima CloudAir adds −13°F heating on top of it.</p>
-            <div><button type="button" class="link-arrow" data-set="want=cloud"><span>Show CloudAir picks</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+            <p class="story-copy">Serena CloudAir, Optima CloudAir and Optima Pro spread air through a micro-perforated louver instead of blowing it at the bed. The other five throw air farther, which suits living rooms and garages.</p>
+            <button type="button" class="link-arrow" data-set="want=cloud"><span>Show CloudAir picks</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
         </article>
 
         <article class="story-band story-band--rev">
           <div class="story-body">
-            <h3 class="h3">How cold does it get where you live?</h3>
-            <p class="story-copy">Each series has a lowest outdoor temperature it keeps heating at: 5°F for Econo, Motto, Umbra and Serena; −4°F for Vita and Vario single-zone; −13°F for Optima and the Vario multi-zone systems; −22°F for Optima Pro. Pick by your coldest nights, not by the top of the range.</p>
-            <p class="story-copy">That number is the lowest temperature the unit runs at, not full rated heat output at that temperature. Size for your local winter design temperature and the room's heat load.</p>
-            <div><button type="button" class="link-arrow" data-set="winter=-22"><span>Show picks for winters below −13°F</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+            <h3 class="h3">How cold it gets where you live</h3>
+            <dl class="temp-list">
+              <div><dt>5°F</dt><dd>Econo, Motto, Umbra, Serena</dd></div>
+              <div><dt>−4°F</dt><dd>Vita, Vario single-zone</dd></div>
+              <div><dt>−13°F</dt><dd>Optima, Vario multi-zone</dd></div>
+              <div><dt>−22°F</dt><dd>Optima Pro</dd></div>
+            </dl>
+            <button type="button" class="link-arrow" data-set="winter=-22"><span>Show picks for below −13°F</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
           <div class="story-media">
-            <img src="assets/v4-bento-winter-4k.webp" alt="DELLA outdoor heat pump condenser in winter snow" width="3840" height="2160" loading="lazy">
+            <img src="assets/v4-bento-winter-4k.webp" alt="DELLA outdoor heat pump unit in winter snow" width="3840" height="2160" loading="lazy">
           </div>
         </article>
 
         <article class="story-band">
           <div class="story-media">
-            <img src="assets/v4-bento-multizone-4k.webp" alt="DELLA multi-zone mini split installed in two connected rooms" width="3840" height="2160" loading="lazy">
+            <img src="assets/v4-bento-multizone-4k.webp" alt="DELLA multi-zone mini split serving two connected rooms" width="3840" height="2160" loading="lazy">
           </div>
           <div class="story-body">
             <h3 class="h3">One outdoor unit for 2 to 6 rooms</h3>
-            <p class="story-copy">Each indoor unit keeps its own temperature while sharing one outdoor unit.</p>
+            <p class="story-copy">Each room keeps its own temperature on one shared outdoor unit.</p>
             <div class="zone-split">
               <div>
                 <h4>Single-zone only</h4>
-                <p>Econo, Motto and Umbra serve one room per outdoor unit.</p>
+                <p>Econo, Motto, Umbra</p>
               </div>
               <div>
                 <h4>Single and multi-zone</h4>
-                <p>Vario, Optima and Optima Pro scale from 1 to 6 zones. Vita and Serena also offer multi-zone systems.</p>
+                <p>Vita, Vario, Serena, Optima, Optima Pro</p>
               </div>
             </div>
-            <div><button type="button" class="link-arrow" data-set="size=2z"><span>Show 2-room systems</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+            <button type="button" class="link-arrow" data-set="size=2z"><span>Show 2-room systems</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
         </article>
 
         <article class="story-band story-band--rev">
           <div class="story-body">
             <h3 class="h3">Umbra all-black finish</h3>
-            <p class="story-copy">Umbra is the Motto platform in an all-black cabinet: the same 5°F heating limit and 8.5 HSPF2 at 12K. It is a finish choice, not a heating or efficiency step. If you want CloudAir or colder-weather heating, look at Serena, Optima or Optima Pro.</p>
+            <p class="story-copy">Motto's platform in an all-black cabinet, with the same 5°F heating and 8.5 HSPF2 at 12K.</p>
             <div class="story-links">
-              <button type="button" class="link-arrow" data-set="want=black"><span>Show the black unit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
-              <a class="link-arrow" href="https://dellahome.com/collections/jbp-series"><span>View Umbra Series</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+              <button type="button" class="link-arrow" data-set="want=black&amp;winter=5"><span>Show the black unit</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <a class="link-arrow" href="https://dellahome.com/collections/jbp-series"><span>View Umbra Series</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
           <div class="story-media">
@@ -765,141 +779,126 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
   <!-- 04. Series-level reference chart -->
   <section class="sec" id="series-matrix" aria-labelledby="matrix-title">
     <div class="container">
-      <div class="matrix-head">
-        <div>
-          <h2 class="h2" id="matrix-title">DELLA Mini Split Series Reference Chart</h2>
-          <p>Ranges across every capacity in each series, plus ceiling cassette, concealed ducted and floor/ceiling units.</p>
-        </div>
-        <div class="matrix-filter" role="group" aria-label="Filter specification chart">
-          <button type="button" class="mx-btn" aria-pressed="true" data-mx-filter="all">All Lines (11)</button>
+      <div class="sec-bar">
+        <h2 class="h2" id="matrix-title">DELLA Mini Split Series Reference Chart</h2>
+        <div class="mx-filter" role="group" aria-label="Filter the chart">
+          <button type="button" class="mx-btn" aria-pressed="true" data-mx-filter="all">All (11)</button>
           <button type="button" class="mx-btn" aria-pressed="false" data-mx-filter="wall">Wall-Mounted (8)</button>
           <button type="button" class="mx-btn" aria-pressed="false" data-mx-filter="specialty">Other Types (3)</button>
         </div>
       </div>
-
       <div class="matrix-card">
         <div class="matrix-scroll">
           <table class="matrix-table" id="series-matrix-table">
+            <caption class="sr-only">Ranges across every capacity in each DELLA series</caption>
             <thead>
               <tr>
                 <th scope="col">Series</th>
                 <th scope="col">System Type</th>
                 <th scope="col">Best For</th>
                 <th scope="col">CloudAir / 115V</th>
-                <th scope="col">SEER2*</th>
-                <th scope="col">Climate Range*</th>
+                <th scope="col">SEER2</th>
+                <th scope="col">Climate Range</th>
                 <th scope="col">Refrigerant</th>
               </tr>
             </thead>
             <tbody>
               <tr class="mx-group" data-mx-group="wall"><td colspan="7">Wall-Mounted Series (8)</td></tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/if-series">Econo</a></td>
                 <td>Single-Zone</td>
-                <td class="mx-pos">Lowest upfront cost for bedrooms, studies, and standalone rooms.</td>
+                <td>Lowest-cost single room</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
                 <td class="mx-num">17</td>
                 <td class="mx-num">5°F to 122°F</td>
                 <td>R-32</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/ja-series">Motto</a></td>
                 <td>Single-Zone</td>
-                <td class="mx-pos">Everyday single-room heating and cooling for bedrooms, offices, and additions.</td>
+                <td>Bedrooms, offices, additions</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
                 <td class="mx-num">19-20.5</td>
                 <td class="mx-num">5°F to 118°F</td>
                 <td>R-32</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/jbp-series">Umbra</a></td>
                 <td>Single-Zone</td>
-                <td class="mx-pos">All-black indoor cabinet for darker or design-led rooms.</td>
+                <td>All-black cabinet</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
                 <td class="mx-num">19-20.5</td>
-                <td class="mx-num">5°F to 118°F<small>Legacy models: 19°F to 118°F</small></td>
+                <td class="mx-num">5°F to 118°F</td>
                 <td>R-32</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/qc-series">Vita</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Year-round smart comfort in single- and multi-room R-32 setups.</td>
+                <td>Single and multi-room R-32</td>
                 <td>No CloudAir · 115V (1Z)</td>
                 <td class="mx-num">1Z: 20-21<small>MZ: 22-25</small></td>
                 <td class="mx-num">1Z: −4°F to 127°F<small>MZ: −13°F to 131°F</small></td>
                 <td>R-32</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/tl-series">Vario</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Widest capacity lineup (9K-36K) and 2-6 zone homes; bedrooms, garages, living rooms.</td>
+                <td>Widest range, 9K-36K, 2-6 zones</td>
                 <td>No CloudAir · 115V (select 1Z)</td>
                 <td class="mx-num">1Z: 19-21<small>MZ: 19-22.5</small></td>
-                <td class="mx-num">1Z: −4°F to 122°F<small>MZ: −13°F to 131°F (select −22°F)</small></td>
+                <td class="mx-num">1Z: −4°F to 122°F<small>MZ: −13°F to 131°F</small></td>
                 <td>R-454B</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/serena-series">Serena</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Quiet everyday comfort; Serena CloudAir softens airflow for bedrooms and offices.</td>
+                <td>Bedrooms and offices</td>
                 <td>CloudAir option · 115V (1Z)</td>
                 <td class="mx-num">1Z: 22<small>MZ: 22</small></td>
                 <td class="mx-num">1Z: 5°F to 125°F<small>MZ: −13°F to 125°F</small></td>
                 <td>R-32</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/tp-series">Optima</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Ultra Heat cold-climate heating and high efficiency; CloudAir option available.</td>
+                <td>Cold climates, high efficiency</td>
                 <td>CloudAir option · 115V (select 1Z)</td>
                 <td class="mx-num">1Z: 23-24<small>MZ: 22-24</small></td>
-                <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F to 131°F (select −22°F)</small></td>
+                <td class="mx-num">−13°F to 131°F</td>
                 <td>R-454B</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/ultra-hyper-heat-22-f">Optima Pro</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Ultra Hyper Heat for severe sub-zero winters paired with CloudAir airflow.</td>
+                <td>Sub-zero winters</td>
                 <td>CloudAir standard · 208-230V</td>
                 <td class="mx-num">1Z: 22.5-25<small>MZ: 24-27</small></td>
                 <td class="mx-num">−22°F to 131°F</td>
                 <td>R-454B</td>
               </tr>
-
               <tr class="mx-group" data-mx-group="specialty"><td colspan="7">Other Installation Types (3)</td></tr>
-
               <tr class="mx-row" data-mx-cat="specialty">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/ceiling-cassette-mini-split">Ceiling Cassette</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Recessed ceiling head with multi-directional airflow for drop ceilings and open plans.</td>
+                <td>Drop ceilings, open plans</td>
                 <td>4-way cassette · 208-230V</td>
                 <td class="mx-num">1Z: 20.5-23<small>MZ: 22-27</small></td>
-                <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F (by condenser)</small></td>
+                <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F</small></td>
                 <td>R-454B</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="specialty">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/concealed-ducted-mini-split">Concealed Ducted</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Hidden ducted air handler with discreet vents for ceilings or attics.</td>
+                <td>Hidden air handler, discreet vents</td>
                 <td>Ducted vents · 208-230V</td>
                 <td class="mx-num">1Z: 19-20.3<small>MZ: 18.5-22</small></td>
-                <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F (by condenser)</small></td>
+                <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F</small></td>
                 <td>R-454B</td>
               </tr>
-
               <tr class="mx-row" data-mx-cat="specialty">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/floor-ceiling-mini-split">Floor/Ceiling</a></td>
                 <td>Single-Zone</td>
-                <td class="mx-pos">Low-wall or ceiling-suspended console for sunrooms, glass walls, and lofts.</td>
+                <td>Sunrooms, glass walls, lofts</td>
                 <td>Wide throw · 208-230V</td>
                 <td class="mx-num">20-20.5</td>
                 <td class="mx-num">−13°F to 131°F</td>
@@ -908,114 +907,101 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
             </tbody>
           </table>
         </div>
-        <p class="matrix-foot">*SEER2 and operating ranges vary by capacity, voltage and outdoor unit. Confirm the rating on each product page. Low-temperature limits are operating ranges, not full rated heat output.</p>
+        <p class="matrix-foot">Ranges cover every capacity and voltage in the series. 1Z single-zone, MZ multi-zone.</p>
       </div>
     </div>
   </section>
 
-  <!-- 07. Ownership Support Strip + Compact FAQs + Closing CTA -->
-  <section class="sec sec--tight bg-sand" id="support" aria-labelledby="support-title">
+  <!-- Trust bar: same as DELLA vs Senville -->
+  <section class="trust" aria-label="DELLA service coverage">
     <div class="container">
-      <div class="support-strip">
-        <div>
-          <h2 class="h2" id="support-title">Same parts coverage across every series</h2>
-          <p>Eligible DELLA mini splits qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or with an approved DELLA DIY Rental Install Kit video check. Coverage applies to confirmed defective parts for the original owner at the original address and excludes labor.</p>
-          <div class="support-links">
-            <a class="link-arrow" href="https://dellahome.com/pages/warranty-policy">Warranty Policy</a>
-            <a class="link-arrow" href="https://dellahome.com/products/della-diy-install-kit-rental-for-air-conditioners-hvac">DIY Rental Kit</a>
-            <a class="link-arrow" href="https://dellahome.com/pages/find-a-installer">Find an Installer</a>
-            <a class="link-arrow" href="https://support.dellahome.com/hc/en-us/categories/39323161385883-User-Manuals-Troubleshoot">User Manuals</a>
-          </div>
-        </div>
-        <div class="support-meta">
-          <div class="support-point">
-            <strong>Free contiguous US shipping</strong>
-            <span>Standard delivery included on mini split orders.</span>
-          </div>
-          <div class="support-point">
-            <strong>30-day returns</strong>
-            <span>Return policy applies per published store terms.</span>
-          </div>
-          <div class="support-point">
-            <strong>24/7 direct support</strong>
-            <span>Help with sizing, wiring specs, and parts replacement.</span>
-          </div>
-          <div class="support-point">
-            <strong>Sizing calculator</strong>
-            <span><a class="link-arrow" href="https://dellahome.com/pages/mini-split-sizing-calculator">Estimate room BTU</a></span>
-          </div>
-        </div>
+      <div class="trust-grid">
+        <a class="trust-item" href="https://dellahome.com/policies/shipping-policy">
+          <span class="trust-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span>
+          <div><h3>Free &amp; Fast Shipping</h3><p>Free standard shipping on DELLA systems across the US.</p></div>
+        </a>
+        <a class="trust-item" href="https://dellahome.com/policies/refund-policy">
+          <span class="trust-icon"><svg aria-hidden="true"><use href="#i-return"/></svg></span>
+          <div><h3>30-Day Money-Back</h3><p>Return within 30 days under DELLA’s refund policy.</p></div>
+        </a>
+        <a class="trust-item" href="https://dellahome.com/pages/contact">
+          <span class="trust-icon"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <div><h3>24/7 Live Support</h3><p>Direct US support on sizing, installation, and parts.</p></div>
+        </a>
+        <a class="trust-item" href="https://dellahome.com/pages/warranty-policy">
+          <span class="trust-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div><h3>Lifetime Coverage</h3><p>Limited lifetime parts protection with 100-day registration.</p></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="faq" aria-labelledby="faq-title">
-    <div class="container">
-      <div class="faq-grid">
-        <div>
-          <h2 class="h2" id="faq-title">Questions Before You Buy</h2>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="faq-side">
+        <h2 class="h2" id="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-help">
+          <span class="faq-help-icon"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <div>
+            <strong>Comparing two series?</strong>
+            <a class="link-arrow" href="https://dellahome.com/pages/contact">Ask a DELLA specialist <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Motto vs Vario vs Optima vs Optima Pro</summary>
-            <div class="faq-ans">Motto is single-zone only, heats down to 5°F and rates 8.5 HSPF2 at 12K. Vario heats down to −4°F single-zone (−13°F on multi-zone), rates 9.5 HSPF2 at 12K and runs 1 to 6 zones. Optima CloudAir adds the CloudAir louver, −13°F heating and 10 HSPF2. Optima Pro heats down to −22°F with CloudAir and 10.5 HSPF2 at 12K, and needs a 208-230V circuit.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Which DELLA mini split is best for cold climates?</summary>
-            <div class="faq-ans">Optima Pro is DELLA's coldest-rated series, heating down to −22°F in single- and multi-zone systems. Optima CloudAir and the Vario multi-zone systems heat down to −13°F. Vita and Vario single-zone units heat down to −4°F, and Econo, Motto, Umbra and Serena down to 5°F. These are the lowest outdoor temperatures each unit runs at, so size the system for your local winter design temperature.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Does the price include a line set?</summary>
-            <div class="faq-ans">Most DELLA single-zone units include a 16 ft copper line set in the box, including Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima Pro. Optima CloudAir is sold with a line set option: None, 10, 16, 25, 33 or 50 ft, and the 16 ft option adds $70 at 12K. Multi-zone kits ship without line sets, and you add one per indoor unit on the product page ($70 for 16 ft). The prices on this page include a 16 ft line set in every case.</div>
-          </details>
-          <details class="faq-item">
-            <summary>What does CloudAir change?</summary>
-            <div class="faq-ans">CloudAir models push air through a micro-perforated indoor louver, so it spreads gently across the room instead of blowing in one stream. It suits bedrooms, nurseries and home offices where people sit or sleep near the wall unit. Serena CloudAir, Optima CloudAir and Optima Pro have it.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Which series support multi-zone?</summary>
-            <div class="faq-ans">Econo, Motto and Umbra are single-zone only. Vario, Optima and Optima Pro run 2 to 6 zones on one outdoor unit, and Vita and Serena also offer multi-zone systems.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Which series work on a 115V circuit?</summary>
-            <div class="faq-ans">At 12,000 BTU, Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima CloudAir all come in 115V versions. Optima Pro, every 18,000 BTU and larger single-zone unit, and every multi-zone system need a 208-230V circuit. Where a 12K unit comes in both voltages, the 230V version is about $20 less.</div>
-          </details>
-          <details class="faq-item">
-            <summary>SEER2 or HSPF2: which matters more?</summary>
-            <div class="faq-ans">SEER2 rates cooling efficiency and HSPF2 rates heating efficiency. If you mostly heat, compare HSPF2: at 12K it runs from 8.5 on Motto and Umbra to 10 on Vita and Optima CloudAir and 10.5 on Optima Pro. If you mostly cool, compare SEER2, which runs from 17 on Econo to 25 on Optima Pro at 12K.</div>
-          </details>
-          <details class="faq-item">
-            <summary>How does DELLA's Lifetime Parts Coverage work?</summary>
-            <div class="faq-ans">Eligible DELLA mini splits in every series qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or with an approved DELLA DIY Rental Install Kit video check. It covers confirmed defective parts for the original owner at the original address and excludes labor. See DELLA's warranty policy for full terms.</div>
-          </details>
-        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Motto vs Vario vs Optima vs Optima Pro<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Motto is single-zone, heats down to 5°F and rates 8.5 HSPF2 at 12K. Vario heats down to −4°F (−13°F multi-zone), rates 9.5 HSPF2 and runs 1 to 6 zones. Optima CloudAir adds the CloudAir louver, −13°F heating and 10 HSPF2. Optima Pro heats down to −22°F at 10.5 HSPF2 and needs 208-230V.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which DELLA mini split is best for cold climates?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Optima Pro, rated down to −22°F in single- and multi-zone systems. Optima CloudAir and Vario multi-zone reach −13°F, Vita and Vario single-zone −4°F, and Econo, Motto, Umbra and Serena 5°F.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the price include a line set?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Every single-zone unit except Optima CloudAir has a 16 ft line set in the box. Optima CloudAir sells the line set as an option, and 16 ft adds $70 at 12K. Multi-zone kits add a line set per indoor unit, $70 for 16 ft. Prices on this page include a 16 ft line set in every case.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What does CloudAir change?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>CloudAir pushes air through a micro-perforated louver, so it spreads across the room instead of blowing in one stream. Serena CloudAir, Optima CloudAir and Optima Pro have it.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which series support multi-zone?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Econo, Motto and Umbra are single-zone only. Vario, Optima and Optima Pro run 2 to 6 zones on one outdoor unit, and Vita and Serena also come in multi-zone systems.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which series work on a 115V circuit?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>At 12,000 BTU: Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima CloudAir. Optima Pro, every 18,000 BTU unit and every multi-zone system need 208-230V. Where a 12K unit comes in both, the 230V version is about $20 less.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>SEER2 or HSPF2: which matters more?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>SEER2 rates cooling, HSPF2 rates heating. If you mostly heat, compare HSPF2: 8.5 on Motto and Umbra up to 10.5 on Optima Pro at 12K. If you mostly cool, compare SEER2: 17 on Econo up to 25 on Optima Pro.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How does DELLA's Lifetime Parts Coverage work?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Every series qualifies when you register within 100 days and install with a licensed HVAC technician or a DELLA DIY Rental Install Kit video check. It covers defective parts for the original owner and excludes labor.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- Closing CTA -->
-  <section class="cta-wrap" aria-labelledby="cta-title">
+  <section class="cta" aria-labelledby="cta-title">
     <div class="container">
       <div class="cta-card">
         <div class="cta-media">
-          <img src="assets/v4-cta-closing-4k.webp" alt="DELLA mini split in a quiet living room at dusk" width="3840" height="2160" loading="lazy">
+          <img src="assets/v4-cta-closing-4k.webp" alt="DELLA mini split in a living room at dusk" width="3840" height="2160" loading="lazy">
         </div>
-        <div class="cta-body">
+        <div class="cta-copy">
           <h2 class="h2" id="cta-title">Shop DELLA Mini Splits</h2>
-          <p>Single-zone units for one room, multi-zone systems for up to six. Not sure of the size? <a href="https://dellahome.com/pages/mini-split-sizing-calculator">Use the sizing calculator</a>.</p>
+          <p>Single-zone for one room, multi-zone for up to six. <a href="https://dellahome.com/pages/mini-split-sizing-calculator">Size your room</a></p>
           <div class="cta-actions">
-            <a class="btn btn-white" href="https://dellahome.com/collections/mini-split-single-zone">
-              <span>Shop Single-Zone</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
+            <a class="btn btn-white" href="https://dellahome.com/collections/mini-split-single-zone">Shop Single-Zone <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-ghost-white" href="https://dellahome.com/collections/mini-split-multi-zone">Shop Multi-Zone</a>
           </div>
         </div>
       </div>
     </div>
   </section>
-
 </main>
 
 <script type="application/ld+json">
@@ -1028,7 +1014,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "Motto vs Vario vs Optima vs Optima Pro",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Motto is single-zone only, heats down to 5°F and rates 8.5 HSPF2 at 12K. Vario heats down to −4°F single-zone (−13°F on multi-zone), rates 9.5 HSPF2 at 12K and runs 1 to 6 zones. Optima CloudAir adds the CloudAir louver, −13°F heating and 10 HSPF2. Optima Pro heats down to −22°F with CloudAir and 10.5 HSPF2 at 12K, and needs a 208-230V circuit."
+        "text": "Motto is single-zone, heats down to 5°F and rates 8.5 HSPF2 at 12K. Vario heats down to −4°F (−13°F multi-zone), rates 9.5 HSPF2 and runs 1 to 6 zones. Optima CloudAir adds the CloudAir louver, −13°F heating and 10 HSPF2. Optima Pro heats down to −22°F at 10.5 HSPF2 and needs 208-230V."
       }
     },
     {
@@ -1036,7 +1022,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "Which DELLA mini split is best for cold climates?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Optima Pro is DELLA's coldest-rated series, heating down to −22°F in single- and multi-zone systems. Optima CloudAir and the Vario multi-zone systems heat down to −13°F. Vita and Vario single-zone units heat down to −4°F, and Econo, Motto, Umbra and Serena down to 5°F. These are the lowest outdoor temperatures each unit runs at, so size the system for your local winter design temperature."
+        "text": "Optima Pro, rated down to −22°F in single- and multi-zone systems. Optima CloudAir and Vario multi-zone reach −13°F, Vita and Vario single-zone −4°F, and Econo, Motto, Umbra and Serena 5°F."
       }
     },
     {
@@ -1044,7 +1030,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "Does the price include a line set?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most DELLA single-zone units include a 16 ft copper line set in the box, including Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima Pro. Optima CloudAir is sold with a line set option: None, 10, 16, 25, 33 or 50 ft, and the 16 ft option adds $70 at 12K. Multi-zone kits ship without line sets, and you add one per indoor unit on the product page ($70 for 16 ft). The prices on this page include a 16 ft line set in every case."
+        "text": "Every single-zone unit except Optima CloudAir has a 16 ft line set in the box. Optima CloudAir sells the line set as an option, and 16 ft adds $70 at 12K. Multi-zone kits add a line set per indoor unit, $70 for 16 ft. Prices on this page include a 16 ft line set in every case."
       }
     },
     {
@@ -1052,7 +1038,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "What does CloudAir change?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CloudAir models push air through a micro-perforated indoor louver, so it spreads gently across the room instead of blowing in one stream. It suits bedrooms, nurseries and home offices where people sit or sleep near the wall unit. Serena CloudAir, Optima CloudAir and Optima Pro have it."
+        "text": "CloudAir pushes air through a micro-perforated louver, so it spreads across the room instead of blowing in one stream. Serena CloudAir, Optima CloudAir and Optima Pro have it."
       }
     },
     {
@@ -1060,7 +1046,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "Which series support multi-zone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Econo, Motto and Umbra are single-zone only. Vario, Optima and Optima Pro run 2 to 6 zones on one outdoor unit, and Vita and Serena also offer multi-zone systems."
+        "text": "Econo, Motto and Umbra are single-zone only. Vario, Optima and Optima Pro run 2 to 6 zones on one outdoor unit, and Vita and Serena also come in multi-zone systems."
       }
     },
     {
@@ -1068,7 +1054,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "Which series work on a 115V circuit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At 12,000 BTU, Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima CloudAir all come in 115V versions. Optima Pro, every 18,000 BTU and larger single-zone unit, and every multi-zone system need a 208-230V circuit. Where a 12K unit comes in both voltages, the 230V version is about $20 less."
+        "text": "At 12,000 BTU: Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima CloudAir. Optima Pro, every 18,000 BTU unit and every multi-zone system need 208-230V. Where a 12K unit comes in both, the 230V version is about $20 less."
       }
     },
     {
@@ -1076,7 +1062,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "SEER2 or HSPF2: which matters more?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SEER2 rates cooling efficiency and HSPF2 rates heating efficiency. If you mostly heat, compare HSPF2: at 12K it runs from 8.5 on Motto and Umbra to 10 on Vita and Optima CloudAir and 10.5 on Optima Pro. If you mostly cool, compare SEER2, which runs from 17 on Econo to 25 on Optima Pro at 12K."
+        "text": "SEER2 rates cooling, HSPF2 rates heating. If you mostly heat, compare HSPF2: 8.5 on Motto and Umbra up to 10.5 on Optima Pro at 12K. If you mostly cool, compare SEER2: 17 on Econo up to 25 on Optima Pro."
       }
     },
     {
@@ -1084,7 +1070,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "How does DELLA's Lifetime Parts Coverage work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Eligible DELLA mini splits in every series qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or with an approved DELLA DIY Rental Install Kit video check. It covers confirmed defective parts for the original owner at the original address and excludes labor. See DELLA's warranty policy for full terms."
+        "text": "Every series qualifies when you register within 100 days and install with a licensed HVAC technician or a DELLA DIY Rental Install Kit video check. It covers defective parts for the original owner and excludes labor."
       }
     }
   ]
@@ -1179,13 +1165,13 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       if (w === 'black') {
         var umbra = DATA[state.size].filter(function(r){ return r.black; })[0];
         flag = umbra && !variantFor(umbra)
-          ? 'The black Umbra 12K comes in 115V only, so this is the closest match on a 208-230V circuit.'
-          : 'The black Umbra heats down to 5°F, so this is the closest match for your winters.';
+          ? 'The black Umbra 12K is 115V only.'
+          : 'The black Umbra heats down to 5°F only.';
       }
     }
     if (!fits.length) {
       fits = rows.slice().sort(function(a, b){ return (a.r.minF - b.r.minF) || (a.p - b.p); }).slice(0, 1);
-      flag = 'No 115V unit is rated below −13°F. Optima Pro heats down to −22°F and needs a 208-230V circuit.';
+      flag = 'Below −13°F takes Optima Pro, which runs on 208-230V.';
     }
     var pick = fits[0];
     /* Spend less: the cheaper option that gives up the fewest things, closest in heating, then lowest price */
@@ -1234,9 +1220,9 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
     setAlt(document.getElementById('fit-less'), s.less, 'less', s.less ? capFirst(failures(s.less.r).join(', ')) : '');
     setAlt(document.getElementById('fit-more'), s.more, 'more', s.more ? 'Adds ' + s.moreGains.join(', ') : '');
     var note = p.r.heads
-      ? 'Kit ' + usd(p.v.price) + ' plus ' + WORDS[p.r.heads] + ' 16 ft line sets at $70 each, added on the product page.'
-      : (p.r.opt ? 'Price includes the 16 ft line set option (+$' + p.r.opt + '), already selected on the product page.' : 'A 16 ft line set is in the box.');
-    document.getElementById('fit-note').textContent = note + (live ? ' Current dellahome.com price, before tax and installation.' : ' Listed prices on Dec 19, 2026, before tax and installation.');
+      ? 'Kit ' + usd(p.v.price) + ' + ' + WORDS[p.r.heads] + ' 16 ft line sets at $70 each.'
+      : (p.r.opt ? 'Includes the 16 ft line set option (+$' + p.r.opt + ').' : '16 ft line set included.');
+    document.getElementById('fit-note').textContent = note + (live ? '' : ' Prices as of Dec 19, 2026.');
     document.getElementById('fit-bar-name').textContent = p.r.name;
     document.getElementById('fit-bar-price').textContent = usd(p.p);
     renderLadder(p);
@@ -1296,9 +1282,11 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-set]');
     if (!b) return;
-    var kv = b.dataset.set.split('=');
-    if (kv[0] === 'want' && kv[1] === 'black' && (state.size === '2z' || state.size === '3z')) state.size = '12k';
-    state[kv[0]] = kv[0] === 'winter' ? +kv[1] : kv[1];
+    b.dataset.set.split('&').forEach(function(pair){
+      var kv = pair.split('=');
+      if (kv[0] === 'want' && kv[1] === 'black' && (state.size === '2z' || state.size === '3z')) state.size = '12k';
+      state[kv[0]] = kv[0] === 'winter' ? +kv[1] : kv[1];
+    });
     update('story');
     document.getElementById('match').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
