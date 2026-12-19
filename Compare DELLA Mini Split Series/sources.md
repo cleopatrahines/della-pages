@@ -121,3 +121,34 @@ The selected image-generation sources were 1672 × 941 (desktop scenes) and 1192
 Original generator files are in the Codex generation folder for this task. `validate-4k.py` checks format and output dimensions and exports unscaled detail crops in `preview/v4-4k-details/`.
 
 Winter image orientation revision: the condenser, raised stand and mounting pad were edited to align parallel to the exterior wall, then processed through the same neural super-resolution pipeline.
+
+## 6. Live check, 2026-12-19 (prices, line sets, HSPF2)
+
+Read from `https://dellahome.com/products/{handle}.js` (variants, prices) and each product page's spec list and "Which series is right for me?" table.
+
+| Size | Series | Variant used | Price | Line set | HSPF2 (Region IV) | Heats down to |
+|---|---|---|---|---|---|---|
+| 12K | Econo 11.5K | 115V 50314772644128 | $679.96 | 16 ft in box | 9.5 own page (8.5 in the Vario page table) | 5°F |
+| 12K | Vita | 115V 51676421456160 / 230V 51676341731616 | $769.96 / $749.96 | 16.4 ft in box | 10 | −4°F |
+| 12K | Motto | 115V 50630684344608 | $769.96 | 16 ft in box | 8.5 | 5°F |
+| 12K | Vario | 115V 50314624532768 (`-21` handle) / 230V 50314672013600 (`-23` handle) | $799.96 / $779.96 | 16.4 ft in box | 9.5 | −4°F |
+| 12K | Serena CloudAir | 115V 51408023388448 / 230V 51408025616672 | $799.96 / $779.96 | 16.4 ft in box | 9.5 | 5°F |
+| 12K | Umbra | 115V 51459396632864 | $859.96 | 16.4 ft in box | 8.5 | 5°F |
+| 12K | Optima CloudAir | 16FT/115V 51670293283104 (`-23` handle) / 16FT/230V 51670381822240 (`-24` handle) | $969.96 / $949.96 (None: $899.96 / $879.96) | variant: None, 10, 16, 25, 33, 50 ft | 10 | −13°F |
+| 12K | Optima Pro | 230V 51672628658464 | $1,249.96 | 16.4 ft in box | 10.5 | −22°F |
+| 18K | Motto | 50630733889824 | $979.96 | 16 ft in box | 9 | 5°F |
+| 18K | Vario | 50314713563424 | $1,049.96 | 16.4 ft in box | 9.5 | −4°F |
+| 18K | Serena CloudAir | 51408485515552 | $1,049.96 | 16.4 ft in box | 9.5 | 5°F |
+| 18K | Umbra | 51459484451104 | $1,069.96 | 16.4 ft in box | 9 | 5°F |
+| 18K | Optima CloudAir | 16FT 51672516264224 | $1,499.96 (None: $1,424.96) | variant | 10 | −13°F |
+| 18K | Optima Pro | 51672721424672 | $1,849.96 | 16.4 ft in box | 10 | −22°F |
+| 2 rooms | Vario Dual 20K | 50576039313696 | $1,909.96 + 2 × $70 | per head in builder | 10.5 | −13°F |
+| 2 rooms | Optima CloudAir Dual 18K | 50589452206368 | $2,009.96 + 2 × $70 | per head in builder | 10.5 | −13°F |
+| 2 rooms | Optima Pro Dual 20K | 51814819463456 | $2,609.96 + 2 × $70 | per head in builder | 10 | −22°F |
+| 3 rooms | Vario Tri 28K | 50576037576992 | $2,589.96 + 3 × $70 | per head in builder | 10.5 | −13°F |
+| 3 rooms | Optima CloudAir Tri 27K | 50589451452704 | $2,739.96 + 3 × $70 | per head in builder | 10.5 | −13°F |
+| 3 rooms | Optima Pro Tri 27K | 51814819922208 | $3,539.96 + 3 × $70 | per head in builder | 10.5 | −22°F |
+
+Multi-zone builder line set prices per indoor unit: none $0, 10 ft not available, 16 ft $70, 25 ft $105, 33 ft not available, 50 ft $270.
+
+Corrections from this check: Optima Pro single-zone includes a 16.4 ft line set (earlier notes said none). The earlier "$100 more" Vario vs Optima gap compared Optima without a line set to Vario with one; like for like it is $170 at 230V.

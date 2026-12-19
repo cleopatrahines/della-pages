@@ -69,7 +69,6 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
 .dcs-page .container{width:min(100% - var(--gutter)*2,var(--container));margin-inline:auto;min-width:0}
 
 /* Typography & controls */
-.dcs-page .eyebrow{display:block;font:600 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-600);margin-bottom:8px}
 .dcs-page .h2{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.018em}
 .dcs-page .h3{font-size:clamp(22px,2.1vw,28px);line-height:1.18;letter-spacing:-.014em}
 .dcs-page .lead{font-size:16px;color:var(--ink-600);line-height:1.6}
@@ -99,19 +98,17 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
 .dcs-page .bg-white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .dcs-page .bg-sand{background:var(--sand-100);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .dcs-page .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;margin-bottom:32px}
-.dcs-page .sec-head .lead{max-width:520px}
+
 
 /* 01. Hero */
-.dcs-page .hero{position:relative;min-height:clamp(440px,36vw,540px);display:flex;align-items:center;overflow:hidden;background:#e6e7e5}
+.dcs-page .hero{position:relative;min-height:clamp(300px,24vw,360px);display:flex;align-items:center;overflow:hidden;background:#e6e7e5}
 .dcs-page .hero-media{position:absolute;inset:0;z-index:0}
 .dcs-page .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,244,241,.48) 0%,rgba(244,244,241,.2) 38%,rgba(244,244,241,0) 48%);pointer-events:none}
 .dcs-page .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.dcs-page .hero-inner{position:relative;z-index:1;width:100%;padding:44px 0}
-.dcs-page .hero-copy{max-width:480px}
-.dcs-page .context-note{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:var(--r-sm);background:var(--navy-800);color:var(--white);font-size:12.5px;font-weight:500}
-.dcs-page .hero h1{font-size:clamp(36px,4vw,52px);line-height:1.06;letter-spacing:-.022em;margin-bottom:14px;color:var(--navy-900)}
-.dcs-page .hero-sub{font-size:16.5px;line-height:1.58;color:var(--ink-700);margin-bottom:24px;max-width:440px}
-.dcs-page .hero-actions{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.dcs-page .hero-inner{position:relative;z-index:1;width:100%;padding:36px 0}
+.dcs-page .hero-copy{max-width:min(540px,40vw)}
+.dcs-page .hero h1{font-size:clamp(36px,4vw,52px);line-height:1.06;letter-spacing:-.022em;margin-bottom:12px;color:var(--navy-900)}
+.dcs-page .hero-sub{font-size:17px;line-height:1.58;color:var(--ink-700)}
 
 /* Section navigation bar */
 .dcs-page .subnav{position:sticky;top:var(--hdr,0px);z-index:30;background:rgba(255,254,251,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -123,108 +120,6 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
 .dcs-page .subnav-links a:hover,.dcs-page .subnav-links a.is-active{color:var(--navy-900)}
 .dcs-page .subnav-links a.is-active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--navy-800)}
 
-/* 02. Lineup Overview (Shared Surface, No Card Boxes) & 8-Series Need Directory */
-.dcs-page .lineup-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dcs-page .lineup-item{display:flex;flex-direction:column;padding:28px 22px 26px;border-left:1px solid var(--line);transition:background .18s var(--ease)}
-.dcs-page .lineup-item:first-child{border-left:0;padding-left:4px}
-.dcs-page .lineup-item:last-child{padding-right:4px}
-.dcs-page .lineup-item:hover{background:rgba(245,243,237,.45)}
-.dcs-page .lineup-img{height:126px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:18px}
-.dcs-page .lineup-img img{max-height:120px;max-width:176px;width:auto;object-fit:contain}
-.dcs-page .lineup-name{font-size:24px;line-height:1.15;margin-bottom:4px}
-.dcs-page .lineup-role{font-size:14.5px;color:var(--ink-600);margin-bottom:16px}
-.dcs-page .lineup-price{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--navy-900);font-variant-numeric:tabular-nums;margin-bottom:14px}
-.dcs-page .lineup-price small{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--ink-400);margin-left:6px}
-.dcs-page .lineup-facts{border-top:1px solid #eceae2;padding-top:12px;margin-bottom:18px;display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--ink-700)}
-.dcs-page .lineup-foot{margin-top:auto}
-
-.dcs-page .need-directory{margin-top:44px}
-.dcs-page .need-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:18px}
-.dcs-page .need-head h3{font-size:24px;line-height:1.2}
-.dcs-page .need-head p{font-size:14.5px;color:var(--ink-600)}
-.dcs-page .need-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;border-top:1px solid var(--line)}
-.dcs-page .need-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:15px 4px;border-bottom:1px solid var(--line);text-align:left;width:100%;transition:background .15s var(--ease)}
-.dcs-page .need-row:hover{background:var(--sky-50)}
-.dcs-page .need-goal{font-size:15px;color:var(--ink-700)}
-.dcs-page .need-rec{font:600 15px/1.2 var(--sans);color:var(--navy-800);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.dcs-page .need-rec::after{content:"→";font-weight:400;color:var(--blue-600);transition:transform .18s var(--ease)}
-.dcs-page .need-row:hover .need-rec::after{transform:translateX(3px)}
-.dcs-page .sizing-note{margin-top:18px;font-size:14.5px;color:var(--ink-600);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-
-/* 03. Side-by-Side Comparator (Default 2-Column, Optional 3rd on Desktop) */
-.dcs-page .cmp-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-bottom:18px}
-.dcs-page .preset-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.dcs-page .preset-btn{min-height:36px;padding:0 14px;border-radius:var(--r-sm);background:var(--white);border:1px solid var(--line);font:500 13.5px/1 var(--sans);color:var(--ink-700);transition:all .18s var(--ease)}
-.dcs-page .preset-btn:hover{border-color:var(--navy-800);color:var(--navy-900)}
-.dcs-page .preset-btn.is-active{background:var(--navy-800);border-color:var(--navy-800);color:var(--white)}
-
-.dcs-page .cmp-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
-.dcs-page .cfg-group{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:var(--r-sm);background:var(--sand-100);border:1px solid var(--line)}
-.dcs-page .cfg-btn{min-height:34px;padding:0 13px;border-radius:3px;font:500 13.5px/1 var(--sans);color:var(--ink-600);transition:all .16s var(--ease)}
-.dcs-page .cfg-btn:hover{color:var(--navy-900)}
-.dcs-page .cfg-btn[aria-pressed="true"]{background:var(--white);color:var(--navy-900);font-weight:600;box-shadow:0 1px 4px rgba(11,19,61,.08)}
-
-.dcs-page .cmp-tools-right{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
-.dcs-page .diff-toggle{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--navy-900);cursor:pointer;user-select:none}
-.dcs-page .diff-toggle input{position:absolute;opacity:0;width:1px;height:1px}
-.dcs-page .toggle-track{position:relative;width:40px;height:22px;border-radius:999px;background:var(--sand-200);border:1px solid rgba(14,25,82,.18);transition:background .18s var(--ease)}
-.dcs-page .toggle-track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--white);box-shadow:0 1px 3px rgba(11,19,61,.25);transition:transform .18s var(--ease)}
-.dcs-page .diff-toggle input:checked + .toggle-track{background:var(--navy-800);border-color:var(--navy-800)}
-.dcs-page .diff-toggle input:checked + .toggle-track::after{transform:translateX(18px)}
-.dcs-page .diff-toggle input:focus-visible + .toggle-track{outline:2px solid var(--blue-500);outline-offset:3px}
-.dcs-page .add-col-btn{min-height:34px;padding:0 12px;border:1px dashed rgba(14,25,82,.32);border-radius:var(--r-sm);font:600 13px/1 var(--sans);color:var(--navy-800);background:var(--white);transition:all .16s var(--ease)}
-.dcs-page .add-col-btn:hover{border-style:solid;border-color:var(--navy-800);background:var(--sky-50)}
-
-.dcs-page .cmp-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.dcs-page .cmp-head,.dcs-page .cmp-row{display:grid;grid-template-columns:200px repeat(2,minmax(0,1fr))}
-.dcs-page .cmp-card.has-col-c .cmp-head,.dcs-page .cmp-card.has-col-c .cmp-row{grid-template-columns:185px repeat(3,minmax(0,1fr))}
-.dcs-page .cmp-card:not(.has-col-c) .cmp-col-c{display:none!important}
-.dcs-page .cmp-head{border-bottom:1px solid var(--line)}
-.dcs-page .cmp-corner{padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;background:var(--white)}
-.dcs-page .cmp-corner-lbl{font-family:var(--serif);font-size:20px;color:var(--navy-900)}
-.dcs-page .cmp-corner-sub{font-size:13px;color:var(--ink-400);line-height:1.45}
-.dcs-page .cmp-col-head{padding:20px 20px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;border-left:1px solid var(--line);background:var(--white)}
-.dcs-page .cmp-col-head--b{background:#fbfcfe}
-.dcs-page .cmp-select-row{display:flex;align-items:center;gap:6px;width:100%;max-width:236px}
-.dcs-page .cmp-select-wrap{position:relative;flex:1;min-width:0}
-.dcs-page .cmp-select{width:100%;min-height:40px;padding:0 30px 0 12px;border:1px solid rgba(14,25,82,.22);border-radius:var(--r-sm);background:var(--white);font-family:var(--serif);font-size:17px;font-weight:500;color:var(--navy-900);appearance:none;cursor:pointer}
-.dcs-page .cmp-select-wrap::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:1.8px solid var(--navy-800);border-bottom:1.8px solid var(--navy-800);transform:translateY(-65%) rotate(45deg);pointer-events:none}
-.dcs-page .remove-col-btn{width:32px;height:32px;flex:none;border-radius:var(--r-sm);border:1px solid var(--line);color:var(--ink-600);font-size:16px;line-height:1}
-.dcs-page .remove-col-btn:hover{border-color:var(--navy-800);color:var(--navy-900)}
-.dcs-page .cmp-cutout{height:126px;width:100%;display:flex;align-items:center;justify-content:center}
-.dcs-page .cmp-cutout img{max-height:122px;max-width:180px;width:auto;object-fit:contain}
-.dcs-page .cmp-model-meta{font-size:12.5px;color:var(--ink-600)}
-.dcs-page .cmp-price-row{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
-.dcs-page .cmp-price{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy-900);font-variant-numeric:tabular-nums}
-.dcs-page .cmp-stock{font-size:12px;color:var(--ok);font-weight:600}
-.dcs-page .cmp-stock.is-out{color:var(--warn)}
-.dcs-page .cmp-lineset-cue{font-size:12px;color:var(--ink-400)}
-
-.dcs-page .cmp-row{border-bottom:1px solid #eeece4}
-.dcs-page .cmp-row:last-child{border-bottom:0}
-.dcs-page .cmp-row-lbl{padding:14px 20px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-600);background:var(--white);display:flex;align-items:center}
-.dcs-page .cmp-cell{padding:14px 20px;font-size:14.5px;line-height:1.48;color:var(--navy-900);border-left:1px solid #eeece4}
-.dcs-page .cmp-cell--b{background:#fbfcfe}
-.dcs-page .cmp-val-strong{font-weight:600;color:var(--navy-900);display:block}
-.dcs-page .cmp-val-note{font-size:13px;color:var(--ink-600);display:block;margin-top:2px}
-
-.dcs-page .cmp-tech{border-top:1px solid var(--line);background:var(--cream-50)}
-.dcs-page .cmp-tech summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;font-size:14px;font-weight:600;color:var(--navy-800);cursor:pointer;list-style:none}
-.dcs-page .cmp-tech summary::-webkit-details-marker{display:none}
-.dcs-page .cmp-tech summary::after{content:"+";font-size:18px;font-weight:400}
-.dcs-page .cmp-tech[open] summary::after{content:"−"}
-.dcs-page .cmp-tech-body{border-top:1px solid var(--line)}
-
-/* Structured Comparison Summary (Gain / Trade-off / When to Skip) */
-.dcs-page .cmp-summary{padding:20px 22px;background:var(--sand-100);border-top:1px solid var(--line)}
-.dcs-page .cmp-sum-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
-.dcs-page .cmp-sum-title{font-family:var(--serif);font-size:20px;color:var(--navy-900)}
-.dcs-page .cmp-sum-note{font-size:13px;color:var(--ink-600)}
-.dcs-page .cmp-sum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.dcs-page .cmp-sum-col{border-top:1px solid rgba(14,25,82,.14);padding-top:10px}
-.dcs-page .cmp-sum-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-600);margin-bottom:4px}
-.dcs-page .cmp-sum-v{font-size:14px;line-height:1.55;color:var(--navy-900)}
-
 /* 04. What Changes Between Series (4 Independent Editorial Bands) */
 .dcs-page .diff-stack{display:flex;flex-direction:column;gap:56px}
 .dcs-page .story-band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px 48px;align-items:center}
@@ -234,54 +129,15 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
 .dcs-page .story-body{display:flex;flex-direction:column;gap:14px}
 .dcs-page .story-copy{font-size:15.5px;line-height:1.62;color:var(--ink-600)}
 .dcs-page .story-callout{padding:14px 16px;border-left:3px solid var(--navy-800);background:var(--sky-50);font-size:14px;line-height:1.55;color:var(--navy-900)}
-.dcs-page .story-switch{display:inline-flex;gap:4px;padding:3px;border-radius:var(--r-sm);background:var(--sand-100);border:1px solid var(--line);align-self:flex-start}
-.dcs-page .sw-btn{min-height:34px;padding:0 14px;border-radius:3px;font:500 13.5px/1 var(--sans);color:var(--ink-600);transition:all .16s var(--ease)}
-.dcs-page .sw-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white);font-weight:600}
-
-/* Linear Temperature Scale (Winter Heating) */
-.dcs-page .temp-scale{margin-top:4px;display:flex;flex-direction:column;gap:12px}
-.dcs-page .temp-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.dcs-page .temp-stop{padding:11px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);text-align:left;transition:all .16s var(--ease)}
-.dcs-page .temp-stop:hover{border-color:var(--navy-800)}
-.dcs-page .temp-stop[aria-pressed="true"]{background:var(--navy-800);border-color:var(--navy-800);color:var(--white)}
-.dcs-page .temp-deg{display:block;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.dcs-page .temp-lbl{display:block;font-size:12px;color:var(--ink-400);margin-top:3px}
-.dcs-page .temp-stop[aria-pressed="true"] .temp-lbl{color:rgba(237,242,255,.85)}
-.dcs-page .temp-detail{padding:14px 16px;border-radius:var(--r-sm);background:var(--sand-100);font-size:14.5px;line-height:1.58;color:var(--navy-900)}
-.dcs-page .temp-caveat{font-size:12.5px;color:var(--ink-400);line-height:1.5}
-
 .dcs-page .zone-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:6px;border-top:1px solid var(--line)}
 .dcs-page .zone-split h4{font-family:var(--sans);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--navy-900);margin-bottom:4px}
 .dcs-page .zone-split p{font-size:14px;color:var(--ink-600);line-height:1.5}
-
-/* 05. Shop Your Selected Series (2-3 Focused Cards + Direct Collection Links) */
-.dcs-page .shop-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:28px}
-.dcs-page .selected-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.dcs-page .selected-grid.is-three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.dcs-page .sel-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:22px}
-.dcs-page .sel-media{aspect-ratio:4/3;border-radius:var(--r-sm);background:var(--sand-100);display:flex;align-items:center;justify-content:center;padding:14px;margin-bottom:18px}
-.dcs-page .sel-media img{max-height:100%;max-width:100%;object-fit:contain}
-.dcs-page .sel-series{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-600);margin-bottom:4px}
-.dcs-page .sel-title{font-size:23px;line-height:1.2;margin-bottom:6px}
-.dcs-page .sel-reason{font-size:14.5px;color:var(--ink-600);margin-bottom:14px;line-height:1.5}
-.dcs-page .sel-specs{border-top:1px solid #efede7;margin-bottom:14px}
-.dcs-page .sel-specs div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #efede7;font-size:13.5px}
-.dcs-page .sel-specs dt{color:var(--ink-400)}
-.dcs-page .sel-specs dd{color:var(--navy-900);font-weight:500;text-align:right}
-.dcs-page .sel-foot{margin-top:auto;padding-top:6px}
-.dcs-page .sel-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
-.dcs-page .sel-price{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--navy-900);font-variant-numeric:tabular-nums}
-.dcs-page .sel-avail{font-size:12.5px;font-weight:600;color:var(--ok)}
-.dcs-page .sel-avail.is-out{color:var(--warn)}
-.dcs-page .sel-card .btn{width:100%}
-
 .dcs-page .col-directory{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
 .dcs-page .col-dir-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-400);margin-bottom:12px;display:block}
 .dcs-page .col-dir-links{display:flex;flex-wrap:wrap;gap:10px 24px}
-
 /* 06. Full Specifications Table (Clean Editorial Grid, Sticky Col 1 on Small Screens) */
 .dcs-page .matrix-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
-.dcs-page .matrix-head p{font-size:15px;color:var(--ink-600);max-width:560px;margin-top:6px}
+.dcs-page .matrix-head p{font-size:15px;color:var(--ink-600);margin-top:6px}
 .dcs-page .matrix-filter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:var(--r-sm);background:var(--sand-100);border:1px solid var(--line)}
 .dcs-page .mx-btn{min-height:34px;padding:0 13px;border-radius:3px;font:500 13.5px/1 var(--sans);color:var(--ink-600);transition:all .16s var(--ease)}
 .dcs-page .mx-btn:hover{color:var(--navy-900)}
@@ -331,57 +187,136 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
 .dcs-page .cta-body h2{color:var(--white);margin-bottom:10px}
 .dcs-page .cta-body p{color:rgba(255,255,255,.86);font-size:15.5px;line-height:1.58;margin-bottom:22px}
 .dcs-page .cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+/* Motion tokens */
+.dcs-page{--t-fast:.16s;--t-mid:.24s}
+.dcs-page .sec-title{margin-bottom:24px}
+.dcs-page .subnav-cta{flex:none}
 
-/* Responsive breakpoints */
+/* 01. Find your series */
+.dcs-page .fit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.dcs-page .fit-form{display:grid;gap:20px;padding:22px;border-radius:var(--r-md);background:var(--sand-100);border:1px solid var(--line)}
+.dcs-page fieldset{margin:0;padding:0;border:0;min-width:0}
+.dcs-page .field-label{display:block;float:left;width:100%;margin-bottom:9px;padding:0;color:var(--navy-900);font-size:15px;font-weight:600;line-height:1.35}
+.dcs-page .seg-radio{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:var(--r-sm);background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.dcs-page .seg-radio.seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dcs-page .seg-radio.seg-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dcs-page .seg-radio.seg-3.seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dcs-page .seg-radio label{position:relative;display:block}
+.dcs-page .seg-radio label[hidden]{display:none}
+.dcs-page .seg-radio input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.dcs-page .seg-radio span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border-radius:3px;color:var(--ink-600);font-size:14px;font-weight:500;text-align:center;line-height:1.2;transition:background var(--t-mid) var(--ease),color var(--t-mid) var(--ease)}
+.dcs-page .seg-radio label:hover span{color:var(--navy-900)}
+.dcs-page .seg-radio input:checked + span{background:var(--navy-800);color:var(--white)}
+.dcs-page .seg-radio input:focus-visible + span{outline:2px solid var(--blue-500);outline-offset:2px}
+.dcs-page .seg-wrap[hidden]{display:none}
+
+.dcs-page .fit-result{border:1px solid var(--line);border-radius:var(--r-md);background:var(--white);overflow:hidden}
+.dcs-page .fit-pick{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 22px;align-items:center;padding:22px 24px}
+.dcs-page .fit-pick img{grid-row:1/3;width:100%;aspect-ratio:1/1;object-fit:contain;transition:opacity var(--t-mid) var(--ease)}
+.dcs-page .fit-pick > div{align-self:end}
+.dcs-page .fit-pick h3{font-size:clamp(23px,2.1vw,28px);line-height:1.15;letter-spacing:-.012em}
+.dcs-page .fit-kit{margin-top:6px;color:var(--ink-600);font-size:14.5px;line-height:1.5}
+.dcs-page .fit-buy{grid-column:2;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:6px}
+.dcs-page .fit-price{font:700 28px/1 var(--serif);letter-spacing:-.01em;color:var(--navy-900);font-variant-numeric:tabular-nums}
+.dcs-page .fit-flag{margin:0 24px;padding:12px 14px;border-left:3px solid var(--navy-800);background:var(--sky-50);font-size:14.5px;line-height:1.5;color:var(--navy-900)}
+.dcs-page .fit-alts{border-top:1px solid var(--line);margin-top:18px}
+.dcs-page .fit-flag[hidden] + .fit-alts{margin-top:0}
+.dcs-page .fit-alts li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid #efede7}
+.dcs-page .fit-alts li[hidden]{display:none}
+.dcs-page .fit-alt-k{font-size:14px;color:var(--ink-600)}
+.dcs-page .fit-alt-k strong{font:700 20px/1 var(--serif);color:var(--navy-900);font-variant-numeric:tabular-nums}
+.dcs-page .fit-alt-v{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--navy-900)}
+.dcs-page .fit-alt-name{font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(14,25,82,.3);transition:text-decoration-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.dcs-page .fit-alt-v:hover .fit-alt-name{color:var(--blue-600);text-decoration-color:currentColor}
+.dcs-page .fit-alt-why{font-size:14px;color:var(--ink-600);line-height:1.45}
+.dcs-page .fit-note{padding:12px 24px 18px;color:var(--ink-400);font-size:13px;line-height:1.5}
+.dcs-page .fit-bar{display:none}
+@media(max-width:767px){
+  .dcs-page .fit-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,254,251,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,19,61,.08);font-size:14.5px;color:var(--navy-900);transform:translateY(110%);transition:transform var(--t-mid) var(--ease);pointer-events:none}
+  .dcs-page .fit-bar.is-on{transform:none;pointer-events:auto}
+  .dcs-page .fit-bar strong{font:700 18px/1 var(--serif);margin-left:4px;font-variant-numeric:tabular-nums}
+}
+
+/* 02. Same-size ladder */
+.dcs-page .tab-group{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:var(--r-sm);background:var(--sand-100);border:1px solid var(--line)}
+.dcs-page .tab-btn{min-height:36px;padding:0 13px;border-radius:3px;font:500 13.5px/1 var(--sans);color:var(--ink-600);transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.dcs-page .tab-btn:hover{color:var(--navy-900)}
+.dcs-page .tab-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white);font-weight:600}
+.dcs-page .lad-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.dcs-page .lad-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.dcs-page .lad-table thead th{text-align:left;padding:12px 14px;background:var(--navy-800);color:var(--white);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.dcs-page .lad-table td,.dcs-page .lad-table tbody th{padding:12px 14px;border-bottom:1px solid #efede7;vertical-align:middle;text-align:left;color:var(--navy-900);font-weight:400;transition:background var(--t-mid) var(--ease)}
+.dcs-page .lad-table tbody tr:last-child > *{border-bottom:0}
+.dcs-page .lad-table tbody th{display:flex;align-items:center;gap:12px;min-width:220px}
+.dcs-page .lad-table tbody th img{width:56px;height:auto;flex:none}
+.dcs-page .lad-name{display:block;font:500 17px/1.2 var(--serif);color:var(--navy-900)}
+.dcs-page .lad-model{display:block;font-size:12.5px;color:var(--ink-400);margin-top:2px}
+.dcs-page .lad-price{display:block;font:700 18px/1.2 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dcs-page .cost-sub{display:block;font-size:12.5px;color:var(--ink-600);margin-top:2px}
+.dcs-page .lad-go{text-align:right!important;white-space:nowrap}
+.dcs-page .lad-row.is-pick > *{background:var(--blue-100)}
+.dcs-page .lad-tag{display:block;margin-top:4px;font:600 12.5px/1.2 var(--sans);color:var(--blue-600)}
+.dcs-page .lad-row.is-pair > *{background:var(--sky-50)}
+.dcs-page .lad-foot{padding:12px 16px;background:var(--cream-50);border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-400);line-height:1.55}
+.dcs-page .col-dir-label{font:600 12px/1.2 var(--sans)}
+.dcs-page .story-links{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+
 @media(max-width:1024px){
-  .dcs-page .lineup-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dcs-page .lineup-item:nth-child(odd){border-left:0;padding-left:4px}
-  .dcs-page .lineup-item:nth-child(n+3){border-top:1px solid var(--line)}
-  .dcs-page .need-list{grid-template-columns:minmax(0,1fr)}
-  .dcs-page .selected-grid.is-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcs-page .fit{grid-template-columns:minmax(0,1fr)}
+  .dcs-page .fit-form{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:960px){
-  .dcs-page .subnav-brand,.dcs-page .add-col-btn{display:none}
-  .dcs-page .cmp-card.has-col-c .cmp-col-c{display:none!important}
-  .dcs-page .cmp-card.has-col-c .cmp-head,.dcs-page .cmp-card.has-col-c .cmp-row,.dcs-page .cmp-head,.dcs-page .cmp-row{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
-  .dcs-page .cmp-sum-grid,.dcs-page .story-band,.dcs-page .story-band--rev,.dcs-page .support-strip,.dcs-page .faq-grid{grid-template-columns:minmax(0,1fr)}
+  .dcs-page .subnav-brand{display:none}
+  .dcs-page .story-band,.dcs-page .story-band--rev,.dcs-page .support-strip,.dcs-page .faq-grid{grid-template-columns:minmax(0,1fr)}
   .dcs-page .story-band--rev .story-media{order:-1}
-  .dcs-page .matrix-swipe-hint{display:block}
   .dcs-page .matrix-table thead th:first-child,.dcs-page .matrix-table tbody tr.mx-row td:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--line)}
   .dcs-page .matrix-table thead th:first-child{z-index:3}
+  /* ladder becomes one card per series */
+  .dcs-page .lad-table thead{display:none}
+  .dcs-page .lad-table,.dcs-page .lad-table tbody,.dcs-page .lad-table tr{display:block}
+  .dcs-page .lad-table tbody[hidden]{display:none}
+  .dcs-page .lad-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .dcs-page .lad-table tbody tr:last-child{border-bottom:0}
+  .dcs-page .lad-row > *{border-bottom:0!important;padding:0!important;background:none!important}
+  .dcs-page .lad-row.is-pick{background:var(--blue-100)}
+  .dcs-page .lad-row.is-pair{background:var(--sky-50)}
+  .dcs-page .lad-table tbody th{grid-column:1/3;min-width:0}
+  .dcs-page .lad-row td:nth-of-type(1){grid-column:3;text-align:right;align-self:center}
+  .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go){margin-top:10px;font-size:14px}
+  .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go)::before{content:attr(data-label);display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-400);margin-bottom:2px}
+  .dcs-page .lad-go{grid-column:3;align-self:end;text-align:right!important;margin-top:10px}
 }
 @media(max-width:860px){
   .dcs-page .hero{flex-direction:column;min-height:0}
-  .dcs-page .hero-media{position:relative;order:2;width:100%;aspect-ratio:10/9;max-height:420px}
+  .dcs-page .hero-media{position:relative;order:2;width:100%;aspect-ratio:3/2;max-height:300px}
   .dcs-page .hero-media::after{display:none}
-  .dcs-page .hero-media img{object-position:center top}
-  .dcs-page .hero-inner{order:1;padding:28px 0 22px}
+  .dcs-page .hero-media img{object-position:center 30%}
+  .dcs-page .hero-inner{order:1;padding:24px 0 18px}
   .dcs-page .hero-copy{max-width:none}
 }
 @media(max-width:767px){
-  .dcs-page .sec{padding:48px 0}
+  .dcs-page .sec{padding:44px 0}
   .dcs-page .sec--tight{padding:40px 0}
   .dcs-page .sec--spacious{padding:52px 0}
   .dcs-page .hero h1{font-size:34px}
-  .dcs-page .hero-media{max-height:340px}
-  .dcs-page .lineup-strip{grid-template-columns:minmax(0,1fr)}
-  .dcs-page .lineup-item{border-left:0;border-top:1px solid var(--line);padding:22px 0}
-  .dcs-page .lineup-item:first-child{border-top:0}
-  .dcs-page .cmp-corner{display:none}
-  .dcs-page .cmp-head,.dcs-page .cmp-card.has-col-c .cmp-head{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dcs-page .cmp-col-head{padding:14px 10px 16px;border-left:0}
-  .dcs-page .cmp-col-head--b{border-left:1px solid var(--line)}
-  .dcs-page .cmp-select{font-size:15px;padding:0 24px 0 9px;min-height:38px}
-  .dcs-page .cmp-cutout{height:98px}
-  .dcs-page .cmp-cutout img{max-height:94px;max-width:130px}
-  .dcs-page .cmp-price{font-size:19px}
-  .dcs-page .cmp-col-head .btn-sm{width:100%;padding:0 10px;font-size:13px;min-height:38px}
-  .dcs-page .cmp-row,.dcs-page .cmp-card.has-col-c .cmp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dcs-page .cmp-row-lbl{grid-column:1/-1;padding:9px 14px 5px;background:#f8f7f3;border-bottom:1px solid #efede6;font-size:11px}
-  .dcs-page .cmp-cell{padding:10px 12px 14px;font-size:13.5px;border-left:0}
-  .dcs-page .cmp-cell--b{border-left:1px solid #eeece4}
-  .dcs-page .cmp-summary{padding:16px 14px}
-  .dcs-page .temp-track,.dcs-page .zone-split,.dcs-page .selected-grid,.dcs-page .selected-grid.is-three,.dcs-page .support-meta{grid-template-columns:minmax(0,1fr)}
+  .dcs-page .hero-sub{font-size:16px}
+  .dcs-page .hero-media{display:none}
+  .dcs-page .subnav-cta{display:none}
+  .dcs-page .fit-form{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+  .dcs-page .seg-radio.seg-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcs-page .fit-pick{grid-template-columns:96px minmax(0,1fr);gap:6px 14px;padding:16px}
+  .dcs-page .fit-pick img{grid-row:auto}
+  .dcs-page .fit-pick > div{align-self:center}
+  .dcs-page .fit-pick h3{font-size:21px}
+  .dcs-page .fit-kit{font-size:13.5px}
+  .dcs-page .fit-buy{grid-column:1/-1;justify-content:space-between}
+  .dcs-page .fit-buy .btn{flex:1;min-width:0}
+  .dcs-page .fit-flag{margin:0 16px}
+  .dcs-page .fit-alts li{grid-template-columns:minmax(0,1fr);padding:12px 16px}
+  .dcs-page .fit-note{padding:10px 16px 16px}
+  .dcs-page .tab-group{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcs-page .tab-btn{padding:6px 8px;line-height:1.2}
+  .dcs-page .zone-split,.dcs-page .support-meta{grid-template-columns:minmax(0,1fr)}
   .dcs-page .cta-media img{object-position:72% 15%}
   .dcs-page .cta-media::after{background:linear-gradient(180deg,rgba(11,19,61,.92) 0%,rgba(11,19,61,.84) 100%)}
   .dcs-page .cta-body{padding:28px 22px}
@@ -391,15 +326,17 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
   html{scroll-behavior:auto}
   .dcs-page *,.dcs-page *::before,.dcs-page *::after{transition:none!important;animation:none!important}
 }
+
   </style>
 </head>
 <body>
 <main class="dcs-page" id="dcs-top">
 
-  <!-- 01. Hero -->
+  <!-- Hero: page name and the one-line answer, no buttons -->
   <section class="hero" aria-labelledby="dcs-hero-title">
     <div class="hero-media">
       <picture>
+        <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
         <source media="(max-width: 860px)" srcset="assets/v4-hero-mobile-4k.webp">
         <img src="assets/v4-hero-desktop-4k.webp" alt="DELLA wall-mounted mini split in a living room" width="3840" height="2160" fetchpriority="high">
       </picture>
@@ -407,482 +344,414 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
     <div class="hero-inner">
       <div class="container">
         <div class="hero-copy">
-          <span class="context-note" id="context-note" hidden></span>
           <h1 id="dcs-hero-title">Compare DELLA Mini Split Series</h1>
-          <p class="hero-sub">From a single bedroom to a six-zone home, see how DELLA mini splits differ in airflow, cold-weather heating, efficiency, and price.</p>
-          <div class="hero-actions">
-            <a class="btn btn-navy" id="hero-primary-cta" href="#compare">
-              <span id="hero-primary-text">Compare Series</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a class="link-arrow" href="#choose">
-              <span>Help Me Choose</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-          </div>
+          <p class="hero-sub">All eight wall-mounted series carry the same parts coverage. They differ in how cold they heat, how soft the airflow feels, and the circuit they need.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section Navigation -->
   <nav class="subnav" aria-label="Page sections">
     <div class="container subnav-inner">
       <span class="subnav-brand">DELLA Series Guide</span>
       <div class="subnav-links">
-        <a href="#choose" class="is-active">Lineup</a>
-        <a href="#compare">Compare</a>
-        <a href="#differences">Key Differences</a>
-        <a href="#shop">Selected Models</a>
+        <a href="#match" class="is-active">Your Match</a>
+        <a href="#ladder">All Series</a>
+        <a href="#differences">What Changes</a>
         <a href="#series-matrix">Full Specs</a>
         <a href="#faq">FAQs</a>
       </div>
+      <a class="btn btn-navy btn-sm subnav-cta" href="#match">Find Your Series</a>
     </div>
   </nav>
 
-  <!-- 02. Lineup Overview & 8-Series Need Directory -->
-  <section class="sec" id="choose" aria-labelledby="choose-title">
+  <!-- 01. Find your series. Input: space, winter low, circuit, extra want. Output: one listing at its real price, plus the step down and the step up -->
+  <section class="sec" id="match" aria-labelledby="match-title">
+    <div class="container">
+      <h2 class="h2 sec-title" id="match-title">Find Your Series</h2>
+      <div class="fit">
+        <form class="fit-form" id="fit-form" action="#match" onsubmit="return false">
+          <fieldset class="seg-wrap">
+            <legend class="field-label">Space to heat and cool</legend>
+            <div class="seg-radio seg-2">
+              <label><input type="radio" name="size" value="12k" checked><span>1 room, up to 550 sq ft</span></label>
+              <label><input type="radio" name="size" value="18k"><span>1 room, up to 1,000 sq ft</span></label>
+              <label><input type="radio" name="size" value="2z"><span>2 rooms</span></label>
+              <label><input type="radio" name="size" value="3z"><span>3 rooms</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg-wrap">
+            <legend class="field-label">Coldest nights where you live</legend>
+            <div class="seg-radio seg-4">
+              <label><input type="radio" name="winter" value="5"><span>Above 5°F</span></label>
+              <label><input type="radio" name="winter" value="-4" checked><span>Down to −4°F</span></label>
+              <label><input type="radio" name="winter" value="-13"><span>Down to −13°F</span></label>
+              <label><input type="radio" name="winter" value="-22"><span>Below −13°F</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg-wrap" id="fit-volt-field">
+            <legend class="field-label">Circuit for the unit</legend>
+            <div class="seg-radio">
+              <label><input type="radio" name="volt" value="115" checked><span>115V</span></label>
+              <label><input type="radio" name="volt" value="230"><span>208-230V</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg-wrap">
+            <legend class="field-label">Also want</legend>
+            <div class="seg-radio seg-3">
+              <label><input type="radio" name="want" value="none" checked><span>Nothing else</span></label>
+              <label><input type="radio" name="want" value="cloud"><span>Softer airflow</span></label>
+              <label><input type="radio" name="want" value="black"><span>Black unit</span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="fit-result" id="fit-result" aria-live="polite">
+          <div class="fit-pick">
+            <img id="fit-img" src="assets/compare/vita-12k.webp" alt="DELLA Vita 12K mini split system" width="417" height="412">
+            <div>
+              <h3 id="fit-name">DELLA Vita 12K</h3>
+              <p class="fit-kit" id="fit-kit">115V · heats down to −4°F · HSPF2 10 · 20 SEER2</p>
+            </div>
+            <div class="fit-buy">
+              <span class="fit-price" id="fit-price">$769.96</span>
+              <a class="btn btn-navy" id="fit-cta" href="https://dellahome.com/products/della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=51676421456160" data-track-pdp="match">View This System <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <p class="fit-flag" id="fit-flag" hidden></p>
+          <ul class="fit-alts">
+            <li id="fit-less">
+              <span class="fit-alt-k">Spend <strong>$90</strong> less</span>
+              <a class="fit-alt-v" href="https://dellahome.com/products/econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft?variant=50314772644128" data-track-pdp="less"><span class="fit-alt-name">Econo 11.5K, $679.96</span><span class="fit-alt-why">Heats down to 5°F only</span></a>
+            </li>
+            <li id="fit-more">
+              <span class="fit-alt-k">Spend <strong>$200</strong> more</span>
+              <a class="fit-alt-v" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft?variant=51670293283104" data-track-pdp="more"><span class="fit-alt-name">Optima CloudAir 12K, $969.96</span><span class="fit-alt-why">Adds CloudAir airflow, heats down to −13°F</span></a>
+            </li>
+          </ul>
+          <div class="fit-bar" id="fit-bar"><span><span id="fit-bar-name">Vita 12K</span> <strong id="fit-bar-price">$769.96</strong></span><a class="btn btn-navy btn-sm" href="#fit-result">See Your Match</a></div>
+          <p class="fit-note" id="fit-note">Price includes a 16 ft line set. Listed prices on Dec 19, 2026, before tax and installation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Every series at the same size, sorted by real price -->
+  <section class="sec bg-white" id="ladder" aria-labelledby="ladder-title">
     <div class="container">
       <div class="sec-head">
-        <div>
-          <span class="eyebrow">Core Wall-Mounted Family</span>
-          <h2 class="h2" id="choose-title">Which Series Is Right for You?</h2>
-        </div>
-        <p class="lead">Compare Motto, Vario, Optima, and Optima Pro at a glance, or jump straight to any of DELLA’s eight wall-mounted series by priority below.</p>
-      </div>
-
-      <div class="lineup-strip" aria-label="Primary DELLA wall-mounted series">
-        <article class="lineup-item">
-          <div class="lineup-img"><img src="assets/compare/motto-12k.webp" alt="DELLA Motto mini split" width="176" height="120"></div>
-          <h3 class="lineup-name">Motto</h3>
-          <p class="lineup-role">Everyday comfort</p>
-          <p class="lineup-price"><span data-live-price="della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft">$769.96</span><small>12K · 115V</small></p>
-          <ul class="lineup-facts">
-            <li>Rated down to 5°F</li>
-            <li>Standard airflow</li>
-            <li>Single-zone (9K–23K)</li>
-          </ul>
-          <div class="lineup-foot">
-            <button type="button" class="link-arrow" data-compare-pair="motto,vario" data-compare-cfg="12k">
-              <span>Compare Motto</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </article>
-
-        <article class="lineup-item">
-          <div class="lineup-img"><img src="assets/compare/vario-12k.webp" alt="DELLA Vario mini split" width="176" height="120"></div>
-          <h3 class="lineup-name">Vario</h3>
-          <p class="lineup-role">More room options</p>
-          <p class="lineup-price"><span data-live-price="vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft">$779.96</span><small>12K · 230V</small></p>
-          <ul class="lineup-facts">
-            <li>Rated down to −4°F (1Z) / −13°F (MZ)</li>
-            <li>Standard airflow · R-454B</li>
-            <li>Single &amp; multi-zone (1–6)</li>
-          </ul>
-          <div class="lineup-foot">
-            <button type="button" class="link-arrow" data-compare-pair="vario,optima" data-compare-cfg="12k">
-              <span>Compare Vario</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </article>
-
-        <article class="lineup-item">
-          <div class="lineup-img"><img src="assets/compare/optima-12k.webp" alt="DELLA Optima CloudAir mini split" width="176" height="120"></div>
-          <h3 class="lineup-name">Optima CloudAir</h3>
-          <p class="lineup-role">Softer airflow &amp; colder winters</p>
-          <p class="lineup-price"><span data-live-price="della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft">$879.96</span><small>12K base</small></p>
-          <ul class="lineup-facts">
-            <li>Rated down to −13°F</li>
-            <li>CloudAir micro-louver · 24 SEER2</li>
-            <li>Single &amp; multi-zone (1–6)</li>
-          </ul>
-          <div class="lineup-foot">
-            <button type="button" class="link-arrow" data-compare-pair="vario,optima" data-compare-cfg="12k">
-              <span>Compare Optima</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </article>
-
-        <article class="lineup-item">
-          <div class="lineup-img"><img src="assets/compare/optima-pro-12k.webp" alt="DELLA Optima Pro CloudAir mini split" width="176" height="120"></div>
-          <h3 class="lineup-name">Optima Pro</h3>
-          <p class="lineup-role">Extreme cold heating</p>
-          <p class="lineup-price"><span data-live-price="della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft">$1,249.96</span><small>12K base</small></p>
-          <ul class="lineup-facts">
-            <li>Rated down to −22°F</li>
-            <li>CloudAir standard · 25 SEER2</li>
-            <li>Single &amp; multi-zone (1–6)</li>
-          </ul>
-          <div class="lineup-foot">
-            <button type="button" class="link-arrow" data-compare-pair="optima,optima-pro" data-compare-cfg="12k">
-              <span>Compare Optima Pro</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </article>
-      </div>
-
-      <!-- Equal-Footing 8-Series Need Directory -->
-      <div class="need-directory" aria-labelledby="need-dir-title">
-        <div class="need-head">
-          <h3 id="need-dir-title">Start with what matters most in your space</h3>
-          <p>Select a priority to load the most relevant side-by-side comparison below.</p>
-        </div>
-        <div class="need-list">
-          <button type="button" class="need-row" data-compare-pair="econo,motto" data-compare-cfg="12k">
-            <span class="need-goal">Lowest upfront equipment cost</span>
-            <span class="need-rec">Econo</span>
-          </button>
-          <button type="button" class="need-row" data-compare-pair="motto,vario" data-compare-cfg="12k">
-            <span class="need-goal">Everyday single-room comfort (115V or 230V)</span>
-            <span class="need-rec">Motto</span>
-          </button>
-          <button type="button" class="need-row" data-compare-pair="vario,optima" data-compare-cfg="2z">
-            <span class="need-goal">Flexible capacities and 2–6 room layouts</span>
-            <span class="need-rec">Vario</span>
-          </button>
-          <button type="button" class="need-row" data-compare-pair="serena,optima" data-compare-cfg="12k">
-            <span class="need-goal">Softer bedroom airflow in mild climates (115V)</span>
-            <span class="need-rec">Serena CloudAir</span>
-          </button>
-          <button type="button" class="need-row" data-compare-pair="vario,optima" data-compare-cfg="12k">
-            <span class="need-goal">Cold winters paired with softer airflow</span>
-            <span class="need-rec">Optima CloudAir</span>
-          </button>
-          <button type="button" class="need-row" data-compare-pair="optima,optima-pro" data-compare-cfg="12k">
-            <span class="need-goal">Prolonged sub-zero winter heating (−22°F)</span>
-            <span class="need-rec">Optima Pro</span>
-          </button>
-          <button type="button" class="need-row" data-compare-pair="umbra,motto" data-compare-cfg="12k">
-            <span class="need-goal">An all-black indoor wall cabinet</span>
-            <span class="need-rec">Umbra</span>
-          </button>
-          <button type="button" class="need-row" data-compare-pair="vita,vario" data-compare-cfg="12k">
-            <span class="need-goal">R-32 single- and multi-zone options</span>
-            <span class="need-rec">Vita</span>
-          </button>
-        </div>
-        <div class="sizing-note">
-          <span>Not sure what BTU capacity your room needs first?</span>
-          <a class="link-arrow" href="https://dellahome.com/pages/mini-split-sizing-calculator" target="_blank" rel="noopener">
-            <span>Open Sizing Calculator</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
+        <h2 class="h2" id="ladder-title">Every DELLA Series at the Same Size</h2>
+        <div class="tab-group" role="group" aria-label="System size">
+          <button type="button" class="tab-btn" data-size-btn="12k" aria-pressed="true">1 room, up to 550 sq ft</button>
+          <button type="button" class="tab-btn" data-size-btn="18k" aria-pressed="false">1 room, up to 1,000 sq ft</button>
+          <button type="button" class="tab-btn" data-size-btn="2z" aria-pressed="false">2 rooms (9K + 12K)</button>
+          <button type="button" class="tab-btn" data-size-btn="3z" aria-pressed="false">3 rooms (9K + 9K + 12K)</button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 03. Side-by-Side Series Comparator (Default 2-Column, Optional 3rd on Desktop) -->
-  <section class="sec bg-white" id="compare" aria-labelledby="compare-title">
-    <div class="container">
-      <div class="cmp-controls">
-        <div>
-          <span class="eyebrow">Side-by-Side Comparison</span>
-          <h2 class="h2" id="compare-title">Compare Your Options</h2>
-        </div>
-        <div class="preset-row" aria-label="Common series comparisons">
-          <button type="button" class="preset-btn" data-preset="vario,motto" data-preset-cfg="12k">Vario vs Motto</button>
-          <button type="button" class="preset-btn is-active" data-preset="vario,optima" data-preset-cfg="12k">Vario vs Optima</button>
-          <button type="button" class="preset-btn" data-preset="serena,optima" data-preset-cfg="12k">Serena vs Optima</button>
-          <button type="button" class="preset-btn" data-preset="optima,optima-pro" data-preset-cfg="12k">Optima vs Optima Pro</button>
-        </div>
+      <div class="lad-card">
+        <table class="lad-table" id="ladder-table">
+          <caption class="sr-only">DELLA wall-mounted mini split series compared at the same capacity, lowest price first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Series</th>
+              <th scope="col">Price with 16 ft line set</th>
+              <th scope="col">Heats down to</th>
+              <th scope="col">HSPF2</th>
+              <th scope="col">SEER2</th>
+              <th scope="col">Circuit</th>
+              <th scope="col">Airflow</th>
+              <th scope="col"><span class="sr-only">Product page</span></th>
+            </tr>
+          </thead>
+            <tbody data-size="12k" data-heads="0">
+              <tr class="lad-row" data-series="econo" data-name="Econo 11.5K" data-img="assets/compare/econo-12k.webp" data-minf="5" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft|50314772644128|679.96|17" data-v230="">
+                <th scope="row"><img src="assets/compare/econo-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Econo</span><span class="lad-model">Econo 11.5K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$679.96</span></td>
+                <td data-label="Heats down to">5°F</td>
+                <td data-label="HSPF2">9.5</td>
+                <td data-label="SEER2">17</td>
+                <td data-label="Circuit">115V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft?variant=50314772644128" data-track-pdp="ladder" aria-label="View Econo 11.5K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="vita" data-name="Vita 12K" data-img="assets/compare/vita-12k.webp" data-minf="-4" data-hspf="10" data-cloud="0" data-black="0" data-opt="0" data-v115="della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51676421456160|769.96|20" data-v230="della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51676341731616|749.96|20">
+                <th scope="row"><img src="assets/compare/vita-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Vita</span><span class="lad-model">Vita 12K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$749.96</span><span class="cost-sub">230V · 115V $769.96</span></td>
+                <td data-label="Heats down to">−4°F</td>
+                <td data-label="HSPF2">10</td>
+                <td data-label="SEER2">20</td>
+                <td data-label="Circuit">115V or 230V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=51676341731616" data-track-pdp="ladder" aria-label="View Vita 12K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="motto" data-name="Motto 12K" data-img="assets/compare/motto-12k.webp" data-minf="5" data-hspf="8.5" data-cloud="0" data-black="0" data-opt="0" data-v115="della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft|50630684344608|769.96|20" data-v230="">
+                <th scope="row"><img src="assets/compare/motto-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Motto</span><span class="lad-model">Motto 12K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$769.96</span></td>
+                <td data-label="Heats down to">5°F</td>
+                <td data-label="HSPF2">8.5</td>
+                <td data-label="SEER2">20</td>
+                <td data-label="Circuit">115V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft?variant=50630684344608" data-track-pdp="ladder" aria-label="View Motto 12K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="vario" data-name="Vario 12K" data-img="assets/compare/vario-12k.webp" data-minf="-4" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="vario-series-12000-btu-seer2-21-mini-split-heat-pump-ac-up-to-550-sq-ft|50314624532768|799.96|20" data-v230="vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft|50314672013600|779.96|20">
+                <th scope="row"><img src="assets/compare/vario-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario 12K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$779.96</span><span class="cost-sub">230V · 115V $799.96</span></td>
+                <td data-label="Heats down to">−4°F</td>
+                <td data-label="HSPF2">9.5</td>
+                <td data-label="SEER2">20</td>
+                <td data-label="Circuit">115V or 230V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=50314672013600" data-track-pdp="ladder" aria-label="View Vario 12K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="serena" data-name="Serena CloudAir 12K" data-img="assets/compare/serena-12k.webp" data-minf="5" data-hspf="9.5" data-cloud="1" data-black="0" data-opt="0" data-v115="della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51408023388448|799.96|22" data-v230="della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51408025616672|779.96|22">
+                <th scope="row"><img src="assets/compare/serena-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Serena CloudAir</span><span class="lad-model">Serena CloudAir 12K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$779.96</span><span class="cost-sub">230V · 115V $799.96</span></td>
+                <td data-label="Heats down to">5°F</td>
+                <td data-label="HSPF2">9.5</td>
+                <td data-label="SEER2">22</td>
+                <td data-label="Circuit">115V or 230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=51408025616672" data-track-pdp="ladder" aria-label="View Serena CloudAir 12K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="umbra" data-name="Umbra 12K" data-img="assets/compare/umbra-12k.webp" data-minf="5" data-hspf="8.5" data-cloud="0" data-black="1" data-opt="0" data-v115="della-umbra-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft|51459396632864|859.96|20" data-v230="">
+                <th scope="row"><img src="assets/compare/umbra-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Umbra</span><span class="lad-model">Umbra 12K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$859.96</span></td>
+                <td data-label="Heats down to">5°F</td>
+                <td data-label="HSPF2">8.5</td>
+                <td data-label="SEER2">20</td>
+                <td data-label="Circuit">115V</td>
+                <td data-label="Airflow">Standard, black unit</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-umbra-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft?variant=51459396632864" data-track-pdp="ladder" aria-label="View Umbra 12K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir 12K" data-img="assets/compare/optima-12k.webp" data-minf="-13" data-hspf="10" data-cloud="1" data-black="0" data-opt="70" data-v115="della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft|51670293283104|969.96|23" data-v230="della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft|51670381822240|949.96|24">
+                <th scope="row"><img src="assets/compare/optima-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir 12K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$949.96</span><span class="cost-sub">Incl. +$70 line set option</span><span class="cost-sub">230V · 115V $969.96</span></td>
+                <td data-label="Heats down to">−13°F</td>
+                <td data-label="HSPF2">10</td>
+                <td data-label="SEER2">24<span class="cost-sub">23 on 115V</span></td>
+                <td data-label="Circuit">115V or 230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft?variant=51670381822240" data-track-pdp="ladder" aria-label="View Optima CloudAir 12K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro 12K" data-img="assets/compare/optima-pro-12k.webp" data-minf="-22" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft|51672628658464|1249.96|25">
+                <th scope="row"><img src="assets/compare/optima-pro-12k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro 12K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$1,249.96</span></td>
+                <td data-label="Heats down to">−22°F</td>
+                <td data-label="HSPF2">10.5</td>
+                <td data-label="SEER2">25</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft?variant=51672628658464" data-track-pdp="ladder" aria-label="View Optima Pro 12K">View</a></td>
+              </tr>
+            </tbody>
+            <tbody data-size="18k" data-heads="0" hidden>
+              <tr class="lad-row" data-series="motto" data-name="Motto 18K" data-img="assets/compare/motto-18k.webp" data-minf="5" data-hspf="9" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="della-motto-series-18000-btu-19-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft|50630733889824|979.96|19">
+                <th scope="row"><img src="assets/compare/motto-18k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Motto</span><span class="lad-model">Motto 18K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$979.96</span></td>
+                <td data-label="Heats down to">5°F</td>
+                <td data-label="HSPF2">9</td>
+                <td data-label="SEER2">19</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-motto-series-18000-btu-19-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft?variant=50630733889824" data-track-pdp="ladder" aria-label="View Motto 18K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="vario" data-name="Vario 18K" data-img="assets/compare/vario-18k.webp" data-minf="-4" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-18000-btu-seer2-21-mini-split-heat-pump-ac-up-to-1000-sq-ft|50314713563424|1049.96|21">
+                <th scope="row"><img src="assets/compare/vario-18k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario 18K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$1,049.96</span></td>
+                <td data-label="Heats down to">−4°F</td>
+                <td data-label="HSPF2">9.5</td>
+                <td data-label="SEER2">21</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-18000-btu-seer2-21-mini-split-heat-pump-ac-up-to-1000-sq-ft?variant=50314713563424" data-track-pdp="ladder" aria-label="View Vario 18K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="serena" data-name="Serena CloudAir 18K" data-img="assets/compare/serena-18k.webp" data-minf="5" data-hspf="9.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-serena-cloud-air-series-18000-btu-22-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft|51408485515552|1049.96|22">
+                <th scope="row"><img src="assets/compare/serena-18k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Serena CloudAir</span><span class="lad-model">Serena CloudAir 18K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$1,049.96</span></td>
+                <td data-label="Heats down to">5°F</td>
+                <td data-label="HSPF2">9.5</td>
+                <td data-label="SEER2">22</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-serena-cloud-air-series-18000-btu-22-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft?variant=51408485515552" data-track-pdp="ladder" aria-label="View Serena CloudAir 18K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="umbra" data-name="Umbra 18K" data-img="assets/compare/umbra-18k.webp" data-minf="5" data-hspf="9" data-cloud="0" data-black="1" data-opt="0" data-v115="" data-v230="della-umbra-series-18000-btu-19-seer2-mini-split-heat-pump-ac-230v-up-to-1000-sq-ft|51459484451104|1069.96|19">
+                <th scope="row"><img src="assets/compare/umbra-18k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Umbra</span><span class="lad-model">Umbra 18K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$1,069.96</span></td>
+                <td data-label="Heats down to">5°F</td>
+                <td data-label="HSPF2">9</td>
+                <td data-label="SEER2">19</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">Standard, black unit</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-umbra-series-18000-btu-19-seer2-mini-split-heat-pump-ac-230v-up-to-1000-sq-ft?variant=51459484451104" data-track-pdp="ladder" aria-label="View Umbra 18K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir 18K" data-img="assets/compare/optima-18k.webp" data-minf="-13" data-hspf="10" data-cloud="1" data-black="0" data-opt="75" data-v115="" data-v230="della-optima-cloudair-series-18000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-1000-sq-ft|51672516264224|1499.96|23">
+                <th scope="row"><img src="assets/compare/optima-18k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir 18K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$1,499.96</span><span class="cost-sub">Incl. +$75 line set option</span></td>
+                <td data-label="Heats down to">−13°F</td>
+                <td data-label="HSPF2">10</td>
+                <td data-label="SEER2">23</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-cloudair-series-18000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-1000-sq-ft?variant=51672516264224" data-track-pdp="ladder" aria-label="View Optima CloudAir 18K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro 18K" data-img="assets/compare/optima-pro-18k.webp" data-minf="-22" data-hspf="10" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-18000-btu-23-5-seer2-ultra-hyper-heat-mini-split-ac-up-to-1000-sq-ft|51672721424672|1849.96|23.5">
+                <th scope="row"><img src="assets/compare/optima-pro-18k.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro 18K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$1,849.96</span></td>
+                <td data-label="Heats down to">−22°F</td>
+                <td data-label="HSPF2">10</td>
+                <td data-label="SEER2">23.5</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-pro-cloudair-series-18000-btu-23-5-seer2-ultra-hyper-heat-mini-split-ac-up-to-1000-sq-ft?variant=51672721424672" data-track-pdp="ladder" aria-label="View Optima Pro 18K">View</a></td>
+              </tr>
+            </tbody>
+            <tbody data-size="2z" data-heads="2" hidden>
+              <tr class="lad-row" data-series="vario" data-name="Vario Dual-Zone 20K" data-img="assets/compare/vario-2z.webp" data-minf="-13" data-hspf="10.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|50576039313696|1909.96|20">
+                <th scope="row"><img src="assets/compare/vario-2z.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario Dual-Zone 20K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$2,049.96</span><span class="cost-sub">Kit $1,909.96 + two line sets $140.00</span></td>
+                <td data-label="Heats down to">−13°F</td>
+                <td data-label="HSPF2">10.5</td>
+                <td data-label="SEER2">20</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft?variant=50576039313696" data-track-pdp="ladder" aria-label="View Vario Dual-Zone 20K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir Dual-Zone 18K" data-img="assets/compare/optima-2z.webp" data-minf="-13" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="optima-series-18000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|50589452206368|2009.96|24">
+                <th scope="row"><img src="assets/compare/optima-2z.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir Dual-Zone 18K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$2,149.96</span><span class="cost-sub">Kit $2,009.96 + two line sets $140.00</span></td>
+                <td data-label="Heats down to">−13°F</td>
+                <td data-label="HSPF2">10.5</td>
+                <td data-label="SEER2">24</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/optima-series-18000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft?variant=50589452206368" data-track-pdp="ladder" aria-label="View Optima CloudAir Dual-Zone 18K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro Dual-Zone 20K" data-img="assets/compare/optima-pro-2z.webp" data-minf="-22" data-hspf="10" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|51814819463456|2609.96|27">
+                <th scope="row"><img src="assets/compare/optima-pro-2z.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro Dual-Zone 20K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$2,749.96</span><span class="cost-sub">Kit $2,609.96 + two line sets $140.00</span></td>
+                <td data-label="Heats down to">−22°F</td>
+                <td data-label="HSPF2">10</td>
+                <td data-label="SEER2">27</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-pro-cloudair-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft?variant=51814819463456" data-track-pdp="ladder" aria-label="View Optima Pro Dual-Zone 20K">View</a></td>
+              </tr>
+            </tbody>
+            <tbody data-size="3z" data-heads="3" hidden>
+              <tr class="lad-row" data-series="vario" data-name="Vario Tri-Zone 28K" data-img="assets/compare/vario-3z.webp" data-minf="-13" data-hspf="10.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-28000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|50576037576992|2589.96|20">
+                <th scope="row"><img src="assets/compare/vario-3z.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario Tri-Zone 28K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$2,799.96</span><span class="cost-sub">Kit $2,589.96 + three line sets $210.00</span></td>
+                <td data-label="Heats down to">−13°F</td>
+                <td data-label="HSPF2">10.5</td>
+                <td data-label="SEER2">20</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">Standard</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-28000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft?variant=50576037576992" data-track-pdp="ladder" aria-label="View Vario Tri-Zone 28K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir Tri-Zone 27K" data-img="assets/compare/optima-3z.webp" data-minf="-13" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="optima-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|50589451452704|2739.96|24">
+                <th scope="row"><img src="assets/compare/optima-3z.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir Tri-Zone 27K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$2,949.96</span><span class="cost-sub">Kit $2,739.96 + three line sets $210.00</span></td>
+                <td data-label="Heats down to">−13°F</td>
+                <td data-label="HSPF2">10.5</td>
+                <td data-label="SEER2">24</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/optima-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft?variant=50589451452704" data-track-pdp="ladder" aria-label="View Optima CloudAir Tri-Zone 27K">View</a></td>
+              </tr>
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro Tri-Zone 27K" data-img="assets/compare/optima-pro-3z.webp" data-minf="-22" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|51814819922208|3539.96|26.5">
+                <th scope="row"><img src="assets/compare/optima-pro-3z.webp" alt="" width="64" height="62" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro Tri-Zone 27K</span></span></th>
+                <td data-label="Price with 16 ft line set"><span class="lad-price">$3,749.96</span><span class="cost-sub">Kit $3,539.96 + three line sets $210.00</span></td>
+                <td data-label="Heats down to">−22°F</td>
+                <td data-label="HSPF2">10.5</td>
+                <td data-label="SEER2">26.5</td>
+                <td data-label="Circuit">208-230V</td>
+                <td data-label="Airflow">CloudAir</td>
+                <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-pro-cloudair-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft?variant=51814819922208" data-track-pdp="ladder" aria-label="View Optima Pro Tri-Zone 27K">View</a></td>
+              </tr>
+            </tbody>
+        </table>
+        <p class="lad-foot">Prices are dellahome.com listed prices on Dec 19, 2026, lowest first. A 16 ft line set is in the box on most single-zone units; Optima CloudAir adds it as a line set option, and multi-zone kits add one per indoor unit ($70 each). HSPF2 is the Region IV heating rating shown on each product page. Heating limits are the lowest outdoor temperature the unit runs at, not full rated output at that temperature.</p>
       </div>
-
-      <div class="cmp-toolbar">
-        <div class="cfg-group" role="group" aria-label="Matched capacity configuration">
-          <button type="button" class="cfg-btn" aria-pressed="true" data-config="12k">Single-Zone 12K</button>
-          <button type="button" class="cfg-btn" aria-pressed="false" data-config="18k">Single-Zone 18K</button>
-          <button type="button" class="cfg-btn" aria-pressed="false" data-config="2z">Dual-Zone (9K+12K)</button>
-          <button type="button" class="cfg-btn" aria-pressed="false" data-config="3z">Tri-Zone (9K+9K+12K)</button>
-        </div>
-
-        <div class="cmp-tools-right">
-          <label class="diff-toggle">
-            <input type="checkbox" id="diff-only-toggle">
-            <span class="toggle-track" aria-hidden="true"></span>
-            <span>Only show differences</span>
-          </label>
-          <button type="button" class="add-col-btn" id="toggle-col-c">+ Add 3rd series</button>
-        </div>
-      </div>
-
-      <div class="cmp-card" id="cmp-card">
-        <div class="cmp-head">
-          <div class="cmp-corner">
-            <span class="cmp-corner-lbl">Compare</span>
-            <p class="cmp-corner-sub" id="cmp-cfg-note">Matched 12,000 BTU single-zone models across all 8 wall-mounted series.</p>
-          </div>
-
-          <div class="cmp-col-head cmp-col-head--a">
-            <div class="cmp-select-row">
-              <div class="cmp-select-wrap">
-                <label for="cmp-select-a" class="sr-only">First series</label>
-                <select class="cmp-select" id="cmp-select-a" aria-label="First DELLA series"></select>
-              </div>
-            </div>
-            <div class="cmp-cutout"><img id="cmp-img-a" src="assets/compare/vario-12k.webp" alt="DELLA Vario 12K" width="180" height="122"></div>
-            <div class="cmp-model-meta" id="cmp-meta-a">12K · 208–230V · 20 SEER2</div>
-            <div class="cmp-price-row">
-              <span class="cmp-price" id="cmp-price-a" data-live-price="vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft">$779.96</span>
-              <span class="cmp-stock" id="cmp-stock-a">In stock</span>
-            </div>
-            <div class="cmp-lineset-cue" id="cmp-linecue-a">Includes 16.4 ft line set</div>
-            <a class="btn btn-outline btn-sm" id="cmp-cta-a" href="https://dellahome.com/products/vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft" target="_blank" rel="noopener">View Product</a>
-          </div>
-
-          <div class="cmp-col-head cmp-col-head--b">
-            <div class="cmp-select-row">
-              <div class="cmp-select-wrap">
-                <label for="cmp-select-b" class="sr-only">Second series</label>
-                <select class="cmp-select" id="cmp-select-b" aria-label="Second DELLA series"></select>
-              </div>
-            </div>
-            <div class="cmp-cutout"><img id="cmp-img-b" src="assets/compare/optima-12k.webp" alt="DELLA Optima CloudAir 12K" width="180" height="122"></div>
-            <div class="cmp-model-meta" id="cmp-meta-b">12K · 208–230V · 24 SEER2</div>
-            <div class="cmp-price-row">
-              <span class="cmp-price" id="cmp-price-b" data-live-price="della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft">$879.96</span>
-              <span class="cmp-stock" id="cmp-stock-b">In stock</span>
-            </div>
-            <div class="cmp-lineset-cue" id="cmp-linecue-b">Base unit (line set optional)</div>
-            <a class="btn btn-navy btn-sm" id="cmp-cta-b" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft" target="_blank" rel="noopener">View Product</a>
-          </div>
-
-          <div class="cmp-col-head cmp-col-head--c cmp-col-c">
-            <div class="cmp-select-row">
-              <div class="cmp-select-wrap">
-                <label for="cmp-select-c" class="sr-only">Third series</label>
-                <select class="cmp-select" id="cmp-select-c" aria-label="Third DELLA series"></select>
-              </div>
-              <button type="button" class="remove-col-btn" id="remove-col-c" aria-label="Remove third series">×</button>
-            </div>
-            <div class="cmp-cutout"><img id="cmp-img-c" src="assets/compare/optima-pro-12k.webp" alt="DELLA Optima Pro 12K" width="180" height="122"></div>
-            <div class="cmp-model-meta" id="cmp-meta-c">12K · 208–230V · 25 SEER2</div>
-            <div class="cmp-price-row">
-              <span class="cmp-price" id="cmp-price-c" data-live-price="della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft">$1,249.96</span>
-              <span class="cmp-stock" id="cmp-stock-c">In stock</span>
-            </div>
-            <div class="cmp-lineset-cue" id="cmp-linecue-c">Base unit (line set optional)</div>
-            <a class="btn btn-outline btn-sm" id="cmp-cta-c" href="https://dellahome.com/products/della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft" target="_blank" rel="noopener">View Product</a>
-          </div>
-        </div>
-
-        <div class="cmp-rows" id="cmp-rows">
-          <div class="cmp-row" data-row="bestFor">
-            <div class="cmp-row-lbl">Best for</div>
-            <div class="cmp-cell" id="val-a-bestFor"><span class="cmp-val-strong">All-around rooms &amp; scaling</span><span class="cmp-val-note">9K–36K single-zone and 2–6 zone homes.</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-bestFor"><span class="cmp-val-strong">Cold winters &amp; softer airflow</span><span class="cmp-val-note">−13°F Ultra Heat with CloudAir louver.</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-bestFor"><span class="cmp-val-strong">Extreme cold &amp; peak efficiency</span><span class="cmp-val-note">−22°F Ultra Hyper Heat with CloudAir.</span></div>
-          </div>
-          <div class="cmp-row" data-row="zones">
-            <div class="cmp-row-lbl">System scope</div>
-            <div class="cmp-cell" id="val-a-zones"><span class="cmp-val-strong">Single &amp; Multi-Zone (1–6)</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-zones"><span class="cmp-val-strong">Single &amp; Multi-Zone (1–6)</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-zones"><span class="cmp-val-strong">Single &amp; Multi-Zone (1–6)</span></div>
-          </div>
-          <div class="cmp-row" data-row="seer2">
-            <div class="cmp-row-lbl">Cooling efficiency</div>
-            <div class="cmp-cell" id="val-a-seer2"><span class="cmp-val-strong">20 SEER2</span><span class="cmp-val-note">Up to 22.5 SEER2 on multi-zone</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-seer2"><span class="cmp-val-strong">24 SEER2</span><span class="cmp-val-note">23 SEER2 on 115V · 24 on 230V</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-seer2"><span class="cmp-val-strong">25 SEER2</span><span class="cmp-val-note">Up to 27 SEER2 on multi-zone</span></div>
-          </div>
-          <div class="cmp-row" data-row="airflow">
-            <div class="cmp-row-lbl">Airflow &amp; finish</div>
-            <div class="cmp-cell" id="val-a-airflow"><span class="cmp-val-strong">Standard vane · White</span><span class="cmp-val-note">Direct airflow; Wi-Fi &amp; Alexa.</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-airflow"><span class="cmp-val-strong">CloudAir micro-louver · White</span><span class="cmp-val-note">Diffused airflow for bedrooms &amp; offices.</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-airflow"><span class="cmp-val-strong">CloudAir micro-louver · White</span><span class="cmp-val-note">Standard across Optima Pro.</span></div>
-          </div>
-          <div class="cmp-row" data-row="heating">
-            <div class="cmp-row-lbl">Heating limit</div>
-            <div class="cmp-cell" id="val-a-heating"><span class="cmp-val-strong">Down to −4°F (−20°C)</span><span class="cmp-val-note">Multi-zone rated to −13°F.</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-heating"><span class="cmp-val-strong">Down to −13°F (−25°C)</span><span class="cmp-val-note">Ultra Heat operating limit.</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-heating"><span class="cmp-val-strong">Down to −22°F (−30°C)</span><span class="cmp-val-note">Ultra Hyper Heat operating limit.</span></div>
-          </div>
-          <div class="cmp-row" data-row="noise">
-            <div class="cmp-row-lbl">Indoor sound</div>
-            <div class="cmp-cell" id="val-a-noise"><span class="cmp-val-strong">As low as 28 dB</span><span class="cmp-val-note">Varies by fan speed.</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-noise"><span class="cmp-val-strong">As low as 30 dB</span><span class="cmp-val-note">Varies by fan speed.</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-noise"><span class="cmp-val-strong">As low as 30 dB</span><span class="cmp-val-note">Varies by fan speed.</span></div>
-          </div>
-          <div class="cmp-row" data-row="voltage">
-            <div class="cmp-row-lbl">Electrical</div>
-            <div class="cmp-cell" id="val-a-voltage"><span class="cmp-val-strong">208–230V (115V option)</span><span class="cmp-val-note">230V on 18K+ &amp; multi-zone.</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-voltage"><span class="cmp-val-strong">208–230V (115V option)</span><span class="cmp-val-note">115V 12K rated at 23 SEER2.</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-voltage"><span class="cmp-val-strong">208–230V only</span><span class="cmp-val-note">Dedicated 230V circuit required.</span></div>
-          </div>
-          <div class="cmp-row" data-row="lineset">
-            <div class="cmp-row-lbl">Line set &amp; base price</div>
-            <div class="cmp-cell" id="val-a-line"><span class="cmp-val-strong">Includes 16.4 ft line set</span><span class="cmp-val-note">Pre-flared copper kit; vacuum pull required.</span></div>
-            <div class="cmp-cell cmp-cell--b" id="val-b-line"><span class="cmp-val-strong">Base unit (Line Set: None)</span><span class="cmp-val-note">Select 16 ft or longer line set on product page.</span></div>
-            <div class="cmp-cell cmp-col-c" id="val-c-line"><span class="cmp-val-strong">Base unit (Line Set: None)</span><span class="cmp-val-note">Select 16 ft or longer line set on product page.</span></div>
-          </div>
-        </div>
-
-        <details class="cmp-tech">
-          <summary>Refrigerant &amp; official series manuals</summary>
-          <div class="cmp-tech-body">
-            <div class="cmp-row" data-row="refrigerant">
-              <div class="cmp-row-lbl">Refrigerant</div>
-              <div class="cmp-cell" id="val-a-ref"><span class="cmp-val-strong">R-454B</span></div>
-              <div class="cmp-cell cmp-cell--b" id="val-b-ref"><span class="cmp-val-strong">R-454B</span></div>
-              <div class="cmp-cell cmp-col-c" id="val-c-ref"><span class="cmp-val-strong">R-454B</span></div>
-            </div>
-            <div class="cmp-row" data-row="manual">
-              <div class="cmp-row-lbl">Series manuals</div>
-              <div class="cmp-cell" id="val-a-manual"><a class="link-arrow" href="https://support.dellahome.com/hc/en-us/articles/39323223163803-Vario-Series-TL" target="_blank" rel="noopener">Vario (TL) Docs</a></div>
-              <div class="cmp-cell cmp-cell--b" id="val-b-manual"><a class="link-arrow" href="https://support.dellahome.com/hc/en-us/articles/39325504966043-Optima-Series-TP" target="_blank" rel="noopener">Optima (TP) Docs</a></div>
-              <div class="cmp-cell cmp-col-c" id="val-c-manual"><a class="link-arrow" href="https://support.dellahome.com/hc/en-us/articles/39325504966043-Optima-Series-TP" target="_blank" rel="noopener">Optima / Pro Docs</a></div>
-            </div>
-          </div>
-        </details>
-
-        <!-- Symmetrical Trade-off Summary -->
-        <div class="cmp-summary" id="cmp-summary">
-          <div class="cmp-sum-head">
-            <h3 class="cmp-sum-title" id="sum-headline">Optima CloudAir is $100 more than Vario at 12K</h3>
-            <span class="cmp-sum-note" id="sum-lineset-note">Note: Vario includes a 16.4 ft line set; Optima's base price excludes optional line-set lengths.</span>
-          </div>
-          <div class="cmp-sum-grid">
-            <div class="cmp-sum-col">
-              <span class="cmp-sum-k" id="sum-gain-lbl">What Optima CloudAir adds</span>
-              <p class="cmp-sum-v" id="sum-gain-val">CloudAir micro-perforated louver, −13°F heating operating limit, and 24 SEER2 cooling efficiency.</p>
-            </div>
-            <div class="cmp-sum-col">
-              <span class="cmp-sum-k" id="sum-trade-lbl">What Vario keeps</span>
-              <p class="cmp-sum-v" id="sum-trade-val">Lower equipment cost with a 16.4 ft line set included in the base listing.</p>
-            </div>
-            <div class="cmp-sum-col">
-              <span class="cmp-sum-k">When you can skip the higher tier</span>
-              <p class="cmp-sum-v" id="sum-skip-val">Choose Vario if you do not need −13°F heating or diffused bedroom airflow.</p>
-            </div>
-          </div>
+      <div class="col-directory">
+        <h3 class="col-dir-label">Shop each series</h3>
+        <div class="col-dir-links">
+          <a class="link-arrow" href="https://dellahome.com/collections/if-series">Econo</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/ja-series">Motto</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/jbp-series">Umbra</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/qc-series">Vita</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/tl-series">Vario</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/serena-series">Serena</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/tp-series">Optima</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/ultra-hyper-heat-22-f">Optima Pro</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/mini-split-single-zone">All Single-Zone</a>
+          <a class="link-arrow" href="https://dellahome.com/collections/mini-split-multi-zone">All Multi-Zone</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04. What Changes Between Series (4 Independent Visual Stories) -->
+  <!-- 03. What changes between series -->
   <section class="sec sec--spacious" id="differences" aria-labelledby="diff-title">
     <div class="container">
       <div class="sec-head">
-        <div>
-          <span class="eyebrow">Key Product Differences</span>
-          <h2 class="h2" id="diff-title">What Changes Between Series?</h2>
-        </div>
-        <p class="lead">Airflow, cold-weather heating limits, multi-room zoning, and cabinet finish account for most of the difference in price across the lineup.</p>
+        <h2 class="h2" id="diff-title">What Changes Between Series?</h2>
       </div>
 
       <div class="diff-stack">
-        <!-- Story 1: CloudAir vs Standard Airflow -->
         <article class="story-band">
           <div class="story-media">
-            <img id="airflow-img" src="assets/v4-bento-cloudair-bedroom-4k.webp" alt="DELLA CloudAir mini split in a bedroom" width="3840" height="2160" loading="lazy">
+            <img src="assets/v4-bento-cloudair-bedroom-4k.webp" alt="DELLA CloudAir mini split in a bedroom" width="3840" height="2160" loading="lazy">
           </div>
           <div class="story-body">
-            <div class="story-switch" role="group" aria-label="Switch airflow style">
-              <button type="button" class="sw-btn" aria-pressed="true" data-airflow="cloudair">CloudAir louver</button>
-              <button type="button" class="sw-btn" aria-pressed="false" data-airflow="standard">Standard vane</button>
-            </div>
-            <span class="eyebrow">Airflow · Serena, Optima &amp; Optima Pro</span>
-            <h3 class="h3" id="airflow-title">A softer breeze where you sleep.</h3>
-            <p class="story-copy" id="airflow-copy">CloudAir uses a micro-perforated louver to diffuse cool air across the room, reducing the direct draft you feel in bed or at a desk.</p>
-            <p class="story-callout" id="airflow-note">You may not need Optima just for CloudAir. If you are mainly cooling a bedroom in a mild climate, <strong>Serena CloudAir</strong> provides the same micro-perforated louver on 115V at a lower equipment price.</p>
-            <div>
-              <button type="button" class="link-arrow" data-compare-pair="serena,optima" data-compare-cfg="12k">
-                <span>Compare Serena vs Optima</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </button>
-            </div>
+            <h3 class="h3">A softer breeze where you sleep</h3>
+            <p class="story-copy">Serena CloudAir, Optima CloudAir and Optima Pro push air through a micro-perforated louver, so it spreads across the room instead of landing on the bed or desk. The other five series use an open vane that throws air farther, which suits living rooms, garages and workshops.</p>
+            <p class="story-copy">At 12K, Serena CloudAir is the lowest-priced way to get CloudAir. Optima CloudAir adds −13°F heating on top of it.</p>
+            <div><button type="button" class="link-arrow" data-set="want=cloud"><span>Show CloudAir picks</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
           </div>
         </article>
 
-        <!-- Story 2: Winter Heating Operating Limits (Linear Temperature Scale) -->
         <article class="story-band story-band--rev">
           <div class="story-body">
-            <span class="eyebrow">Winter Heating</span>
             <h3 class="h3">How cold does it get where you live?</h3>
-            <p class="story-copy">Choose a heating tier based on your local winter design temperature rather than paying for sub-zero hardware your climate rarely sees.</p>
-            <div class="temp-scale">
-              <div class="temp-track" role="group" aria-label="Select local winter low temperature">
-                <button type="button" class="temp-stop" aria-pressed="false" data-temp="5f">
-                  <span class="temp-deg">5°F</span>
-                  <span class="temp-lbl">Mild winters</span>
-                </button>
-                <button type="button" class="temp-stop" aria-pressed="false" data-temp="-4f">
-                  <span class="temp-deg">−4°F</span>
-                  <span class="temp-lbl">Moderate freezes</span>
-                </button>
-                <button type="button" class="temp-stop" aria-pressed="true" data-temp="-13f">
-                  <span class="temp-deg">−13°F</span>
-                  <span class="temp-lbl">Cold winters</span>
-                </button>
-                <button type="button" class="temp-stop" aria-pressed="false" data-temp="-22f">
-                  <span class="temp-deg">−22°F</span>
-                  <span class="temp-lbl">Prolonged sub-zero</span>
-                </button>
-              </div>
-              <p class="temp-detail" id="temp-detail"><strong>Optima CloudAir (−13°F)</strong> and multi-zone <strong>Vario (−13°F)</strong> cover most cold-winter regions. Optima Pro's −22°F hardware is mainly needed where outdoor temperatures regularly drop below −10°F.</p>
-              <p class="temp-caveat">Minimum operating temperature indicates the lowest ambient condition tested for operation, not a guarantee of 100% rated heating output at that temperature. Confirm local design temperature and room heat load.</p>
-            </div>
-            <div>
-              <button type="button" class="link-arrow" id="temp-compare-btn" data-compare-pair="optima,optima-pro" data-compare-cfg="12k">
-                <span id="temp-compare-label">Compare Optima vs Optima Pro</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </button>
-            </div>
+            <p class="story-copy">Each series has a lowest outdoor temperature it keeps heating at: 5°F for Econo, Motto, Umbra and Serena; −4°F for Vita and Vario single-zone; −13°F for Optima and the Vario multi-zone systems; −22°F for Optima Pro. Pick by your coldest nights, not by the top of the range.</p>
+            <p class="story-copy">That number is the lowest temperature the unit runs at, not full rated heat output at that temperature. Size for your local winter design temperature and the room's heat load.</p>
+            <div><button type="button" class="link-arrow" data-set="winter=-22"><span>Show picks for winters below −13°F</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
           </div>
           <div class="story-media">
             <img src="assets/v4-bento-winter-4k.webp" alt="DELLA outdoor heat pump condenser in winter snow" width="3840" height="2160" loading="lazy">
           </div>
         </article>
 
-        <!-- Story 3: Multi-Zone Systems -->
         <article class="story-band">
           <div class="story-media">
             <img src="assets/v4-bento-multizone-4k.webp" alt="DELLA multi-zone mini split installed in two connected rooms" width="3840" height="2160" loading="lazy">
           </div>
           <div class="story-body">
-            <span class="eyebrow">Multi-Zone Systems</span>
             <h3 class="h3">One outdoor unit for 2 to 6 rooms</h3>
-            <p class="story-copy">Each indoor head maintains its own temperature setpoint while connecting back to a single outdoor condenser.</p>
+            <p class="story-copy">Each indoor unit keeps its own temperature while sharing one outdoor unit.</p>
             <div class="zone-split">
               <div>
-                <h4>Single-Zone Only</h4>
-                <p>Econo, Motto, and Umbra serve one room per outdoor unit.</p>
+                <h4>Single-zone only</h4>
+                <p>Econo, Motto and Umbra serve one room per outdoor unit.</p>
               </div>
               <div>
-                <h4>Single &amp; Multi-Zone</h4>
-                <p>Vario, Optima, and Optima Pro scale from 1 to 6 zones (plus Vita and Serena multi-zone options).</p>
+                <h4>Single and multi-zone</h4>
+                <p>Vario, Optima and Optima Pro scale from 1 to 6 zones. Vita and Serena also offer multi-zone systems.</p>
               </div>
             </div>
-            <div>
-              <button type="button" class="link-arrow" data-compare-pair="vario,optima" data-compare-cfg="2z">
-                <span>Compare Dual-Zone systems</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </button>
-            </div>
+            <div><button type="button" class="link-arrow" data-set="size=2z"><span>Show 2-room systems</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
           </div>
         </article>
 
-        <!-- Story 4: Umbra All-Black Finish (Standalone) -->
         <article class="story-band story-band--rev">
           <div class="story-body">
-            <span class="eyebrow">Cabinet Finish</span>
             <h3 class="h3">Umbra all-black finish</h3>
-            <p class="story-copy">Umbra pairs an all-black indoor cabinet with DELLA’s everyday 115V/230V, 19–20.5 SEER2 single-zone platform (rated down to 5°F on updated models).</p>
-            <p class="story-callout">Umbra is a finish choice rather than a heating or efficiency tier—if you want CloudAir airflow or sub-zero heating, choose Serena, Optima, or Optima Pro instead.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
-              <button type="button" class="link-arrow" data-compare-pair="umbra,motto" data-compare-cfg="12k">
-                <span>Compare Umbra vs Motto</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </button>
-              <a class="link-arrow" href="https://dellahome.com/collections/jbp-series" target="_blank" rel="noopener">
-                <span>View Umbra Series</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </a>
+            <p class="story-copy">Umbra is the Motto platform in an all-black cabinet: the same 5°F heating limit and 8.5 HSPF2 at 12K. It is a finish choice, not a heating or efficiency step. If you want CloudAir or colder-weather heating, look at Serena, Optima or Optima Pro.</p>
+            <div class="story-links">
+              <button type="button" class="link-arrow" data-set="want=black"><span>Show the black unit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+              <a class="link-arrow" href="https://dellahome.com/collections/jbp-series"><span>View Umbra Series</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
             </div>
           </div>
           <div class="story-media">
@@ -893,85 +762,13 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
     </div>
   </section>
 
-  <!-- 05. Shop Your Selected Series (Dynamic 2-3 Cards Synced to Comparator) -->
-  <section class="sec bg-white" id="shop" aria-labelledby="shop-title">
-    <div class="container">
-      <div class="shop-head">
-        <div>
-          <span class="eyebrow">Your Selections</span>
-          <h2 class="h2" id="shop-title">Shop Your Selected Series</h2>
-          <p class="lead" id="shop-sub" style="margin-top:6px">Showing the matched 12K systems currently selected above.</p>
-        </div>
-        <a class="link-arrow" href="#compare">
-          <span>Change series or capacity</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-        </a>
-      </div>
-
-      <!-- Static No-JS fallback cards (updated live by JS to match #compare) -->
-      <div class="selected-grid" id="selected-grid">
-        <article class="sel-card">
-          <div class="sel-media"><img src="assets/products/vario-12k.webp" alt="DELLA Vario 12K mini split" width="320" height="320" loading="lazy"></div>
-          <span class="sel-series">Vario Series</span>
-          <h3 class="sel-title">Vario 12K (230V)</h3>
-          <p class="sel-reason">Lower equipment price with a 16.4 ft line set included.</p>
-          <dl class="sel-specs">
-            <div><dt>Coverage</dt><dd>Up to 550 sq.ft.</dd></div>
-            <div><dt>Cooling efficiency</dt><dd>20 SEER2</dd></div>
-            <div><dt>Heating limit</dt><dd>Down to −4°F</dd></div>
-            <div><dt>Line set</dt><dd>16.4 ft kit included</dd></div>
-          </dl>
-          <div class="sel-foot">
-            <div class="sel-price-row"><span class="sel-price">$779.96</span><span class="sel-avail">In stock</span></div>
-            <a class="btn btn-navy" href="https://dellahome.com/products/vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft" target="_blank" rel="noopener">View Product</a>
-          </div>
-        </article>
-
-        <article class="sel-card">
-          <div class="sel-media"><img src="assets/products/optima-12k.webp" alt="DELLA Optima CloudAir 12K mini split" width="320" height="320" loading="lazy"></div>
-          <span class="sel-series">Optima CloudAir</span>
-          <h3 class="sel-title">Optima CloudAir 12K (230V)</h3>
-          <p class="sel-reason">Adds CloudAir louver, −13°F heating limit, and 24 SEER2.</p>
-          <dl class="sel-specs">
-            <div><dt>Coverage</dt><dd>Up to 550 sq.ft.</dd></div>
-            <div><dt>Cooling efficiency</dt><dd>24 SEER2</dd></div>
-            <div><dt>Heating limit</dt><dd>Down to −13°F</dd></div>
-            <div><dt>Line set</dt><dd>Base unit (selected on page)</dd></div>
-          </dl>
-          <div class="sel-foot">
-            <div class="sel-price-row"><span class="sel-price">$879.96</span><span class="sel-avail">In stock</span></div>
-            <a class="btn btn-navy" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft" target="_blank" rel="noopener">View Product</a>
-          </div>
-        </article>
-      </div>
-
-      <!-- Direct, 1-to-1 Collection Links for Every Series -->
-      <div class="col-directory">
-        <span class="col-dir-label">Browse full collections by series</span>
-        <div class="col-dir-links">
-          <a class="link-arrow" href="https://dellahome.com/collections/if-series" target="_blank" rel="noopener">Econo</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/ja-series" target="_blank" rel="noopener">Motto</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/jbp-series" target="_blank" rel="noopener">Umbra</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/qc-series" target="_blank" rel="noopener">Vita</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/tl-series" target="_blank" rel="noopener">Vario</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/serena-series" target="_blank" rel="noopener">Serena</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/tp-series" target="_blank" rel="noopener">Optima</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/ultra-hyper-heat-22-f" target="_blank" rel="noopener">Optima Pro</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/mini-split-single-zone" target="_blank" rel="noopener">All Single-Zone</a>
-          <a class="link-arrow" href="https://dellahome.com/collections/mini-split-multi-zone" target="_blank" rel="noopener">All Multi-Zone</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06. Full Specifications Reference Table -->
+  <!-- 04. Series-level reference chart -->
   <section class="sec" id="series-matrix" aria-labelledby="matrix-title">
     <div class="container">
       <div class="matrix-head">
         <div>
-          <span class="eyebrow">Full Specifications</span>
           <h2 class="h2" id="matrix-title">DELLA Mini Split Series Reference Chart</h2>
-          <p>All eight wall-mounted DELLA series plus ceiling, concealed ducted, and floor/ceiling indoor units.</p>
+          <p>Ranges across every capacity in each series, plus ceiling cassette, concealed ducted and floor/ceiling units.</p>
         </div>
         <div class="matrix-filter" role="group" aria-label="Filter specification chart">
           <button type="button" class="mx-btn" aria-pressed="true" data-mx-filter="all">All Lines (11)</button>
@@ -980,7 +777,6 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
         </div>
       </div>
 
-      <p class="matrix-swipe-hint">Scroll horizontally to view all columns →</p>
       <div class="matrix-card">
         <div class="matrix-scroll">
           <table class="matrix-table" id="series-matrix-table">
@@ -999,57 +795,57 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
               <tr class="mx-group" data-mx-group="wall"><td colspan="7">Wall-Mounted Series (8)</td></tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/if-series" target="_blank" rel="noopener">Econo</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/if-series">Econo</a></td>
                 <td>Single-Zone</td>
                 <td class="mx-pos">Lowest upfront cost for bedrooms, studies, and standalone rooms.</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
                 <td class="mx-num">17</td>
-                <td class="mx-num">Varies by model</td>
+                <td class="mx-num">5°F to 122°F</td>
                 <td>R-32</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/ja-series" target="_blank" rel="noopener">Motto</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/ja-series">Motto</a></td>
                 <td>Single-Zone</td>
                 <td class="mx-pos">Everyday single-room heating and cooling for bedrooms, offices, and additions.</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
-                <td class="mx-num">19–20.5</td>
+                <td class="mx-num">19-20.5</td>
                 <td class="mx-num">5°F to 118°F</td>
                 <td>R-32</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/jbp-series" target="_blank" rel="noopener">Umbra</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/jbp-series">Umbra</a></td>
                 <td>Single-Zone</td>
                 <td class="mx-pos">All-black indoor cabinet for darker or design-led rooms.</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
-                <td class="mx-num">19–20.5</td>
+                <td class="mx-num">19-20.5</td>
                 <td class="mx-num">5°F to 118°F<small>Legacy models: 19°F to 118°F</small></td>
                 <td>R-32</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/qc-series" target="_blank" rel="noopener">Vita</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/qc-series">Vita</a></td>
                 <td>Single / Multi-Zone</td>
                 <td class="mx-pos">Year-round smart comfort in single- and multi-room R-32 setups.</td>
                 <td>No CloudAir · 115V (1Z)</td>
-                <td class="mx-num">1Z: 20–21<small>MZ: 22–25</small></td>
+                <td class="mx-num">1Z: 20-21<small>MZ: 22-25</small></td>
                 <td class="mx-num">1Z: −4°F to 127°F<small>MZ: −13°F to 131°F</small></td>
                 <td>R-32</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/tl-series" target="_blank" rel="noopener">Vario</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/tl-series">Vario</a></td>
                 <td>Single / Multi-Zone</td>
-                <td class="mx-pos">Widest capacity lineup (9K–36K) and 2–6 zone homes; bedrooms, garages, living rooms.</td>
+                <td class="mx-pos">Widest capacity lineup (9K-36K) and 2-6 zone homes; bedrooms, garages, living rooms.</td>
                 <td>No CloudAir · 115V (select 1Z)</td>
-                <td class="mx-num">1Z: 19–23*<small>MZ: 19–22.5</small></td>
+                <td class="mx-num">1Z: 19-21<small>MZ: 19-22.5</small></td>
                 <td class="mx-num">1Z: −4°F to 122°F<small>MZ: −13°F to 131°F (select −22°F)</small></td>
                 <td>R-454B</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/serena-series" target="_blank" rel="noopener">Serena</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/serena-series">Serena</a></td>
                 <td>Single / Multi-Zone</td>
                 <td class="mx-pos">Quiet everyday comfort; Serena CloudAir softens airflow for bedrooms and offices.</td>
                 <td>CloudAir option · 115V (1Z)</td>
@@ -1059,21 +855,21 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
               </tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/tp-series" target="_blank" rel="noopener">Optima</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/tp-series">Optima</a></td>
                 <td>Single / Multi-Zone</td>
                 <td class="mx-pos">Ultra Heat cold-climate heating and high efficiency; CloudAir option available.</td>
                 <td>CloudAir option · 115V (select 1Z)</td>
-                <td class="mx-num">1Z: 23–24<small>MZ: 22–24</small></td>
+                <td class="mx-num">1Z: 23-24<small>MZ: 22-24</small></td>
                 <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F to 131°F (select −22°F)</small></td>
                 <td>R-454B</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="wall">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/ultra-hyper-heat-22-f" target="_blank" rel="noopener">Optima Pro</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/ultra-hyper-heat-22-f">Optima Pro</a></td>
                 <td>Single / Multi-Zone</td>
                 <td class="mx-pos">Ultra Hyper Heat for severe sub-zero winters paired with CloudAir airflow.</td>
-                <td>CloudAir standard · 208–230V</td>
-                <td class="mx-num">1Z: 22.5–25<small>MZ: 24–27</small></td>
+                <td>CloudAir standard · 208-230V</td>
+                <td class="mx-num">1Z: 22.5-25<small>MZ: 24-27</small></td>
                 <td class="mx-num">−22°F to 131°F</td>
                 <td>R-454B</td>
               </tr>
@@ -1081,38 +877,38 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
               <tr class="mx-group" data-mx-group="specialty"><td colspan="7">Other Installation Types (3)</td></tr>
 
               <tr class="mx-row" data-mx-cat="specialty">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/ceiling-cassette-mini-split" target="_blank" rel="noopener">Ceiling Cassette</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/ceiling-cassette-mini-split">Ceiling Cassette</a></td>
                 <td>Single / Multi-Zone</td>
                 <td class="mx-pos">Recessed ceiling head with multi-directional airflow for drop ceilings and open plans.</td>
-                <td>4-way cassette · 208–230V</td>
-                <td class="mx-num">1Z: 20.5–23<small>MZ: 22–27</small></td>
+                <td>4-way cassette · 208-230V</td>
+                <td class="mx-num">1Z: 20.5-23<small>MZ: 22-27</small></td>
                 <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F (by condenser)</small></td>
                 <td>R-454B</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="specialty">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/concealed-ducted-mini-split" target="_blank" rel="noopener">Concealed Ducted</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/concealed-ducted-mini-split">Concealed Ducted</a></td>
                 <td>Single / Multi-Zone</td>
                 <td class="mx-pos">Hidden ducted air handler with discreet vents for ceilings or attics.</td>
-                <td>Ducted vents · 208–230V</td>
-                <td class="mx-num">1Z: 19–20.3<small>MZ: 18.5–22</small></td>
+                <td>Ducted vents · 208-230V</td>
+                <td class="mx-num">1Z: 19-20.3<small>MZ: 18.5-22</small></td>
                 <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F (by condenser)</small></td>
                 <td>R-454B</td>
               </tr>
 
               <tr class="mx-row" data-mx-cat="specialty">
-                <td><a class="mx-series-link" href="https://dellahome.com/collections/floor-ceiling-mini-split" target="_blank" rel="noopener">Floor/Ceiling</a></td>
+                <td><a class="mx-series-link" href="https://dellahome.com/collections/floor-ceiling-mini-split">Floor/Ceiling</a></td>
                 <td>Single-Zone</td>
                 <td class="mx-pos">Low-wall or ceiling-suspended console for sunrooms, glass walls, and lofts.</td>
-                <td>Wide throw · 208–230V</td>
-                <td class="mx-num">20–20.5</td>
+                <td>Wide throw · 208-230V</td>
+                <td class="mx-num">20-20.5</td>
                 <td class="mx-num">−13°F to 131°F</td>
                 <td>R-454B</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="matrix-foot">*SEER2 and ambient operating ranges vary by exact model, voltage, and condenser pairing (for example, live Vario 12K listings currently state 20 SEER2; confirm AHRI ratings on each product page). Low-temperature limits indicate operating ranges rather than guaranteed full rated heat output.</p>
+        <p class="matrix-foot">*SEER2 and operating ranges vary by capacity, voltage and outdoor unit. Confirm the rating on each product page. Low-temperature limits are operating ranges, not full rated heat output.</p>
       </div>
     </div>
   </section>
@@ -1122,14 +918,13 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
     <div class="container">
       <div class="support-strip">
         <div>
-          <span class="eyebrow">Warranty &amp; Support</span>
           <h2 class="h2" id="support-title">Same parts coverage across every series</h2>
           <p>Eligible DELLA mini splits qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or with an approved DELLA DIY Rental Install Kit video check. Coverage applies to confirmed defective parts for the original owner at the original address and excludes labor.</p>
           <div class="support-links">
-            <a class="link-arrow" href="https://dellahome.com/pages/warranty-policy" target="_blank" rel="noopener">Warranty Policy</a>
-            <a class="link-arrow" href="https://dellahome.com/products/della-diy-install-kit-rental-for-air-conditioners-hvac" target="_blank" rel="noopener">DIY Rental Kit</a>
-            <a class="link-arrow" href="https://dellahome.com/pages/find-a-installer" target="_blank" rel="noopener">Find an Installer</a>
-            <a class="link-arrow" href="https://support.dellahome.com/hc/en-us/categories/39323161385883-User-Manuals-Troubleshoot" target="_blank" rel="noopener">User Manuals</a>
+            <a class="link-arrow" href="https://dellahome.com/pages/warranty-policy">Warranty Policy</a>
+            <a class="link-arrow" href="https://dellahome.com/products/della-diy-install-kit-rental-for-air-conditioners-hvac">DIY Rental Kit</a>
+            <a class="link-arrow" href="https://dellahome.com/pages/find-a-installer">Find an Installer</a>
+            <a class="link-arrow" href="https://support.dellahome.com/hc/en-us/categories/39323161385883-User-Manuals-Troubleshoot">User Manuals</a>
           </div>
         </div>
         <div class="support-meta">
@@ -1147,7 +942,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
           </div>
           <div class="support-point">
             <strong>Sizing calculator</strong>
-            <span><a class="link-arrow" href="https://dellahome.com/pages/mini-split-sizing-calculator" target="_blank" rel="noopener">Estimate room BTU</a></span>
+            <span><a class="link-arrow" href="https://dellahome.com/pages/mini-split-sizing-calculator">Estimate room BTU</a></span>
           </div>
         </div>
       </div>
@@ -1158,33 +953,41 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
     <div class="container">
       <div class="faq-grid">
         <div>
-          <h2 class="h2" id="faq-title">Common Questions</h2>
+          <h2 class="h2" id="faq-title">Questions Before You Buy</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Motto vs Vario vs Optima vs Optima Pro</summary>
-            <div class="faq-ans">Motto is a single-zone series with 115V and 230V models rated down to 5°F. Vario expands to R-454B refrigerant, −4°F single-zone operation, 9K–36K capacities, and 2–6 room multi-zone systems. Optima adds −13°F Ultra Heat and CloudAir soft airflow options, while Optima Pro extends heating operation down to −22°F with CloudAir standard and up to 27 SEER2 on multi-zone systems.</div>
+            <div class="faq-ans">Motto is single-zone only, heats down to 5°F and rates 8.5 HSPF2 at 12K. Vario heats down to −4°F single-zone (−13°F on multi-zone), rates 9.5 HSPF2 at 12K and runs 1 to 6 zones. Optima CloudAir adds the CloudAir louver, −13°F heating and 10 HSPF2. Optima Pro heats down to −22°F with CloudAir and 10.5 HSPF2 at 12K, and needs a 208-230V circuit.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Which DELLA mini split is best for cold climates?</summary>
+            <div class="faq-ans">Optima Pro is DELLA's coldest-rated series, heating down to −22°F in single- and multi-zone systems. Optima CloudAir and the Vario multi-zone systems heat down to −13°F. Vita and Vario single-zone units heat down to −4°F, and Econo, Motto, Umbra and Serena down to 5°F. These are the lowest outdoor temperatures each unit runs at, so size the system for your local winter design temperature.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Does the price include a line set?</summary>
+            <div class="faq-ans">Most DELLA single-zone units include a 16 ft copper line set in the box, including Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima Pro. Optima CloudAir is sold with a line set option: None, 10, 16, 25, 33 or 50 ft, and the 16 ft option adds $70 at 12K. Multi-zone kits ship without line sets, and you add one per indoor unit on the product page ($70 for 16 ft). The prices on this page include a 16 ft line set in every case.</div>
           </details>
           <details class="faq-item">
             <summary>What does CloudAir change?</summary>
-            <div class="faq-ans">CloudAir models use a micro-perforated indoor louver to diffuse cool air gently across the room instead of directing a concentrated stream straight forward. It is built for bedrooms, nurseries, and home offices where people sleep or work close to the wall unit.</div>
+            <div class="faq-ans">CloudAir models push air through a micro-perforated indoor louver, so it spreads gently across the room instead of blowing in one stream. It suits bedrooms, nurseries and home offices where people sit or sleep near the wall unit. Serena CloudAir, Optima CloudAir and Optima Pro have it.</div>
           </details>
           <details class="faq-item">
             <summary>Which series support multi-zone?</summary>
-            <div class="faq-ans">Econo, Motto, and Umbra are single-zone only. Vario, Optima, and Optima Pro support 2 to 6 zones on one outdoor unit, alongside multi-zone options in Vita and Serena.</div>
+            <div class="faq-ans">Econo, Motto and Umbra are single-zone only. Vario, Optima and Optima Pro run 2 to 6 zones on one outdoor unit, and Vita and Serena also offer multi-zone systems.</div>
           </details>
           <details class="faq-item">
-            <summary>Which series offer 115V models?</summary>
-            <div class="faq-ans">Select 9,000 and 12,000 BTU single-zone units in Econo, Motto, Umbra, Vita, Vario, Serena, and Optima come in 115V versions. Larger 18K–36K single-zone units, Optima Pro models, and multi-zone systems require a dedicated 208–230V circuit; confirm electrical requirements on the product page and with a licensed electrician.</div>
+            <summary>Which series work on a 115V circuit?</summary>
+            <div class="faq-ans">At 12,000 BTU, Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima CloudAir all come in 115V versions. Optima Pro, every 18,000 BTU and larger single-zone unit, and every multi-zone system need a 208-230V circuit. Where a 12K unit comes in both voltages, the 230V version is about $20 less.</div>
           </details>
           <details class="faq-item">
-            <summary>How much does higher SEER2 matter?</summary>
-            <div class="faq-ans">SEER2 measures seasonal cooling efficiency—stepping from 17–20 SEER2 up to 22–27 SEER2 lowers cooling electricity use most in rooms that run daily through long summers. For heating-season efficiency, check each model's published HSPF2 rating alongside its low-temperature operating limit.</div>
+            <summary>SEER2 or HSPF2: which matters more?</summary>
+            <div class="faq-ans">SEER2 rates cooling efficiency and HSPF2 rates heating efficiency. If you mostly heat, compare HSPF2: at 12K it runs from 8.5 on Motto and Umbra to 10 on Vita and Optima CloudAir and 10.5 on Optima Pro. If you mostly cool, compare SEER2, which runs from 17 on Econo to 25 on Optima Pro at 12K.</div>
           </details>
           <details class="faq-item">
             <summary>How does DELLA's Lifetime Parts Coverage work?</summary>
-            <div class="faq-ans">Eligible DELLA mini splits across the lineup qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or via an approved DELLA DIY Rental Install Kit video check. Coverage applies to confirmed defective parts for the original owner at the original address and excludes labor; see DELLA's warranty policy for full terms.</div>
+            <div class="faq-ans">Eligible DELLA mini splits in every series qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or with an approved DELLA DIY Rental Install Kit video check. It covers confirmed defective parts for the original owner at the original address and excludes labor. See DELLA's warranty policy for full terms.</div>
           </details>
         </div>
       </div>
@@ -1199,14 +1002,14 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
           <img src="assets/v4-cta-closing-4k.webp" alt="DELLA mini split in a quiet living room at dusk" width="3840" height="2160" loading="lazy">
         </div>
         <div class="cta-body">
-          <h2 class="h2" id="cta-title">Need help choosing a system?</h2>
-          <p>Browse single-zone units for individual rooms, multi-zone systems for up to six rooms, or size your space with DELLA's BTU calculator.</p>
+          <h2 class="h2" id="cta-title">Shop DELLA Mini Splits</h2>
+          <p>Single-zone units for one room, multi-zone systems for up to six. Not sure of the size? <a href="https://dellahome.com/pages/mini-split-sizing-calculator">Use the sizing calculator</a>.</p>
           <div class="cta-actions">
-            <a class="btn btn-white" href="https://dellahome.com/collections/mini-split-single-zone" target="_blank" rel="noopener">
+            <a class="btn btn-white" href="https://dellahome.com/collections/mini-split-single-zone">
               <span>Shop Single-Zone</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a class="btn btn-ghost-white" href="https://dellahome.com/collections/mini-split-multi-zone" target="_blank" rel="noopener">Shop Multi-Zone</a>
+            <a class="btn btn-ghost-white" href="https://dellahome.com/collections/mini-split-multi-zone">Shop Multi-Zone</a>
           </div>
         </div>
       </div>
@@ -1225,7 +1028,23 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "Motto vs Vario vs Optima vs Optima Pro",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Motto is a single-zone series with 115V and 230V models rated down to 5°F. Vario expands to R-454B refrigerant, −4°F single-zone operation, 9K–36K capacities, and 2–6 room multi-zone systems. Optima adds −13°F Ultra Heat and CloudAir soft airflow options, while Optima Pro extends heating operation down to −22°F with CloudAir standard and up to 27 SEER2 on multi-zone systems."
+        "text": "Motto is single-zone only, heats down to 5°F and rates 8.5 HSPF2 at 12K. Vario heats down to −4°F single-zone (−13°F on multi-zone), rates 9.5 HSPF2 at 12K and runs 1 to 6 zones. Optima CloudAir adds the CloudAir louver, −13°F heating and 10 HSPF2. Optima Pro heats down to −22°F with CloudAir and 10.5 HSPF2 at 12K, and needs a 208-230V circuit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which DELLA mini split is best for cold climates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Optima Pro is DELLA's coldest-rated series, heating down to −22°F in single- and multi-zone systems. Optima CloudAir and the Vario multi-zone systems heat down to −13°F. Vita and Vario single-zone units heat down to −4°F, and Econo, Motto, Umbra and Serena down to 5°F. These are the lowest outdoor temperatures each unit runs at, so size the system for your local winter design temperature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the price include a line set?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most DELLA single-zone units include a 16 ft copper line set in the box, including Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima Pro. Optima CloudAir is sold with a line set option: None, 10, 16, 25, 33 or 50 ft, and the 16 ft option adds $70 at 12K. Multi-zone kits ship without line sets, and you add one per indoor unit on the product page ($70 for 16 ft). The prices on this page include a 16 ft line set in every case."
       }
     },
     {
@@ -1233,7 +1052,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "What does CloudAir change?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CloudAir models use a micro-perforated indoor louver to diffuse cool air gently across the room instead of directing a concentrated stream straight forward. It is built for bedrooms, nurseries, and home offices where people sleep or work close to the wall unit."
+        "text": "CloudAir models push air through a micro-perforated indoor louver, so it spreads gently across the room instead of blowing in one stream. It suits bedrooms, nurseries and home offices where people sit or sleep near the wall unit. Serena CloudAir, Optima CloudAir and Optima Pro have it."
       }
     },
     {
@@ -1241,23 +1060,23 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "Which series support multi-zone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Econo, Motto, and Umbra are single-zone only. Vario, Optima, and Optima Pro support 2 to 6 zones on one outdoor unit, alongside multi-zone options in Vita and Serena."
+        "text": "Econo, Motto and Umbra are single-zone only. Vario, Optima and Optima Pro run 2 to 6 zones on one outdoor unit, and Vita and Serena also offer multi-zone systems."
       }
     },
     {
       "@type": "Question",
-      "name": "Which series offer 115V models?",
+      "name": "Which series work on a 115V circuit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Select 9,000 and 12,000 BTU single-zone units in Econo, Motto, Umbra, Vita, Vario, Serena, and Optima come in 115V versions. Larger 18K–36K single-zone units, Optima Pro models, and multi-zone systems require a dedicated 208–230V circuit; confirm electrical requirements on the product page and with a licensed electrician."
+        "text": "At 12,000 BTU, Econo, Motto, Umbra, Vita, Vario, Serena CloudAir and Optima CloudAir all come in 115V versions. Optima Pro, every 18,000 BTU and larger single-zone unit, and every multi-zone system need a 208-230V circuit. Where a 12K unit comes in both voltages, the 230V version is about $20 less."
       }
     },
     {
       "@type": "Question",
-      "name": "How much does higher SEER2 matter?",
+      "name": "SEER2 or HSPF2: which matters more?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SEER2 measures seasonal cooling efficiency—stepping from 17–20 SEER2 up to 22–27 SEER2 lowers cooling electricity use most in rooms that run daily through long summers. For heating-season efficiency, check each model's published HSPF2 rating alongside its low-temperature operating limit."
+        "text": "SEER2 rates cooling efficiency and HSPF2 rates heating efficiency. If you mostly heat, compare HSPF2: at 12K it runs from 8.5 on Motto and Umbra to 10 on Vita and Optima CloudAir and 10.5 on Optima Pro. If you mostly cool, compare SEER2, which runs from 17 on Econo to 25 on Optima Pro at 12K."
       }
     },
     {
@@ -1265,7 +1084,7 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
       "name": "How does DELLA's Lifetime Parts Coverage work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Eligible DELLA mini splits across the lineup qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or via an approved DELLA DIY Rental Install Kit video check. Coverage applies to confirmed defective parts for the original owner at the original address and excludes labor; see DELLA's warranty policy for full terms."
+        "text": "Eligible DELLA mini splits in every series qualify for Limited Lifetime Parts Coverage when registered within 100 days of purchase and installed by a licensed HVAC technician or with an approved DELLA DIY Rental Install Kit video check. It covers confirmed defective parts for the original owner at the original address and excludes labor. See DELLA's warranty policy for full terms."
       }
     }
   ]
@@ -1276,497 +1095,318 @@ body{margin:0;background:#fffefb;font-family:"Inter Tight","Helvetica Neue",Aria
 (function(){
   'use strict';
 
-  function track(ev, payload){
+  /* dellahome.com loads gtag with config G-YZXTKTMN5V (PageFly group), so events name it in send_to. Local preview: dataLayer only. */
+  function track(ev, data){
+    data = data || {};
     try {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(Object.assign({ event: ev }, payload || {}));
+      if (typeof window.gtag === 'function') window.gtag('event', ev, Object.assign({}, data, { send_to: 'G-YZXTKTMN5V' }));
+      else (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, data));
     } catch(_){}
   }
 
   (function syncHeaderOffset(){
     var hdr = document.querySelector('header.header, .shopify-section-header-sticky, #shopify-section-header');
-    if (hdr && hdr.getBoundingClientRect().height > 30 && hdr.getBoundingClientRect().height < 140) {
-      document.documentElement.style.setProperty('--hdr', Math.round(hdr.getBoundingClientRect().height) + 'px');
-    }
+    var h = hdr ? hdr.getBoundingClientRect().height : 0;
+    if (h > 30 && h < 140) document.documentElement.style.setProperty('--hdr', Math.round(h) + 'px');
   })();
 
-  /* Series definitions & matched-capacity model data */
-  var SERIES = {
-    econo:      { name: 'Econo',           short: 'Econo',      zones: 'Single-Zone Only',       mz: false, cloudAir: false, black: false, ref: 'R-32',   manualName: 'Econo (IF) Docs',   manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39394642322203-Econo-Series-IF', bestFor: 'Lowest upfront budget',        bestForNote: 'Essential cooling and mild-weather heat.' },
-    motto:      { name: 'Motto',           short: 'Motto',      zones: 'Single-Zone Only',       mz: false, cloudAir: false, black: false, ref: 'R-32',   manualName: 'Motto (JA) Docs',   manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39328025006747-Motto-Series-JA', bestFor: 'Everyday 115V single rooms',    bestForNote: 'Bedrooms, home offices, and additions.' },
-    umbra:      { name: 'Umbra',           short: 'Umbra',      zones: 'Single-Zone Only',       mz: false, cloudAir: false, black: true,  ref: 'R-32',   manualName: 'Umbra (JPB) Docs',  manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39395015014171-Umbra-Series-JPB', bestFor: 'All-black cabinet finish',      bestForNote: '115V/230V single-room comfort in matte black.' },
-    vita:       { name: 'Vita',            short: 'Vita',       zones: 'Single & Multi (1–5)',   mz: true,  cloudAir: false, black: false, ref: 'R-32',   manualName: 'Vita (TC) Docs',    manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39395340489499-Vita-Series-TC', bestFor: 'Year-round R-32 mid-tier',      bestForNote: 'Single- and multi-room R-32 systems.' },
-    vario:      { name: 'Vario',           short: 'Vario',      zones: 'Single & Multi (1–6)',   mz: true,  cloudAir: false, black: false, ref: 'R-454B', manualName: 'Vario (TL) Docs',   manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39323223163803-Vario-Series-TL', bestFor: 'All-around rooms & scaling',    bestForNote: '9K–36K single-zone and 2–6 zone homes.' },
-    serena:     { name: 'Serena CloudAir', short: 'Serena',     zones: 'Single & Multi (1–2)',   mz: true,  cloudAir: true,  black: false, ref: 'R-32',   manualName: 'Serena (M) Docs',   manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39395126672923-Serena-Series-M', bestFor: 'Quiet 115V CloudAir bedrooms',  bestForNote: '22 SEER2 diffused airflow for mild climates.' },
-    optima:     { name: 'Optima CloudAir', short: 'Optima',     zones: 'Single & Multi (1–6)',   mz: true,  cloudAir: true,  black: false, ref: 'R-454B', manualName: 'Optima (TP) Docs',  manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39325504966043-Optima-Series-TP', bestFor: 'Cold winters & softer airflow', bestForNote: '−13°F Ultra Heat with CloudAir louver.' },
-    'optima-pro':{ name: 'Optima Pro',     short: 'Optima Pro', zones: 'Single & Multi (1–6)',   mz: true,  cloudAir: true,  black: false, ref: 'R-454B', manualName: 'Optima / Pro Docs', manualUrl: 'https://support.dellahome.com/hc/en-us/articles/39325504966043-Optima-Series-TP', bestFor: 'Extreme cold & peak SEER2',     bestForNote: '−22°F Ultra Hyper Heat with CloudAir.' }
-  };
+  var LINE_SET = 70;             /* 16 ft line set per indoor unit on multi-zone kits */
+  var WORDS = { 2: 'two', 3: 'three' };
+  var form = document.getElementById('fit-form');
+  var result = document.getElementById('fit-result');
+  var table = document.getElementById('ladder-table');
+  var live = false;
 
-  var CONFIGS = {
-    '12k': {
-      label: 'Single-Zone 12K',
-      note: 'Matched 12,000 BTU single-zone models across all 8 wall-mounted series.',
-      defaultPair: ['vario', 'optima'],
-      models: {
-        econo:       { handle: 'econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft',                         title: 'Econo 11.5K (115V)',        img: 'assets/compare/econo-12k.webp',      cardImg: 'assets/products/econo-12k.webp',      cov: 'Up to 550 sq.ft.', meta: '11.5K · 115V · 17 SEER2',    price: 679.96, seerNum: 17,   seer: '17 SEER2',   seerNote: 'Entry cooling efficiency',         minF: 5,   heat: 'Down to 5°F (−15°C)',   heatNote: 'Mild winter climates.',        noise: 'See product page',   noiseNote: 'Standard 12K rating.',     volt: '115V (230V option)',   voltNote: 'Fits standard 115V rooms.',   lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        motto:       { handle: 'della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft',              title: 'Motto 12K (115V)',          img: 'assets/compare/motto-12k.webp',      cardImg: 'assets/products/motto-12k.webp',      cov: 'Up to 550 sq.ft.', meta: '12K · 115V · 20 SEER2',      price: 769.96, seerNum: 20,   seer: '20 SEER2',   seerNote: '19–20.5 across Motto',             minF: 5,   heat: 'Down to 5°F (−15°C)',   heatNote: 'Mild winter climates.',        noise: 'As low as 27 dB',    noiseNote: 'Varies by fan speed.',     volt: '115V (230V option)',   voltNote: 'Fits standard 115V rooms.',   lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        umbra:       { handle: 'della-umbra-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft',              title: 'Umbra 12K (All-Black)',     img: 'assets/compare/umbra-12k.webp',      cardImg: 'assets/products/umbra-12k.webp',      cov: 'Up to 550 sq.ft.', meta: '12K · 115V · All-Black',     price: 859.96, seerNum: 20,   seer: '20 SEER2',   seerNote: '19–20.5 on updated Umbra',         minF: 5,   heat: 'Down to 5°F (−15°C)',   heatNote: 'Updated models rated to 5°F.', noise: 'See product page',   noiseNote: 'Quiet inverter operation.',volt: '115V (230V option)',   voltNote: '115V on 9K and 12K models.',  lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        vita:        { handle: 'della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft',                    title: 'Vita 12K (R-32)',           img: 'assets/compare/vita-12k.webp',       cardImg: 'assets/products/vita-12k.webp',       cov: 'Up to 550 sq.ft.', meta: '12K · 115V/230V · 20 SEER2', price: 769.96, seerNum: 20,   seer: '20 SEER2',   seerNote: 'Up to 25 SEER2 multi-zone',        minF: -4,  heat: 'Down to −4°F (−20°C)',  heatNote: 'Multi-zone rated to −13°F.',   noise: 'As low as 28 dB',    noiseNote: 'Varies by fan speed.',     volt: '115V or 208–230V',     voltNote: 'Confirm variant on page.',    lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        vario:       { handle: 'vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft',                         title: 'Vario 12K (230V)',          img: 'assets/compare/vario-12k.webp',      cardImg: 'assets/products/vario-12k.webp',      cov: 'Up to 550 sq.ft.', meta: '12K · 208–230V · 20 SEER2',  price: 779.96, seerNum: 20,   seer: '20 SEER2',   seerNote: 'Up to 22.5 SEER2 multi-zone',      minF: -4,  heat: 'Down to −4°F (−20°C)',  heatNote: 'Multi-zone rated to −13°F.',   noise: 'As low as 28 dB',    noiseNote: 'Varies by fan speed.',     volt: '208–230V (115V option)',voltNote: '230V on 18K+ & multi-zone.', lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        serena:      { handle: 'della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft',        title: 'Serena CloudAir 12K (115V)',img: 'assets/compare/serena-12k.webp',     cardImg: 'assets/products/serena-12k.webp',     cov: 'Up to 550 sq.ft.', meta: '12K · 115V · 22 SEER2',      price: 799.96, seerNum: 22,   seer: '22 SEER2',   seerNote: '22 SEER2 across Serena',           minF: 5,   heat: 'Down to 5°F (−15°C)',   heatNote: 'Multi-zone rated to −13°F.',   noise: 'Quiet CloudAir profile',noiseNote: 'Soft micro-perforated louver.',volt: '115V (230V option)', voltNote: 'Supports 115V on 9K & 12K.', lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Confirm selected line set on product page.',   lineCue: 'Includes 16.4 ft line set' },
-        optima:      { handle: 'della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft',        title: 'Optima CloudAir 12K (230V)',img: 'assets/compare/optima-12k.webp',     cardImg: 'assets/products/optima-12k.webp',     cov: 'Up to 550 sq.ft.', meta: '12K · 208–230V · 24 SEER2',  price: 879.96, seerNum: 24,   seer: '24 SEER2',   seerNote: '23 on 115V · 24 on 230V',          minF: -13, heat: 'Down to −13°F (−25°C)', heatNote: 'Ultra Heat operating limit.',  noise: 'As low as 30 dB',    noiseNote: 'Soft CloudAir louver.',    volt: '208–230V (115V option)',voltNote: '115V 12K rated at 23 SEER2.', lineIncluded: false, line: 'Base unit (Line Set: None)', lineNote: 'Select 16 ft or longer line set on product page.', lineCue: 'Base unit (line set optional)' },
-        'optima-pro':{ handle: 'della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft',title: 'Optima Pro 12K (230V)',     img: 'assets/compare/optima-pro-12k.webp', cardImg: 'assets/products/optima-pro-12k.webp', cov: 'Up to 550 sq.ft.', meta: '12K · 208–230V · 25 SEER2',  price: 1249.96,seerNum: 25,   seer: '25 SEER2',   seerNote: 'Up to 27 SEER2 multi-zone',        minF: -22, heat: 'Down to −22°F (−30°C)', heatNote: 'Ultra Hyper Heat limit.',      noise: 'As low as 30 dB',    noiseNote: 'Soft CloudAir louver.',    volt: '208–230V only',        voltNote: 'Dedicated 230V required.',    lineIncluded: false, line: 'Base unit (Line Set: None)', lineNote: 'Select 16 ft or longer line set on product page.', lineCue: 'Base unit (line set optional)' }
-      }
-    },
-    '18k': {
-      label: 'Single-Zone 18K',
-      note: 'Matched 18,000 BTU single-zone systems (208–230V, up to ~1,000 sq.ft.).',
-      defaultPair: ['vario', 'optima'],
-      models: {
-        motto:       { handle: 'della-motto-series-18000-btu-19-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft',                  title: 'Motto 18K (230V)',          img: 'assets/compare/motto-18k.webp',      cardImg: 'assets/products/motto-18k.webp',      cov: 'Up to 1,000 sq.ft.', meta: '18K · 208–230V · 19 SEER2',   price: 979.96, seerNum: 19,   seer: '19 SEER2',   seerNote: 'Large-room everyday option',   minF: 5,   heat: 'Down to 5°F (−15°C)',   heatNote: 'Mild winter climates.',       noise: 'See product page',    noiseNote: 'Standard 18K indoor rating.', volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        umbra:       { handle: 'della-umbra-series-18000-btu-19-seer2-mini-split-heat-pump-ac-230v-up-to-1000-sq-ft',             title: 'Umbra 18K (All-Black)',     img: 'assets/compare/umbra-18k.webp',      cardImg: 'assets/products/umbra-18k.webp',      cov: 'Up to 1,000 sq.ft.', meta: '18K · 208–230V · All-Black',  price: 1069.96,seerNum: 19,   seer: '19 SEER2',   seerNote: 'All-black large-room unit',    minF: 5,   heat: 'Down to 5°F (−15°C)',   heatNote: 'Mild winter climates.',       noise: 'See product page',    noiseNote: 'Check product page specs.',   volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        vario:       { handle: 'vario-series-18000-btu-seer2-21-mini-split-heat-pump-ac-up-to-1000-sq-ft',                        title: 'Vario 18K (230V)',          img: 'assets/compare/vario-18k.webp',      cardImg: 'assets/products/vario-18k.webp',      cov: 'Up to 1,000 sq.ft.', meta: '18K · 208–230V · 21 SEER2',   price: 1049.96,seerNum: 21,   seer: '21 SEER2',   seerNote: 'Living rooms & garages',       minF: -4,  heat: 'Down to −4°F (−20°C)',  heatNote: 'Moderate winter climates.',   noise: 'As low as 32 dB',     noiseNote: 'Published 18K indoor rating.',volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Pre-flared copper kit; vacuum pull required.', lineCue: 'Includes 16.4 ft line set' },
-        serena:      { handle: 'della-serena-cloud-air-series-18000-btu-22-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft',       title: 'Serena CloudAir 18K',       img: 'assets/compare/serena-18k.webp',     cardImg: 'assets/products/serena-18k.webp',     cov: 'Up to 1,000 sq.ft.', meta: '18K · 208–230V · 22 SEER2',   price: 1049.96,seerNum: 22,   seer: '22 SEER2',   seerNote: '22 SEER2 + CloudAir louver',   minF: 5,   heat: 'Down to 5°F (−15°C)',   heatNote: 'Mild-climate large rooms.',   noise: 'Quiet CloudAir profile',noiseNote: 'Soft micro-perforated louver.',volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: true,  line: 'Includes 16.4 ft line set',  lineNote: 'Confirm selected line set on product page.',   lineCue: 'Includes 16.4 ft line set' },
-        optima:      { handle: 'della-optima-cloudair-series-18000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-1000-sq-ft',       title: 'Optima CloudAir 18K',       img: 'assets/compare/optima-18k.webp',     cardImg: 'assets/products/optima-18k.webp',     cov: 'Up to 1,000 sq.ft.', meta: '18K · 208–230V · 23 SEER2',   price: 1424.96,seerNum: 23,   seer: '23 SEER2',   seerNote: 'Ultra Heat + CloudAir',        minF: -13, heat: 'Down to −13°F (−25°C)', heatNote: 'Cold-climate heating.',       noise: 'As low as 34 dB',     noiseNote: 'Published 18K indoor rating.',volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Base unit (Line Set: None)', lineNote: 'Select 16 ft or longer line set on product page.', lineCue: 'Base unit (line set optional)' },
-        'optima-pro':{ handle: 'della-optima-pro-cloudair-series-18000-btu-23-5-seer2-ultra-hyper-heat-mini-split-ac-up-to-1000-sq-ft', title: 'Optima Pro 18K',       img: 'assets/compare/optima-pro-18k.webp', cardImg: 'assets/products/optima-pro-18k.webp', cov: 'Up to 1,000 sq.ft.', meta: '18K · 208–230V · 23.5 SEER2', price: 1849.96,seerNum: 23.5, seer: '23.5 SEER2', seerNote: 'Extreme cold-climate tier',    minF: -22, heat: 'Down to −22°F (−30°C)', heatNote: 'Ultra Hyper Heat limit.',     noise: 'As low as 34 dB',     noiseNote: 'Published 18K indoor rating.',volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Base unit (Line Set: None)', lineNote: 'Select 16 ft or longer line set on product page.', lineCue: 'Base unit (line set optional)' }
-      }
-    },
-    '2z': {
-      label: 'Dual-Zone (9K + 12K)',
-      note: 'Matched Dual-Zone (9K + 12K) systems for 2 rooms (~950 sq.ft.). Econo, Motto, and Umbra are single-zone only.',
-      defaultPair: ['vario', 'optima'],
-      models: {
-        vario:       { handle: 'vario-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft',                           title: 'Vario Dual-Zone 20K',       img: 'assets/compare/vario-2z.webp',       cardImg: 'assets/products/vario-2z.webp',       cov: '9K + 12K · 950 sq.ft.', meta: '20K · 9K+12K · 20 SEER2', price: 1909.96, seerNum: 20, seer: '20 SEER2',       seerNote: 'Core multi-zone efficiency', minF: -13, heat: 'Down to −13°F (−25°C)', heatNote: 'Multi-zone outdoor rating.', noise: 'Quiet indoor heads',   noiseNote: 'Varies by head size.',      volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Confirm line-set bundle', lineNote: 'Select line-set lengths on product page.', lineCue: 'Check line-set option' },
-        optima:      { handle: 'optima-series-18000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft',                          title: 'Optima CloudAir Dual 18K',  img: 'assets/compare/optima-2z.webp',      cardImg: 'assets/products/optima-2z.webp',      cov: '9K + 12K · 950 sq.ft.', meta: '18K · 9K+12K · CloudAir', price: 2009.96, seerNum: 24, seer: 'Up to 24 SEER2', seerNote: 'CloudAir in both rooms',     minF: -13, heat: 'Down to −13°F (−25°C)', heatNote: 'Ultra Heat −13°F rating.',   noise: 'Quiet CloudAir heads', noiseNote: 'Diffused bedroom airflow.', volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Confirm line-set bundle', lineNote: 'Select line-set lengths on product page.', lineCue: 'Check line-set option' },
-        'optima-pro':{ handle: 'della-optima-pro-cloudair-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft',       title: 'Optima Pro Dual 20K',       img: 'assets/compare/optima-pro-2z.webp',  cardImg: 'assets/products/optima-pro-2z.webp',  cov: '9K + 12K · 950 sq.ft.', meta: '20K · 9K+12K · 27 SEER2', price: 2609.96, seerNum: 27, seer: '27 SEER2',       seerNote: 'Highest DELLA SEER2 rating', minF: -22, heat: 'Down to −22°F (−30°C)', heatNote: 'Ultra Hyper Heat −22°F.',    noise: 'As low as 26 dB',      noiseNote: 'Published low indoor dB.',  volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Confirm line-set bundle', lineNote: 'Select line-set lengths on product page.', lineCue: 'Check line-set option' }
-      }
-    },
-    '3z': {
-      label: 'Tri-Zone (9K + 9K + 12K)',
-      note: 'Matched Tri-Zone (9K + 9K + 12K) systems for 3 rooms (~1,350 sq.ft.).',
-      defaultPair: ['vario', 'optima'],
-      models: {
-        vario:       { handle: 'vario-series-28000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft',                        title: 'Vario Tri-Zone 28K',        img: 'assets/compare/vario-3z.webp',       cardImg: 'assets/products/vario-3z.webp',       cov: '9K+9K+12K · 1,350 sq.ft.', meta: '28K · 9K+9K+12K · 20 SEER2',   price: 2589.96, seerNum: 20,   seer: '20 SEER2',       seerNote: 'Popular tri-zone setup',     minF: -13, heat: 'Down to −13°F (−25°C)', heatNote: 'Multi-zone outdoor rating.', noise: 'As low as 28 dB',      noiseNote: 'Standard wall heads.',       volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Confirm line-set bundle', lineNote: 'Select line-set lengths on product page.', lineCue: 'Check line-set option' },
-        optima:      { handle: 'optima-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft',                       title: 'Optima CloudAir Tri 27K',   img: 'assets/compare/optima-3z.webp',      cardImg: 'assets/products/optima-3z.webp',      cov: '9K+9K+12K · 1,350 sq.ft.', meta: '27K · 9K+9K+12K · CloudAir',   price: 2739.96, seerNum: 24,   seer: 'Up to 24 SEER2', seerNote: '3 CloudAir indoor heads',    minF: -13, heat: 'Down to −13°F (−25°C)', heatNote: 'Ultra Heat −13°F rating.',   noise: 'Quiet CloudAir heads', noiseNote: 'Diffused airflow across 3 rooms.', volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Confirm line-set bundle', lineNote: 'Select line-set lengths on product page.', lineCue: 'Check line-set option' },
-        'optima-pro':{ handle: 'della-optima-pro-cloudair-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft',    title: 'Optima Pro Tri 27K',        img: 'assets/compare/optima-pro-3z.webp',  cardImg: 'assets/products/optima-pro-3z.webp',  cov: '9K+9K+12K · 1,350 sq.ft.', meta: '27K · 9K+9K+12K · 26.5 SEER2', price: 3539.96, seerNum: 26.5, seer: '26.5 SEER2',     seerNote: 'High tri-zone efficiency',   minF: -22, heat: 'Down to −22°F (−30°C)', heatNote: 'Ultra Hyper Heat −22°F.',    noise: 'As low as 26 dB',      noiseNote: 'Published low indoor dB.',   volt: '208–230V', voltNote: 'Dedicated 230V required.', lineIncluded: false, line: 'Confirm line-set bundle', lineNote: 'Select line-set lengths on product page.', lineCue: 'Check line-set option' }
-      }
-    }
-  };
+  function usd(n){ return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function whole(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function deg(f){ return (f < 0 ? '−' + (-f) : f) + '°F'; }
 
-  var TEMP_INFO = {
-    '5f':   { text: '<strong>Motto, Umbra, Econo, and single-zone Serena (5°F)</strong> are suited to mild climates where winter lows stay above 5°F. Optima Pro’s −22°F rating is unnecessary here.', pair: 'motto,serena', label: 'Compare Motto vs Serena' },
-    '-4f':  { text: '<strong>Vario and Vita single-zone (−4°F)</strong> add cold-weather margin for regions with regular freezing nights without stepping up to sub-zero hardware.', pair: 'vario,optima', label: 'Compare Vario vs Optima' },
-    '-13f': { text: '<strong>Optima CloudAir (−13°F)</strong> and multi-zone <strong>Vario (−13°F)</strong> cover most cold-winter regions. Optima Pro’s −22°F hardware is mainly needed where outdoor temperatures regularly drop below −10°F.', pair: 'optima,optima-pro', label: 'Compare Optima vs Optima Pro' },
-    '-22f': { text: '<strong>Optima Pro (−22°F Ultra Hyper Heat)</strong> provides DELLA’s lowest operating temperature limit across single- and multi-zone systems for prolonged sub-zero winters.', pair: 'optima,optima-pro', label: 'Compare Optima vs Optima Pro' }
-  };
-
-  var state = {
-    config: '12k',
-    colA: 'vario',
-    colB: 'optima',
-    colC: 'optima-pro',
-    showColC: false,
-    diffOnly: false
-  };
-  var liveData = {};
-
-  function fmtUSD(num){
-    return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  /* The ladder table is the single source of data: every row carries its variants in data attributes. */
+  function parseVariant(s){
+    if (!s) return null;
+    var p = s.split('|');
+    return { handle: p[0], id: p[1], price: parseFloat(p[2]), seer: parseFloat(p[3]) };
   }
-  function getPrice(cfgKey, sKey){
-    var m = CONFIGS[cfgKey].models[sKey];
-    return (liveData[m.handle] && typeof liveData[m.handle].num === 'number') ? liveData[m.handle].num : m.price;
-  }
-  function isAvailable(cfgKey, sKey){
-    var m = CONFIGS[cfgKey].models[sKey];
-    return liveData[m.handle] ? liveData[m.handle].available : true;
-  }
-  function getActiveCols(){
-    var desktop3 = state.showColC && window.innerWidth > 960;
-    return desktop3 ? [state.colA, state.colB, state.colC] : [state.colA, state.colB];
-  }
-
-  /* Side-by-side comparator rendering */
-  var cmpCard = document.getElementById('cmp-card');
-  var selA = document.getElementById('cmp-select-a');
-  var selB = document.getElementById('cmp-select-b');
-  var selC = document.getElementById('cmp-select-c');
-  var toggleCBtn = document.getElementById('toggle-col-c');
-  var removeCBtn = document.getElementById('remove-col-c');
-  var diffOnlyEl = document.getElementById('diff-only-toggle');
-  var cfgBtns = Array.from(document.querySelectorAll('.cfg-btn'));
-  var presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
-
-  function populateSelects(cfgKey){
-    var avail = Object.keys(CONFIGS[cfgKey].models);
-    var opts = avail.map(function(k){ return '<option value="' + k + '">' + SERIES[k].name + '</option>'; }).join('');
-    [selA, selB, selC].forEach(function(s){ s.innerHTML = opts; });
-    var def = CONFIGS[cfgKey].defaultPair;
-    if (avail.indexOf(state.colA) === -1) state.colA = def[0];
-    if (avail.indexOf(state.colB) === -1 || state.colB === state.colA) {
-      state.colB = avail.find(function(k){ return k !== state.colA; }) || def[1];
-    }
-    if (avail.indexOf(state.colC) === -1 || state.colC === state.colA || state.colC === state.colB) {
-      state.colC = avail.find(function(k){ return k !== state.colA && k !== state.colB; }) || avail[0];
-    }
-    selA.value = state.colA;
-    selB.value = state.colB;
-    selC.value = state.colC;
-  }
-
-  function renderCol(side, sKey, cfgKey){
-    var sm = SERIES[sKey];
-    var md = CONFIGS[cfgKey].models[sKey];
-    var url = 'https://dellahome.com/products/' + md.handle;
-    var pNum = getPrice(cfgKey, sKey);
-    var avail = isAvailable(cfgKey, sKey);
-    var lineCue = (liveData[md.handle] && liveData[md.handle].variantNote) ? liveData[md.handle].variantNote : md.lineCue;
-
-    var img = document.getElementById('cmp-img-' + side);
-    img.src = md.img; img.alt = 'DELLA ' + md.title;
-    document.getElementById('cmp-meta-' + side).textContent = md.meta;
-    var pEl = document.getElementById('cmp-price-' + side);
-    pEl.dataset.livePrice = md.handle;
-    pEl.textContent = fmtUSD(pNum);
-    var sEl = document.getElementById('cmp-stock-' + side);
-    sEl.textContent = avail ? 'In stock' : 'Check availability';
-    sEl.classList.toggle('is-out', !avail);
-    document.getElementById('cmp-linecue-' + side).textContent = lineCue;
-    document.getElementById('cmp-cta-' + side).href = url;
-
-    document.getElementById('val-' + side + '-bestFor').innerHTML = '<span class="cmp-val-strong">' + sm.bestFor + '</span><span class="cmp-val-note">' + sm.bestForNote + '</span>';
-    document.getElementById('val-' + side + '-zones').innerHTML = '<span class="cmp-val-strong">' + sm.zones + '</span>';
-    document.getElementById('val-' + side + '-seer2').innerHTML = '<span class="cmp-val-strong">' + md.seer + '</span><span class="cmp-val-note">' + md.seerNote + '</span>';
-    var airStrong = sm.cloudAir ? 'CloudAir micro-louver · White' : (sm.black ? 'Standard vane · All-Black' : 'Standard vane · White');
-    var airNote = sm.cloudAir ? 'Diffused airflow for bedrooms & offices.' : (sm.black ? 'Matte/satin black cabinet.' : 'Direct airflow; Wi-Fi & Alexa.');
-    document.getElementById('val-' + side + '-airflow').innerHTML = '<span class="cmp-val-strong">' + airStrong + '</span><span class="cmp-val-note">' + airNote + '</span>';
-    document.getElementById('val-' + side + '-heating').innerHTML = '<span class="cmp-val-strong">' + md.heat + '</span><span class="cmp-val-note">' + md.heatNote + '</span>';
-    document.getElementById('val-' + side + '-noise').innerHTML = '<span class="cmp-val-strong">' + md.noise + '</span><span class="cmp-val-note">' + md.noiseNote + '</span>';
-    document.getElementById('val-' + side + '-voltage').innerHTML = '<span class="cmp-val-strong">' + md.volt + '</span><span class="cmp-val-note">' + md.voltNote + '</span>';
-    document.getElementById('val-' + side + '-line').innerHTML = '<span class="cmp-val-strong">' + md.line + '</span><span class="cmp-val-note">' + md.lineNote + '</span>';
-    document.getElementById('val-' + side + '-ref').innerHTML = '<span class="cmp-val-strong">' + sm.ref + '</span>';
-    document.getElementById('val-' + side + '-manual').innerHTML = '<a class="link-arrow" href="' + sm.manualUrl + '" target="_blank" rel="noopener">' + sm.manualName + '</a>';
-  }
-
-  /* Symmetrical comparison summary: distinguishes real gains vs trade-offs */
-  function renderSummary(){
-    var cols = getActiveCols();
-    var unique = cols.filter(function(v, i, a){ return a.indexOf(v) === i; });
-    var headEl = document.getElementById('sum-headline');
-    var lsNote = document.getElementById('sum-lineset-note');
-    var gainLbl = document.getElementById('sum-gain-lbl');
-    var gainVal = document.getElementById('sum-gain-val');
-    var tradeLbl = document.getElementById('sum-trade-lbl');
-    var tradeVal = document.getElementById('sum-trade-val');
-    var skipVal = document.getElementById('sum-skip-val');
-
-    if (unique.length < 2) {
-      headEl.textContent = 'Select two different series above to compare differences';
-      lsNote.textContent = '';
-      gainLbl.textContent = 'Difference'; gainVal.textContent = 'Choose a second series from the dropdowns above.';
-      tradeLbl.textContent = 'Trade-off'; tradeVal.textContent = '—';
-      skipVal.textContent = '—';
-      return;
-    }
-
-    var sorted = unique.slice().sort(function(x, y){ return getPrice(state.config, x) - getPrice(state.config, y); });
-    var lo = sorted[0], hi = sorted[sorted.length - 1];
-    var pLo = getPrice(state.config, lo), pHi = getPrice(state.config, hi);
-    var diff = Math.round(pHi - pLo);
-    var mLo = CONFIGS[state.config].models[lo], mHi = CONFIGS[state.config].models[hi];
-    var sLo = SERIES[lo], sHi = SERIES[hi];
-
-    if (diff === 0) {
-      headEl.textContent = sLo.name + ' and ' + sHi.name + ' are the same listed price at ' + CONFIGS[state.config].label;
-    } else {
-      headEl.textContent = sHi.name + ' is $' + diff.toLocaleString('en-US') + ' more than ' + sLo.name + ' at ' + CONFIGS[state.config].label;
-    }
-
-    if (mLo.lineIncluded !== mHi.lineIncluded) {
-      var incName = mLo.lineIncluded ? sLo.short : sHi.short;
-      var baseName = mLo.lineIncluded ? sHi.short : sLo.short;
-      lsNote.textContent = 'Note: ' + incName + ' includes a 16.4 ft line set; ' + baseName + '\'s base price excludes optional line-set lengths.';
-    } else {
-      lsNote.textContent = 'Comparing matched ' + CONFIGS[state.config].label + ' listings.';
-    }
-
-    var hiGains = [], loKeeps = [];
-    if (sHi.cloudAir && !sLo.cloudAir) hiGains.push('CloudAir micro-perforated louver');
-    if (sLo.cloudAir && !sHi.cloudAir) loKeeps.push('CloudAir micro-perforated louver');
-    if (sHi.black && !sLo.black) hiGains.push('all-black indoor cabinet');
-    if (sLo.black && !sHi.black) loKeeps.push('all-black indoor cabinet');
-    if (mHi.minF < mLo.minF) hiGains.push(mHi.heat.toLowerCase() + ' heating limit');
-    if (mLo.minF < mHi.minF) loKeeps.push(mLo.heat.toLowerCase() + ' heating limit');
-    if (mHi.seerNum > mLo.seerNum) hiGains.push(mHi.seer + ' cooling efficiency (vs ' + mLo.seer + ')');
-    if (mLo.seerNum > mHi.seerNum) loKeeps.push('higher ' + mLo.seer + ' cooling efficiency (vs ' + mHi.seer + ')');
-    if (sHi.mz && !sLo.mz) hiGains.push('1–6 zone multi-room availability');
-    if (sLo.mz && !sHi.mz) loKeeps.push('multi-zone availability');
-    if (sHi.ref === 'R-454B' && sLo.ref === 'R-32') hiGains.push('R-454B refrigerant');
-    if (mLo.lineIncluded && !mHi.lineIncluded) loKeeps.push('included 16.4 ft line set');
-    if (diff > 0) loKeeps.unshift('$' + diff.toLocaleString('en-US') + ' lower listed price');
-
-    function capFirst(str){ return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; }
-    gainLbl.textContent = 'What ' + sHi.name + ' adds';
-    gainVal.textContent = hiGains.length ? (capFirst(hiGains.join('; ')) + '.') : ('Different series configuration (' + sHi.bestFor.toLowerCase() + ').');
-
-    tradeLbl.textContent = 'What ' + sLo.name + ' keeps';
-    tradeVal.textContent = loKeeps.length ? (capFirst(loKeeps.join('; ')) + '.') : sLo.bestFor + '.';
-
-    if (sHi.black && sLo.cloudAir) {
-      skipVal.textContent = 'Choose ' + sLo.name + ' if softer airflow and higher cooling efficiency matter more than a black cabinet.';
-    } else if (hi === 'optima-pro') {
-      skipVal.textContent = 'You can skip Optima Pro if local winter lows rarely drop below −10°F.';
-    } else if (hi === 'optima' && lo === 'serena') {
-      skipVal.textContent = 'Choose Serena CloudAir if your winters stay mild (above 5°F) and you mainly want 115V CloudAir comfort.';
-    } else {
-      skipVal.textContent = 'Choose ' + sLo.name + ' if ' + (hiGains.length ? ('you do not need ' + hiGains[0]) : 'you prefer a lower upfront equipment price') + '.';
-    }
-  }
-
-  function applyDiffFilter(){
-    var cols = getActiveCols();
-    function allEqual(vals){ return vals.every(function(v){ return v === vals[0]; }); }
-    var ms = cols.map(function(k){ return CONFIGS[state.config].models[k]; });
-    var ss = cols.map(function(k){ return SERIES[k]; });
-    var sameMap = {
-      bestFor: allEqual(cols),
-      zones: allEqual(ss.map(function(s){ return s.zones; })),
-      seer2: allEqual(ms.map(function(m){ return m.seer; })),
-      airflow: allEqual(ss.map(function(s){ return (s.cloudAir ? 'c' : 's') + (s.black ? 'b' : 'w'); })),
-      heating: allEqual(ms.map(function(m){ return m.heat; })),
-      noise: allEqual(ms.map(function(m){ return m.noise; })),
-      voltage: allEqual(ms.map(function(m){ return m.volt; })),
-      lineset: allEqual(ms.map(function(m){ return m.line; })),
-      refrigerant: allEqual(ss.map(function(s){ return s.ref; })),
-      manual: allEqual(ss.map(function(s){ return s.manualUrl; }))
-    };
-    document.querySelectorAll('#compare .cmp-row[data-row]').forEach(function(row){
-      row.hidden = state.diffOnly && !!sameMap[row.dataset.row];
-    });
-  }
-
-  /* Sync Section 05 (Shop Your Selected Series) directly to Comparator */
-  function renderSelectedShop(){
-    var cols = getActiveCols().filter(function(v, i, a){ return a.indexOf(v) === i; });
-    var grid = document.getElementById('selected-grid');
-    grid.classList.toggle('is-three', cols.length === 3);
-    document.getElementById('shop-sub').textContent = 'Showing the matched ' + CONFIGS[state.config].label + ' models currently selected above.';
-
-    grid.innerHTML = cols.map(function(sKey){
-      var sm = SERIES[sKey];
-      var md = CONFIGS[state.config].models[sKey];
-      var pNum = getPrice(state.config, sKey);
-      var avail = isAvailable(state.config, sKey);
-      var url = 'https://dellahome.com/products/' + md.handle;
-      return '' +
-        '<article class="sel-card">' +
-          '<div class="sel-media"><img src="' + md.cardImg + '" alt="DELLA ' + md.title + '" width="320" height="320" loading="lazy"></div>' +
-          '<span class="sel-series">' + sm.name + '</span>' +
-          '<h3 class="sel-title">' + md.title + '</h3>' +
-          '<p class="sel-reason">' + sm.bestForNote + '</p>' +
-          '<dl class="sel-specs">' +
-            '<div><dt>Coverage</dt><dd>' + md.cov + '</dd></div>' +
-            '<div><dt>Cooling efficiency</dt><dd>' + md.seer + '</dd></div>' +
-            '<div><dt>Heating limit</dt><dd>' + md.heat.replace(' (−15°C)','').replace(' (−20°C)','').replace(' (−25°C)','').replace(' (−30°C)','') + '</dd></div>' +
-            '<div><dt>Line set</dt><dd>' + md.lineCue + '</dd></div>' +
-          '</dl>' +
-          '<div class="sel-foot">' +
-            '<div class="sel-price-row"><span class="sel-price">' + fmtUSD(pNum) + '</span><span class="sel-avail' + (avail ? '' : ' is-out') + '">' + (avail ? 'In stock' : 'Check availability') + '</span></div>' +
-            '<a class="btn btn-navy" href="' + url + '" target="_blank" rel="noopener">View Product</a>' +
-          '</div>' +
-        '</article>';
-    }).join('');
-  }
-
-  function renderAll(shouldTrack){
-    var desktop3 = state.showColC && window.innerWidth > 960;
-    cmpCard.classList.toggle('has-col-c', desktop3);
-    toggleCBtn.hidden = desktop3;
-    cfgBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.config === state.config ? 'true' : 'false'); });
-    document.getElementById('cmp-cfg-note').textContent = CONFIGS[state.config].note;
-    populateSelects(state.config);
-    renderCol('a', state.colA, state.config);
-    renderCol('b', state.colB, state.config);
-    renderCol('c', state.colC, state.config);
-    renderSummary();
-    applyDiffFilter();
-    renderSelectedShop();
-
-    presetBtns.forEach(function(btn){
-      var p = btn.dataset.preset.split(',');
-      var match = !desktop3 && p[0] === state.colA && p[1] === state.colB && state.config === (btn.dataset.presetCfg || '12k');
-      btn.classList.toggle('is-active', match);
-    });
-    if (shouldTrack) track('series_compare_change', { config: state.config, cols: getActiveCols().join(',') });
-  }
-
-  cfgBtns.forEach(function(b){ b.addEventListener('click', function(){ state.config = b.dataset.config; renderAll(true); }); });
-  presetBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var p = b.dataset.preset.split(',');
-      state.config = b.dataset.presetCfg || '12k';
-      state.colA = p[0]; state.colB = p[1];
-      state.showColC = false;
-      renderAll(true);
-    });
-  });
-  selA.addEventListener('change', function(){ state.colA = selA.value; renderAll(true); });
-  selB.addEventListener('change', function(){ state.colB = selB.value; renderAll(true); });
-  selC.addEventListener('change', function(){ state.colC = selC.value; renderAll(true); });
-  toggleCBtn.addEventListener('click', function(){ state.showColC = true; renderAll(true); });
-  removeCBtn.addEventListener('click', function(){ state.showColC = false; renderAll(true); });
-  diffOnlyEl.addEventListener('change', function(){ state.diffOnly = diffOnlyEl.checked; applyDiffFilter(); track('series_diff_only', { enabled: state.diffOnly }); });
-  window.addEventListener('resize', function(){ renderAll(false); });
-
-  /* Airflow toggle (Story 1) */
-  var airflowBtns = Array.from(document.querySelectorAll('[data-airflow]'));
-  airflowBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var mode = btn.dataset.airflow;
-      airflowBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.airflow === mode ? 'true' : 'false'); });
-      var img = document.getElementById('airflow-img');
-      if (mode === 'cloudair') {
-        img.src = 'assets/v4-bento-cloudair-bedroom-4k.webp';
-        img.alt = 'DELLA CloudAir mini split in a bedroom';
-        document.getElementById('airflow-title').textContent = 'A softer breeze where you sleep.';
-        document.getElementById('airflow-copy').textContent = 'CloudAir uses a micro-perforated louver to diffuse cool air across the room, reducing the direct draft you feel in bed or at a desk.';
-      } else {
-        img.src = 'assets/v4-bento-open-living-4k.webp';
-        img.alt = 'DELLA standard open-vane mini split in an open living room';
-        document.getElementById('airflow-title').textContent = 'Standard open vane for open spaces.';
-        document.getElementById('airflow-copy').textContent = 'Econo, Motto, Umbra, Vita, and Vario use an open horizontal vane that throws air farther across living rooms, garages, and workshops.';
-      }
-      track('airflow_toggle', { mode: mode });
+  var DATA = {};
+  Array.prototype.forEach.call(table.tBodies, function(tb){
+    var size = tb.dataset.size, heads = +tb.dataset.heads;
+    DATA[size] = Array.prototype.map.call(tb.rows, function(tr){
+      return {
+        tr: tr, size: size, heads: heads,
+        series: tr.dataset.series, name: tr.dataset.name, img: tr.dataset.img,
+        minF: +tr.dataset.minf, hspf: +tr.dataset.hspf,
+        cloud: tr.dataset.cloud === '1', black: tr.dataset.black === '1', opt: +tr.dataset.opt,
+        v: { '115': parseVariant(tr.dataset.v115), '230': parseVariant(tr.dataset.v230) }
+      };
     });
   });
 
-  /* Temperature scale (Story 2) */
-  var tempBtns = Array.from(document.querySelectorAll('[data-temp]'));
-  function selectTemp(key, shouldTrack){
-    var info = TEMP_INFO[key] || TEMP_INFO['-13f'];
-    tempBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.temp === key ? 'true' : 'false'); });
-    document.getElementById('temp-detail').innerHTML = info.text;
-    var btn = document.getElementById('temp-compare-btn');
-    btn.dataset.comparePair = info.pair;
-    document.getElementById('temp-compare-label').textContent = info.label;
-    if (shouldTrack) track('temp_scale_select', { temp: key });
-  }
-  tempBtns.forEach(function(b){ b.addEventListener('click', function(){ selectTemp(b.dataset.temp, true); }); });
+  var state = { size: '12k', winter: -4, volt: '115', want: 'none' };
 
-  /* Cross-section comparison jumps (Lineup, Need Directory, Stories) */
+  function variantFor(row){
+    if (row.size === '12k') return row.v[state.volt];
+    return row.v['230'];
+  }
+  function priceOf(row, v){ return v.price + row.heads * LINE_SET; }
+  function urlOf(v){ return 'https://dellahome.com/products/' + v.handle + '?variant=' + v.id; }
+  function voltLabel(row){ return row.size === '12k' && state.volt === '115' ? '115V' : '208-230V'; }
+
+  function failures(row){
+    var r = [];
+    if (row.minF > state.winter) r.push('heats down to ' + deg(row.minF) + ' only');
+    if (state.want === 'cloud' && !row.cloud) r.push('no CloudAir louver');
+    if (state.want === 'black' && !row.black) r.push('white cabinet');
+    return r;
+  }
+  function gains(up, pick, vUp, vPick){
+    var g = [];
+    if (up.cloud && !pick.cloud) g.push('CloudAir airflow');
+    if (up.minF < pick.minF) g.push('heating down to ' + deg(up.minF));
+    if (up.hspf >= pick.hspf + 0.5) g.push('HSPF2 ' + up.hspf + ' vs ' + pick.hspf);
+    if (vUp.seer >= vPick.seer + 2) g.push(vUp.seer + ' SEER2');
+    return g;
+  }
+  function capFirst(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function solve(){
+    var rows = DATA[state.size].map(function(r){ var v = variantFor(r); return v ? { r: r, v: v, p: priceOf(r, v) } : null; }).filter(Boolean);
+    rows.sort(function(a, b){ return a.p - b.p; });
+    var flag = '';
+    var fits = rows.filter(function(x){ return failures(x.r).length === 0; });
+    if (!fits.length && state.want !== 'none') {
+      var w = state.want;
+      fits = rows.filter(function(x){ return x.r.minF <= state.winter; });
+      if (w === 'black') {
+        var umbra = DATA[state.size].filter(function(r){ return r.black; })[0];
+        flag = umbra && !variantFor(umbra)
+          ? 'The black Umbra 12K comes in 115V only, so this is the closest match on a 208-230V circuit.'
+          : 'The black Umbra heats down to 5°F, so this is the closest match for your winters.';
+      }
+    }
+    if (!fits.length) {
+      fits = rows.slice().sort(function(a, b){ return (a.r.minF - b.r.minF) || (a.p - b.p); }).slice(0, 1);
+      flag = 'No 115V unit is rated below −13°F. Optima Pro heats down to −22°F and needs a 208-230V circuit.';
+    }
+    var pick = fits[0];
+    /* Spend less: the cheaper option that gives up the fewest things, closest in heating, then lowest price */
+    var less = rows.filter(function(x){ return x.p < pick.p && failures(x.r).length; }).sort(function(a, b){
+      return (failures(a.r).length - failures(b.r).length) || (a.r.minF - b.r.minF) || (a.p - b.p);
+    })[0] || null;
+    var more = null, moreGains = [];
+    fits.filter(function(x){ return x.p > pick.p; }).some(function(x){
+      var g = gains(x.r, pick.r, x.v, pick.v);
+      if (g.length) { more = x; moreGains = g; return true; }
+      return false;
+    });
+    return { pick: pick, less: less, more: more, moreGains: moreGains, flag: flag };
+  }
+
+  function setAlt(li, x, kind, text){
+    li.hidden = !x;
+    if (!x) return;
+    var diff = Math.abs(x.p - lastPick.p);
+    li.querySelector('.fit-alt-k').innerHTML = 'Spend <strong>' + whole(diff) + '</strong> ' + (kind === 'less' ? 'less' : 'more');
+    var a = li.querySelector('a');
+    a.href = urlOf(x.v);
+    a.dataset.series = x.r.series;
+    a.querySelector('.fit-alt-name').textContent = x.r.name + ', ' + usd(x.p);
+    a.querySelector('.fit-alt-why').textContent = text;
+  }
+
+  var lastPick = null;
+  function render(){
+    var s = solve(), p = s.pick;
+    lastPick = p;
+    var img = document.getElementById('fit-img');
+    if (img.getAttribute('src') !== p.r.img) { img.src = p.r.img; }
+    img.alt = 'DELLA ' + p.r.name + ' mini split system';
+    document.getElementById('fit-name').textContent = 'DELLA ' + p.r.name;
+    var kit = [voltLabel(p.r), 'heats down to ' + deg(p.r.minF), 'HSPF2 ' + p.r.hspf, p.v.seer + ' SEER2'];
+    if (p.r.heads) kit.push('kit + ' + WORDS[p.r.heads] + ' 16 ft line sets');
+    document.getElementById('fit-kit').textContent = kit.join(' · ');
+    document.getElementById('fit-price').textContent = usd(p.p);
+    var cta = document.getElementById('fit-cta');
+    cta.href = urlOf(p.v);
+    cta.dataset.series = p.r.series;
+    var flagEl = document.getElementById('fit-flag');
+    flagEl.hidden = !s.flag;
+    flagEl.textContent = s.flag;
+    setAlt(document.getElementById('fit-less'), s.less, 'less', s.less ? capFirst(failures(s.less.r).join(', ')) : '');
+    setAlt(document.getElementById('fit-more'), s.more, 'more', s.more ? 'Adds ' + s.moreGains.join(', ') : '');
+    var note = p.r.heads
+      ? 'Kit ' + usd(p.v.price) + ' plus ' + WORDS[p.r.heads] + ' 16 ft line sets at $70 each, added on the product page.'
+      : (p.r.opt ? 'Price includes the 16 ft line set option (+$' + p.r.opt + '), already selected on the product page.' : 'A 16 ft line set is in the box.');
+    document.getElementById('fit-note').textContent = note + (live ? ' Current dellahome.com price, before tax and installation.' : ' Listed prices on Dec 19, 2026, before tax and installation.');
+    document.getElementById('fit-bar-name').textContent = p.r.name;
+    document.getElementById('fit-bar-price').textContent = usd(p.p);
+    renderLadder(p);
+  }
+
+  /* Ladder: show the chosen size, mark the match */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-size-btn]'));
+  var pairKeys = [];
+  function renderLadder(p){
+    Array.prototype.forEach.call(table.tBodies, function(tb){ tb.hidden = tb.dataset.size !== state.size; });
+    tabBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.sizeBtn === state.size ? 'true' : 'false'); });
+    DATA[state.size].forEach(function(r){
+      var on = r === p.r;
+      r.tr.classList.toggle('is-pick', on);
+      r.tr.classList.toggle('is-pair', !on && pairKeys.indexOf(r.series) > -1);
+      var tag = r.tr.querySelector('.lad-tag');
+      if (on && !tag) {
+        tag = document.createElement('span');
+        tag.className = 'lad-tag';
+        tag.textContent = 'Your match';
+        r.tr.querySelector('th > span').appendChild(tag);
+      } else if (!on && tag) tag.remove();
+    });
+  }
+
+  /* Hide controls that do not apply: the circuit is 208-230V for every 18K and multi-zone system; Umbra exists only at 12K and 18K. */
+  function syncFields(){
+    document.getElementById('fit-volt-field').hidden = state.size !== '12k';
+    var black = form.querySelector('input[name="want"][value="black"]');
+    var multi = state.size === '2z' || state.size === '3z';
+    black.closest('label').hidden = multi;
+    if (multi && state.want === 'black') { state.want = 'none'; }
+    ['size', 'winter', 'volt', 'want'].forEach(function(n){
+      var el = form.querySelector('input[name="' + n + '"][value="' + state[n] + '"]');
+      if (el) el.checked = true;
+    });
+    form.querySelector('.seg-3').classList.toggle('seg-2', multi);
+  }
+
+  function update(source){
+    syncFields();
+    render();
+    if (source) track('series_finder_change', { source: source, size: state.size, winter: String(state.winter), volt: state.size === '12k' ? state.volt : '230', want: state.want, pick: lastPick.r.series });
+  }
+
+  form.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t.name) return;
+    state[t.name] = t.name === 'winter' ? +t.value : t.value;
+    update('form');
+  });
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){ state.size = b.dataset.sizeBtn; update('ladder_tab'); });
+  });
+
+  /* Story buttons set one input and bring the finder into view */
   document.addEventListener('click', function(e){
-    var jump = e.target.closest('[data-compare-pair]');
-    if (!jump) return;
-    var pair = jump.dataset.comparePair.split(',');
-    state.config = jump.dataset.compareCfg || '12k';
-    state.colA = pair[0];
-    state.colB = pair[1] || 'vario';
-    state.showColC = false;
-    renderAll(true);
-    document.getElementById('compare').scrollIntoView({ behavior: 'smooth' });
+    var b = e.target.closest('[data-set]');
+    if (!b) return;
+    var kv = b.dataset.set.split('=');
+    if (kv[0] === 'want' && kv[1] === 'black' && (state.size === '2z' || state.size === '3z')) state.size = '12k';
+    state[kv[0]] = kv[0] === 'winter' ? +kv[1] : kv[1];
+    update('story');
+    document.getElementById('match').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
 
-  /* Full specifications table filter */
-  var mxBtns = Array.from(document.querySelectorAll('[data-mx-filter]'));
-  var mxRows = Array.from(document.querySelectorAll('#series-matrix-table tbody tr.mx-row'));
-  var mxGroups = Array.from(document.querySelectorAll('#series-matrix-table tbody tr.mx-group'));
-  mxBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var mode = btn.dataset.mxFilter;
-      mxBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mxFilter === mode ? 'true' : 'false'); });
-      mxRows.forEach(function(r){ r.hidden = (mode !== 'all' && r.dataset.mxCat !== mode); });
-      mxGroups.forEach(function(g){ g.hidden = (mode !== 'all' && g.dataset.mxGroup !== mode); });
-      track('spec_table_filter', { filter: mode });
-    });
-  });
-
+  /* Done event: a click through to a product or collection */
   document.addEventListener('click', function(e){
     var a = e.target.closest('a[href^="https://dellahome.com/"]');
     if (!a) return;
-    if (a.href.indexOf('/products/') > -1) track('series_pdp_click', { url: a.href });
-    else if (a.href.indexOf('/collections/') > -1) track('series_collection_click', { url: a.href });
+    if (a.href.indexOf('/products/') > -1) {
+      var row = a.closest('.lad-row');
+      track('series_pdp_click', { source: a.dataset.trackPdp || 'other', series: a.dataset.series || (row ? row.dataset.series : ''), size: state.size });
+    } else if (a.href.indexOf('/collections/') > -1) track('series_collection_click', { url: a.href });
   });
 
-  /* Live Shopify price, availability & default variant hydration on dellahome.com */
-  (function hydrateShopifyLive(){
-    if (!/dellahome\.com$/i.test(window.location.hostname)) return;
-    var handles = {};
-    Object.keys(CONFIGS).forEach(function(ck){
-      Object.keys(CONFIGS[ck].models).forEach(function(sk){ handles[CONFIGS[ck].models[sk].handle] = true; });
+  /* Deep links for ads and other pages: ?size=2z&winter=-13&volt=230&want=cloud, older ?config=, ?pair=vario-optima, ?need=cold|airflow|multi */
+  (function initFromUrl(){
+    var q;
+    try { q = new URLSearchParams(location.search); } catch(_){ return; }
+    var size = q.get('size') || q.get('config');
+    if (size && DATA[size]) state.size = size;
+    var w = q.get('winter');
+    if (['5', '-4', '-13', '-22'].indexOf(w) > -1) state.winter = +w;
+    if (q.get('volt') === '230' || q.get('volt') === '115') state.volt = q.get('volt');
+    if (['none', 'cloud', 'black'].indexOf(q.get('want')) > -1) state.want = q.get('want');
+    var need = q.get('need') || q.get('feature');
+    if (need === 'cold' || need === 'winter') state.winter = -22;
+    if (need === 'airflow' || need === 'cloudair') state.want = 'cloud';
+    if (need === 'multi') state.size = '2z';
+    var pair = q.get('pair');
+    if (pair) pairKeys = pair.replace('optima-optima-pro', 'optima,optima-pro').replace(/^(\w+)-(\w+)$/, '$1,$2').split(',');
+  })();
+
+  update('');
+
+  /* On dellahome.com, read current prices from the product JSON. Variants are matched by id, so the 16 ft line set option stays selected. */
+  (function hydrate(){
+    if (!/(^|\.)dellahome\.com$/i.test(location.hostname)) return;
+    var byHandle = {};
+    Object.keys(DATA).forEach(function(k){
+      DATA[k].forEach(function(r){
+        ['115', '230'].forEach(function(volt){ var v = r.v[volt]; if (v) (byHandle[v.handle] = byHandle[v.handle] || []).push({ r: r, v: v }); });
+      });
     });
-    Object.keys(handles).forEach(function(h){
-      fetch('/products/' + encodeURIComponent(h) + '.js', { credentials: 'same-origin' })
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(data){
-          if (!data || typeof data.price !== 'number') return;
-          var v0 = (data.variants && data.variants[0]) ? data.variants[0] : null;
-          var variantNote = '';
-          if (v0 && v0.title && v0.title !== 'Default Title') {
-            variantNote = 'Default variant: ' + v0.title;
-          }
-          liveData[h] = { num: data.price / 100, available: !!data.available, variantNote: variantNote };
-          document.querySelectorAll('[data-live-price="' + h + '"]').forEach(function(el){
-            el.textContent = fmtUSD(data.price / 100);
+    var handles = Object.keys(byHandle), left = handles.length;
+    handles.forEach(function(h){
+      fetch('/products/' + h + '.js', { credentials: 'same-origin' })
+        .then(function(res){ return res.ok ? res.json() : null; })
+        .then(function(d){
+          if (!d || !d.variants) return;
+          byHandle[h].forEach(function(x){
+            var match = d.variants.filter(function(dv){ return String(dv.id) === x.v.id; })[0];
+            if (match && match.available) x.v.price = match.price / 100;
           });
-          renderAll(false);
         })
-        .catch(function(){});
+        .catch(function(){})
+        .then(function(){ if (--left === 0) { live = true; refreshLadderPrices(); render(); } });
     });
   })();
 
-  /* Sticky nav scroll spy */
-  var navLinks = Array.from(document.querySelectorAll('.subnav-links a'));
+  function refreshLadderPrices(){
+    Object.keys(DATA).forEach(function(k){
+      DATA[k].forEach(function(r){
+        var vs = [r.v['115'], r.v['230']].filter(Boolean).sort(function(a, b){ return a.price - b.price; });
+        var cell = r.tr.querySelector('.lad-price');
+        if (cell && vs[0]) cell.textContent = usd(vs[0].price + r.heads * LINE_SET);
+      });
+    });
+  }
+
+  /* Phones: while the answers are on screen and the result is not, a bar shows the current match */
+  (function fitBar(){
+    var bar = document.getElementById('fit-bar');
+    if (!('IntersectionObserver' in window)) return;
+    var formIn = false, resultIn = false;
+    function sync(){ bar.classList.toggle('is-on', formIn && !resultIn); }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.target === form) formIn = e.isIntersecting; else resultIn = e.isIntersecting; }); sync(); }, { threshold: 0.05 })
+      .observe(form);
+    new IntersectionObserver(function(es){ resultIn = es[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -40% 0px' }).observe(result.querySelector('.fit-buy'));
+    bar.querySelector('a').addEventListener('click', function(e){
+      e.preventDefault();
+      result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  })();
+
+  /* Sub-nav: mark the section in view */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.subnav-links a'));
   var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          var id = '#' + entry.target.id;
-          navLinks.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === id); });
-        }
+      entries.forEach(function(en){
+        if (en.isIntersecting) navLinks.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-28% 0px -60% 0px' });
-    sections.forEach(function(sec){ io.observe(sec); });
+    sections.forEach(function(s){ io.observe(s); });
   }
 
-  /* Deep-link URL initialization */
-  (function initFromUrl(){
-    var params;
-    try { params = new URLSearchParams(window.location.search); } catch(_){ params = new URLSearchParams(''); }
-    var pair = params.get('pair'), need = params.get('need'), feature = params.get('feature'), cfg = params.get('config');
-    var note = document.getElementById('context-note');
-    var pCta = document.getElementById('hero-primary-cta');
-    var pTxt = document.getElementById('hero-primary-text');
-
-    if (cfg && CONFIGS[cfg]) state.config = cfg;
-    if (pair) {
-      var map = {
-        'vario-motto': ['vario','motto'],
-        'vario-optima': ['vario','optima'],
-        'serena-optima': ['serena','optima'],
-        'optima-optima-pro': ['optima','optima-pro']
-      };
-      var p = map[pair] || pair.split(',');
-      if (p.length >= 2 && SERIES[p[0]] && SERIES[p[1]]) {
-        state.colA = p[0]; state.colB = p[1];
-        state.showColC = false;
-        note.hidden = false;
-        note.textContent = 'Comparing ' + SERIES[state.colA].short + ' vs ' + SERIES[state.colB].short;
-        pCta.href = '#compare';
-        pTxt.textContent = 'Jump to ' + SERIES[state.colA].short + ' vs ' + SERIES[state.colB].short;
-      }
-    }
-    if (need === 'cold' || feature === 'winter') {
-      selectTemp('-22f', false);
-      if (!pair) { state.colA = 'optima'; state.colB = 'optima-pro'; }
-    } else if (need === 'airflow' || feature === 'cloudair') {
-      if (!pair) { state.colA = 'serena'; state.colB = 'optima'; }
-    } else if (need === 'multi') {
-      state.config = '2z';
-    }
-    renderAll(false);
-  })();
+  /* Spec chart filter */
+  var mxBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mx-filter]'));
+  mxBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.dataset.mxFilter;
+      mxBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('#series-matrix-table tr.mx-row').forEach(function(r){ r.hidden = mode !== 'all' && r.dataset.mxCat !== mode; });
+      document.querySelectorAll('#series-matrix-table tr.mx-group').forEach(function(g){ g.hidden = mode !== 'all' && g.dataset.mxGroup !== mode; });
+    });
+  });
 })();
+
 </script>
 </body>
 </html>
