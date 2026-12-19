@@ -86,7 +86,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
 /* =========== HERO (copy only, no buttons) =========== */
 .della-vs-mrcool .hero{position:relative;height:clamp(400px,33vw,480px);overflow:hidden;background:#e8e3d9}
 .della-vs-mrcool .hero-media{position:absolute;inset:0;display:block;overflow:hidden}
-.della-vs-mrcool .hero-media img{width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.della-vs-mrcool .hero-media img{width:100%;height:100%;object-fit:cover;object-position:66% 20%}
 .della-vs-mrcool .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,254,251,.95) 0%,rgba(255,254,251,.84) 38%,rgba(255,254,251,.22) 54%,rgba(255,254,251,0) 68%);pointer-events:none}
 .della-vs-mrcool .hero .container{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center}
 .della-vs-mrcool .hero-copy{width:min(100%,560px)}
@@ -186,10 +186,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
 .della-vs-mrcool .steps-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:24px;align-items:start}
 .della-vs-mrcool .cmp--steps{min-width:0}
 .della-vs-mrcool .cmp--steps tbody th{width:22%;font:500 16px/1.3 var(--serif);letter-spacing:-.2px;text-transform:none;color:var(--navy-900)}
-.della-vs-mrcool .cmp--steps tbody th span{display:block;margin-bottom:2px;color:var(--ink-500);font:600 12px/1.3 var(--sans);letter-spacing:.4px}
-.della-vs-mrcool .cmp--steps td.is-same{color:var(--ink-600)}
-.della-vs-mrcool .prose{margin-top:18px;display:grid;gap:10px;color:var(--ink-600);font-size:15px;line-height:1.6}
-.della-vs-mrcool .prose strong{color:var(--navy-900);font-weight:600}
+.della-vs-mrcool .prose{margin-top:18px;color:var(--ink-600);font-size:15px;line-height:1.6}
 .della-vs-mrcool .side-card{position:sticky;top:calc(var(--hdr,0px) + 80px);display:flex;flex-direction:column;padding:22px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--white)}
 .della-vs-mrcool .side-card-media{aspect-ratio:4/3;border-radius:var(--r-sm);background:var(--sand-100);overflow:hidden;margin-bottom:16px;display:flex;align-items:center;justify-content:center;padding:12px}
 .della-vs-mrcool .side-card-media img{width:100%;height:100%;object-fit:contain}
@@ -308,7 +305,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
 .della-vs-mrcool .cta{padding:var(--gap) 0 var(--gap-end)}
 .della-vs-mrcool .cta-card{position:relative;overflow:hidden;border-radius:var(--r-media);background:var(--navy-900);color:var(--white);isolation:isolate}
 .della-vs-mrcool .cta-media{position:absolute;inset:0;z-index:-1}
-.della-vs-mrcool .cta-media img{width:100%;height:100%;object-fit:cover;object-position:66% 42%}
+.della-vs-mrcool .cta-media img{width:100%;height:100%;object-fit:cover;object-position:66% 12%}
 .della-vs-mrcool .cta-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0b133d 0%,#0b133d 34%,rgba(11,19,61,.84) 48%,rgba(11,19,61,.18) 60%,rgba(11,19,61,0) 70%)}
 .della-vs-mrcool .cta-copy{padding:72px 64px;width:min(100%,640px)}
 .della-vs-mrcool .cta h2{margin-bottom:14px;color:var(--white);font-size:clamp(30px,3vw,42px)}
@@ -468,7 +465,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     <div class="container">
       <div class="hero-copy">
         <h1 id="dm-page-title"><span class="nowrap">DELLA vs MRCOOL</span><br>Mini Splits</h1>
-        <p class="hero-sub">MRCOOL DIY’s pre-charged line lets you skip the vacuum step. A matching DELLA 12K system costs <strong data-hero-diff>$706.81</strong> less with the same 25 ft line, even after the $100 tool rental, and you can pick a line length that fits your wall.</p>
+        <p class="hero-sub">MRCOOL DIY skips the vacuum step with a pre-charged 25 ft line. DELLA adds that one step, and you order the line length your wall needs.</p>
       </div>
     </div>
   </section>
@@ -480,7 +477,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
       <div class="subnav-links">
         <a href="#match">Your Match</a>
         <a href="#specs">Specs</a>
-        <a href="#install">Install Steps</a>
+        <a href="#install">Install</a>
         <a href="#warranty">Warranty</a>
         <a href="#systems">All Models</a>
         <a href="#faq">FAQs</a>
@@ -494,7 +491,6 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     <div class="container">
       <div class="sec-bar">
         <h2 class="h2" id="match-title">Find Your DELLA Match</h2>
-        <p class="sec-lead">Pick the MRCOOL system you’re looking at and your line run to see the matching DELLA system and the full up-front cost of each.</p>
       </div>
 
       <div class="fit">
@@ -550,13 +546,13 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
                 </tr>
                 <tr id="f-row-tools">
                   <th scope="row">Install tools</th>
-                  <td data-label="DELLA" id="f-d-tools">$100 rental kit<span class="cost-sub">Plus a $300 deposit, refunded on return</span></td>
+                  <td data-label="DELLA" id="f-d-tools">$100 rental kit<span class="cost-sub">+ $300 refundable deposit</span></td>
                   <td data-label="MRCOOL DIY" id="f-m-tools">Not needed</td>
                 </tr>
                 <tr>
                   <th scope="row" id="f-fit-label">Line for a 15 ft run</th>
                   <td data-label="DELLA" id="f-d-fit">16 ft kit, 1 ft spare</td>
-                  <td data-label="MRCOOL DIY" id="f-m-fit">25 ft line, 10 ft extra to coil near the condenser</td>
+                  <td data-label="MRCOOL DIY" id="f-m-fit">25 ft line, coil the extra 10 ft</td>
                 </tr>
                 <tr class="is-total">
                   <th scope="row">Up-front total</th>
@@ -566,12 +562,12 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
               </tbody>
             </table>
             <p class="fit-diff" id="fit-diff" aria-live="polite"><strong>$741.81</strong> <span>less with DELLA</span></p>
-            <p class="fit-verdict" id="fit-verdict">DELLA costs less and you pick the line length. In exchange, you tighten the flare nuts to torque and pull a vacuum with the rental kit before opening the valves. <a href="#install">See every step</a>.</p>
-            <p class="fit-note" id="fit-note">Prices checked Dec 19, 2026 on dellahome.com and MRCOOL Direct, the lowest MRCOOL price we found that day. Totals exclude tax, electrical work and labor.</p>
+            <p class="fit-verdict" id="fit-verdict">The trade-off is one extra step: a vacuum with the rental kit. <a href="#install">See what changes</a></p>
+            <p class="fit-note" id="fit-note">Prices as of Dec 19, 2026 (MRCOOL Direct), before tax and labor.</p>
           </div>
           <div class="fit-other" id="fit-other" hidden>
             <h3 class="h3">Send us the model number</h3>
-            <p>We only list matches we’ve checked line by line. Share the MRCOOL model number, room size and ZIP code, and a DELLA specialist will match it for you.</p>
+            <p>Send the MRCOOL model number, room size and ZIP code, and a DELLA specialist will match it.</p>
             <a class="btn btn-navy" href="https://dellahome.com/pages/contact-us" data-track-contact="match-other">Ask a DELLA Specialist <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
@@ -584,7 +580,6 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     <div class="container">
       <div class="sec-bar">
         <h2 class="h2" id="specs-title">Side-by-Side Specs</h2>
-        <p class="sec-lead">Published figures from each brand’s product page, including the rows where MRCOOL comes out ahead.</p>
       </div>
 
       <!-- 12K 115V -->
@@ -604,13 +599,13 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
             </thead>
             <tbody>
               <tr><th scope="row">Price</th><td data-label="DELLA Optima 12K"><strong data-price-variant="51670293315872">$1,004.96</strong> with 25 ft kit</td><td data-label="MRCOOL DIY 12K"><strong>$1,811.77</strong> with 25 ft line</td></tr>
-              <tr><th scope="row">Line set</th><td data-label="DELLA Optima 12K">10, 16, 25, 33 or 50 ft pre-flared copper kit</td><td data-label="MRCOOL DIY 12K">25 ft pre-charged Quick Connect® line; shortening it takes a licensed technician</td></tr>
+              <tr><th scope="row">Line set</th><td data-label="DELLA Optima 12K">10, 16, 25, 33 or 50 ft pre-flared copper kit</td><td data-label="MRCOOL DIY 12K">25 ft pre-charged Quick Connect® line</td></tr>
               <tr><th scope="row">Vacuum pump</th><td data-label="DELLA Optima 12K">Required ($100 DELLA rental kit)</td><td data-label="MRCOOL DIY 12K"><strong>Not required</strong></td></tr>
               <tr><th scope="row">Efficiency</th><td data-label="DELLA Optima 12K">23 SEER2 · 10.0 HSPF2 · R-454B</td><td data-label="MRCOOL DIY 12K"><strong>23.5 SEER2 · 10.2 HSPF2</strong> · R-454B</td></tr>
               <tr><th scope="row">Heating</th><td data-label="DELLA Optima 12K">Down to −13°F</td><td data-label="MRCOOL DIY 12K">Down to −13°F</td></tr>
               <tr><th scope="row">Indoor sound</th><td data-label="DELLA Optima 12K">As low as 30 dBA (Mute Mode)</td><td data-label="MRCOOL DIY 12K"><strong>As low as 18 dBA</strong> (lowest fan speed)</td></tr>
               <tr><th scope="row">Electrical</th><td data-label="DELLA Optima 12K">Hardwired dedicated 115V circuit, 25A max breaker</td><td data-label="MRCOOL DIY 12K">Hardwired dedicated 115V circuit, 20A max breaker</td></tr>
-              <tr><th scope="row">Warranty</th><td data-label="DELLA Optima 12K">1-year limited; lifetime parts, including the compressor, if registered within 100 days</td><td data-label="MRCOOL DIY 12K"><strong>5-year parts, 7-year compressor</strong>; lifetime only with paid MRCOOL Care. <a href="#warranty">Year by year</a></td></tr>
+              <tr><th scope="row">Warranty</th><td data-label="DELLA Optima 12K">Lifetime parts and compressor, registered within 100 days</td><td data-label="MRCOOL DIY 12K"><strong>5 years parts, 7 years compressor</strong>, no registration</td></tr>
             </tbody>
           </table>
         </div>
@@ -639,19 +634,18 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
             </thead>
             <tbody>
               <tr><th scope="row">Price</th><td data-label="DELLA Optima Pro 12K"><strong data-price-variant="51672628658464">$1,249.96</strong> with 16.4 ft kit</td><td data-label="MRCOOL Hyper Heat 12K"><strong>$2,532.00</strong> with 25 ft line</td></tr>
-              <tr><th scope="row">Line set</th><td data-label="DELLA Optima Pro 12K">16.4 ft pre-flared copper kit; longer DELLA line sets sold separately</td><td data-label="MRCOOL Hyper Heat 12K">25 ft pre-charged Quick Connect® line</td></tr>
+              <tr><th scope="row">Line set</th><td data-label="DELLA Optima Pro 12K">16.4 ft pre-flared copper kit</td><td data-label="MRCOOL Hyper Heat 12K">25 ft pre-charged Quick Connect® line</td></tr>
               <tr><th scope="row">Vacuum pump</th><td data-label="DELLA Optima Pro 12K">Required ($100 DELLA rental kit)</td><td data-label="MRCOOL Hyper Heat 12K"><strong>Not required</strong></td></tr>
               <tr><th scope="row">Efficiency</th><td data-label="DELLA Optima Pro 12K"><strong>25 SEER2 · 10.5 HSPF2</strong> · R-454B</td><td data-label="MRCOOL Hyper Heat 12K">23.5 SEER2 · 10.0 HSPF2 · R-454B</td></tr>
               <tr><th scope="row">Heating</th><td data-label="DELLA Optima Pro 12K">Down to −22°F</td><td data-label="MRCOOL Hyper Heat 12K">Down to −22°F</td></tr>
-              <tr><th scope="row">Indoor sound</th><td data-label="DELLA Optima Pro 12K">As low as 30 dBA (Mute Mode)</td><td data-label="MRCOOL Hyper Heat 12K">See MRCOOL spec sheet</td></tr>
-              <tr><th scope="row">Warranty</th><td data-label="DELLA Optima Pro 12K">1-year limited; lifetime parts, including the compressor, if registered within 100 days</td><td data-label="MRCOOL Hyper Heat 12K"><strong>5-year parts, 7-year compressor</strong>; lifetime only with paid MRCOOL Care. <a href="#warranty">Year by year</a></td></tr>
+              <tr><th scope="row">Warranty</th><td data-label="DELLA Optima Pro 12K">Lifetime parts and compressor, registered within 100 days</td><td data-label="MRCOOL Hyper Heat 12K"><strong>5 years parts, 7 years compressor</strong>, no registration</td></tr>
             </tbody>
           </table>
         </div>
         <div class="cmp-foot">
           <details class="cmp-sources">
             <summary>Sources</summary>
-            <p><a href="https://dellahome.com/products/della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft?variant=51672628658464">DELLA Optima Pro 12K</a>; <a href="https://mrcooldirect.com/products/mrcool-diy-hyper-heat-12k-btu-mini-split-diyhh-12-hp-wm-230d25-o" target="_blank" rel="noopener">MRCOOL DIY Hyper Heat 12K</a> on MRCOOL Direct. For primary heat, confirm output at your local winter design temperature with a Manual J load calculation.</p>
+            <p><a href="https://dellahome.com/products/della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft?variant=51672628658464">DELLA Optima Pro 12K</a>; <a href="https://mrcooldirect.com/products/mrcool-diy-hyper-heat-12k-btu-mini-split-diyhh-12-hp-wm-230d25-o" target="_blank" rel="noopener">MRCOOL DIY Hyper Heat 12K</a> on MRCOOL Direct.</p>
           </details>
         </div>
       </div>
@@ -676,14 +670,14 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
               <tr><th scope="row">Line sets</th><td data-label="DELLA Multi-Zone">Standard copper, ordered per room to fit each run</td><td data-label="MRCOOL Multi-Zone">One pre-charged Quick Connect® line per indoor head</td></tr>
               <tr><th scope="row">Vacuum pump</th><td data-label="DELLA Multi-Zone">Required ($100 DELLA rental kit)</td><td data-label="MRCOOL Multi-Zone"><strong>Not required</strong></td></tr>
               <tr><th scope="row">Efficiency</th><td data-label="DELLA Multi-Zone"><strong>24 SEER2</strong> · R-454B</td><td data-label="MRCOOL Multi-Zone">23.9 SEER2 · 10 HSPF2 · R-454B</td></tr>
-              <tr><th scope="row">Warranty</th><td data-label="DELLA Multi-Zone">1-year limited; lifetime parts, including the compressor, if registered within 100 days</td><td data-label="MRCOOL Multi-Zone"><strong>5-year parts, 7-year compressor</strong>; lifetime only with paid MRCOOL Care. <a href="#warranty">Year by year</a></td></tr>
+              <tr><th scope="row">Warranty</th><td data-label="DELLA Multi-Zone">Lifetime parts and compressor, registered within 100 days</td><td data-label="MRCOOL Multi-Zone"><strong>5 years parts, 7 years compressor</strong>, no registration</td></tr>
             </tbody>
           </table>
         </div>
         <div class="cmp-foot">
           <details class="cmp-sources">
             <summary>Sources</summary>
-            <p><a href="https://dellahome.com/products/optima-series-18000-btu-dual-zone-mini-split-ac-9k-9k-up-to-800-sq-ft?variant=50589452239136">DELLA Optima Dual 18K</a>; <a href="https://mrcooldirect.com/products/mrcool-diym218hp0909-18k-dual-9k-diy-mini-split-bundle" target="_blank" rel="noopener">MRCOOL DIY 5th Gen Dual 18K</a> on MRCOOL Direct. Neither bundle includes line sets.</p>
+            <p><a href="https://dellahome.com/products/optima-series-18000-btu-dual-zone-mini-split-ac-9k-9k-up-to-800-sq-ft?variant=50589452239136">DELLA Optima Dual 18K</a>; <a href="https://mrcooldirect.com/products/mrcool-diym218hp0909-18k-dual-9k-diy-mini-split-bundle" target="_blank" rel="noopener">MRCOOL DIY 5th Gen Dual 18K</a> on MRCOOL Direct.</p>
           </details>
         </div>
       </div>
@@ -694,8 +688,8 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
   <section class="sec bg-white" id="install" aria-labelledby="install-title">
     <div class="container">
       <div class="sec-bar">
-        <h2 class="h2" id="install-title">What the Vacuum Step Involves</h2>
-        <p class="sec-lead">Installing DELLA yourself adds two steps that MRCOOL DIY skips. Everything else is the same job.</p>
+        <h2 class="h2" id="install-title">What Changes When You Install DELLA</h2>
+        <p class="sec-lead">Mounting, wiring and opening the valves are the same job for both.</p>
       </div>
       <div class="steps-layout">
         <div>
@@ -705,19 +699,14 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
                 <tr><th>Step</th><th class="is-pick">DELLA with the rental kit</th><th>MRCOOL DIY</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row"><span>1</span>Mount both units</th><td data-label="DELLA" class="is-same">Wall bracket indoors, pad or wall brackets outdoors, dedicated circuit and disconnect</td><td data-label="MRCOOL DIY" class="is-same">Same</td></tr>
-                <tr><th scope="row"><span>2</span>Run the line</th><td data-label="DELLA">Order the kit length closest to your run (10 to 50 ft on the Optima CloudAir 12K)</td><td data-label="MRCOOL DIY">25 ft line; coil extra length horizontally near the condenser, since shortening takes a licensed technician</td></tr>
-                <tr><th scope="row"><span>3</span>Connect</th><td data-label="DELLA">Tighten the pre-flared nuts to the torque in your manual with the kit’s torque wrench</td><td data-label="MRCOOL DIY">Thread the Quick Connect® couplers</td></tr>
-                <tr><th scope="row"><span>4</span>Vacuum and leak check</th><td data-label="DELLA"><strong>Extra step.</strong> Pull a vacuum and watch the micron gauge hold before any refrigerant is released, so you know the system is sealed</td><td data-label="MRCOOL DIY">Skipped: the line arrives pre-charged and sealed</td></tr>
-                <tr><th scope="row"><span>5</span>Release refrigerant</th><td data-label="DELLA" class="is-same">Open the service valves</td><td data-label="MRCOOL DIY" class="is-same">Same</td></tr>
-                <tr><th scope="row"><span>6</span>Register</th><td data-label="DELLA"><strong>Extra step.</strong> Register within 100 days with a link to your install video to get lifetime parts coverage</td><td data-label="MRCOOL DIY">Standard warranty needs no registration; lifetime coverage needs MRCOOL Care enrollment</td></tr>
+                <tr><th scope="row">Line length</th><td data-label="DELLA">Order 10 to 50 ft to fit your run</td><td data-label="MRCOOL DIY">25 ft; coil the extra near the condenser</td></tr>
+                <tr><th scope="row">Connect</th><td data-label="DELLA">Torque the pre-flared nuts</td><td data-label="MRCOOL DIY">Thread the Quick Connect® couplers</td></tr>
+                <tr><th scope="row">Vacuum</th><td data-label="DELLA"><strong>Pull a vacuum, check the gauge holds</strong></td><td data-label="MRCOOL DIY">Not needed</td></tr>
+                <tr><th scope="row">Register</th><td data-label="DELLA"><strong>Within 100 days, with your install video</strong></td><td data-label="MRCOOL DIY">Not needed</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="prose">
-            <p><strong>If the vacuum won’t hold,</strong> don’t open the valves. Re-tighten the flare nuts and run the check again, or contact <a href="https://dellahome.com/pages/contact-us" data-track-contact="install">DELLA support</a>, available 24/7.</p>
-            <p><strong>Installation damage isn’t covered</strong> by DELLA’s warranty, so follow the installation manual step by step. Hiring an installer instead? <a href="https://dellahome.com/pages/find-a-installer">Find a DELLA partner installer</a>; licensed installs qualify for the same lifetime registration.</p>
-          </div>
+          <p class="prose">Hiring an installer? <a href="https://dellahome.com/pages/find-a-installer">Find a DELLA partner installer</a>.</p>
         </div>
 
         <aside class="side-card" aria-label="DELLA Rental Install Kit">
@@ -729,15 +718,15 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
               <h3>DELLA Rental Install Kit</h3>
               <span class="side-card-price">$100 / 7 days</span>
             </div>
-            <p class="side-card-note">$400 at checkout: $100 rental plus a $300 deposit refunded when the kit comes back. Prepaid return label included; $10 a day after the rental period.</p>
+            <p class="side-card-note">$300 deposit, refunded on return. Prepaid return label included.</p>
             <ul class="side-card-list">
-              <li>4.5 or 6 CFM vacuum pump and pump oil</li>
-              <li>Micron vacuum gauge and 6 ft vacuum hose</li>
-              <li>Appion 5/16″ and 1/4″ valve core tools</li>
-              <li>5 to 60 Nm torque wrench</li>
+              <li>Vacuum pump</li>
+              <li>Micron gauge and hose</li>
+              <li>Valve core tools</li>
+              <li>Torque wrench</li>
             </ul>
             <a class="btn btn-navy" href="https://dellahome.com/products/della-diy-install-kit-rental-for-air-conditioners-hvac" data-track-rental="install">View Rental Kit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <p class="side-card-alt">15-day option: $150 plus the $300 deposit</p>
+            <p class="side-card-alt">15 days: $150</p>
           </div>
         </aside>
       </div>
@@ -755,21 +744,19 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
         <div class="cmp-scroll">
           <table class="cmp cmp--warranty">
             <thead>
-              <tr><th>Period</th><th class="is-pick">DELLA, registered within 100 days</th><th>MRCOOL DIY 5th Gen</th></tr>
+              <tr><th>Period</th><th class="is-pick">DELLA</th><th>MRCOOL DIY 5th Gen</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Year 1</th><td data-label="DELLA">1-year limited warranty</td><td data-label="MRCOOL DIY">Parts and compressor</td></tr>
-              <tr><th scope="row">Years 2 to 5</th><td data-label="DELLA">Replacement parts, including the compressor; you pay shipping</td><td data-label="MRCOOL DIY">Parts and compressor</td></tr>
-              <tr><th scope="row">Years 6 to 7</th><td data-label="DELLA">Same as years 2 to 5</td><td data-label="MRCOOL DIY">Compressor only</td></tr>
-              <tr><th scope="row">Year 8 on</th><td data-label="DELLA">Same, for as long as you own it at the registered address</td><td data-label="MRCOOL DIY">Extended limited lifetime warranty only while enrolled in the paid MRCOOL Care Kit Program</td></tr>
+              <tr><th scope="row">Year 1</th><td data-label="DELLA">Limited warranty</td><td data-label="MRCOOL DIY">Parts and compressor</td></tr>
+              <tr><th scope="row">Years 2 to 7</th><td data-label="DELLA">Parts and compressor</td><td data-label="MRCOOL DIY">Parts to year 5, compressor to year 7</td></tr>
+              <tr><th scope="row">Year 8 on</th><td data-label="DELLA">Parts and compressor</td><td data-label="MRCOOL DIY">Only with paid MRCOOL Care</td></tr>
               <tr><th scope="row">Labor</th><td data-label="DELLA">Not covered</td><td data-label="MRCOOL DIY">Not covered</td></tr>
-              <tr><th scope="row">What it takes</th><td data-label="DELLA">Original purchaser, registered address. DIY installs: rental kit plus a link to your install video. Licensed installs: technician install</td><td data-label="MRCOOL DIY">Standard warranty: no registration. Lifetime: registered original owner, original address, MRCOOL Care enrollment</td></tr>
-              <tr><th scope="row">If you don’t register</th><td data-label="DELLA">Only the 1-year limited warranty applies</td><td data-label="MRCOOL DIY">The 5-year parts, 7-year compressor warranty still applies</td></tr>
+              <tr><th scope="row">Registration</th><td data-label="DELLA">Required within 100 days for coverage after year 1</td><td data-label="MRCOOL DIY">Not required</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-      <p class="src-line">From the <a href="https://dellahome.com/pages/warranty-policy">DELLA warranty policy</a> and the <a href="https://www.mrcool.com/warranty-information/diy-5th-generation-warranty" target="_blank" rel="noopener">MRCOOL DIY 5th Generation warranty</a>, checked Dec 19, 2026. MRCOOL doesn’t publish the MRCOOL Care fee on its warranty page.</p>
+      <p class="src-line">Sources: <a href="https://dellahome.com/pages/warranty-policy">DELLA warranty policy</a>, <a href="https://www.mrcool.com/warranty-information/diy-5th-generation-warranty" target="_blank" rel="noopener">MRCOOL DIY 5th Gen warranty</a>.</p>
     </div>
   </section>
 
@@ -778,7 +765,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     <div class="container">
       <div class="sec-bar">
         <h2 class="h2" id="systems-title">Find a Comparable DELLA System</h2>
-        <p class="sec-lead">The DELLA model that lines up with each MRCOOL DIY system, plus lower-cost 115V options and larger sizes.</p>
+        <p class="sec-lead">A match for each MRCOOL DIY system, plus lower-cost and larger options.</p>
       </div>
 
       <div class="explorer-layout">
@@ -1055,7 +1042,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
         </div>
         <div class="cta-copy">
           <h2 class="h2" id="final-title">Shop DELLA Mini Splits</h2>
-          <p id="final-copy">Order the Optima CloudAir 12K with the line length that fits your wall, or browse every single-zone system.</p>
+          <p id="final-copy">Order the Optima CloudAir 12K, or browse every single-zone system.</p>
           <div class="cta-actions">
             <a class="btn btn-white" id="final-primary" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft?variant=51670293283104" data-track-pdp="cta">View Optima CloudAir 12K <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-ghost-white" id="final-secondary" href="https://dellahome.com/collections/mini-split-single-zone">Shop Single-Zone Systems</a>
@@ -1272,32 +1259,25 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     // cost rows
     set('f-d-sys', `${usd(kit.price)}<span class="cost-sub">${d.name}${multi ? ', without line sets' : `, ${kit.ft} ft kit`}</span>`);
     set('f-m-sys', `${usd(mTotal)}<span class="cost-sub">${m.mrcool.name}${multi ? ', without line sets' : ', 25 ft line'}</span>`);
-    set('f-d-tools', diy ? `${usd(RENTAL.fee).replace('.00', '')} rental kit<span class="cost-sub">Plus a ${usd(RENTAL.deposit).replace('.00', '')} deposit, refunded on return</span>` : 'Installer brings them');
+    set('f-d-tools', diy ? `$${RENTAL.fee} rental kit<span class="cost-sub">+ $${RENTAL.deposit} refundable deposit</span>` : 'Installer brings them');
     set('f-m-tools', diy ? 'Not needed' : 'Installer brings them');
 
-    let dFit, mFit, extraNote = '';
+    let dFit, mFit;
     if (multi) {
       set('f-fit-label', 'Line sets');
-      dFit = 'Standard copper, ordered per room';
-      mFit = 'One pre-charged line per indoor head';
+      dFit = 'Ordered per room';
+      mFit = 'One pre-charged line per room';
     } else {
       set('f-fit-label', `Line for a ${state.run} ft run`);
-      const longest = d.kits[d.kits.length - 1].ft;
       if (state.run > kit.ft) {
-        dFit = d.fixed ? `${kit.ft} ft kit plus a longer DELLA line set` : `${longest} ft kit is the longest`;
-        extraNote += d.fixed
-          ? ` This model ships with a ${kit.ft} ft kit, so add a longer <a href="${PDP}della-mini-split-line-set">DELLA line set</a> (sold separately, not in the total) and confirm the size with DELLA support.`
-          : ` For runs over ${longest} ft, <a href="https://dellahome.com/pages/contact-us" data-track-contact="match-long">ask a DELLA specialist</a>.`;
+        dFit = d.fixed
+          ? `${kit.ft} ft kit + a longer <a href="${PDP}della-mini-split-line-set">line set</a>, sold separately`
+          : `${kit.ft} ft kit; <a href="https://dellahome.com/pages/contact-us" data-track-contact="match-long">ask DELLA</a> about longer runs`;
       } else {
         dFit = `${kit.ft} ft kit, ${spare(kit.ft - state.run)}`;
       }
-      if (state.run > m.mrcool.line) {
-        mFit = '25 ft line plus a longer Quick Connect® line';
-        extraNote += ' MRCOOL’s 25 ft line is too short for this run; a longer Quick Connect® line is sold separately and isn’t in the total.';
-      } else {
-        const x = m.mrcool.line - state.run;
-        mFit = x <= 0.4 ? '25 ft line, exact fit' : `25 ft line, ${x} ft extra to coil near the condenser`;
-      }
+      const x = m.mrcool.line - state.run;
+      mFit = x < 0 ? '25 ft line + a longer line, sold separately' : x <= 0.4 ? '25 ft line, exact fit' : `25 ft line, coil the extra ${x} ft`;
     }
     set('f-d-fit', dFit);
     set('f-m-fit', mFit);
@@ -1305,24 +1285,20 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     set('f-m-total', usd(mTotal));
     set('fit-diff', diff >= 0 ? `<strong>${usd(diff)}</strong> <span>less with DELLA</span>` : `<strong>${usd(-diff)}</strong> <span>more with DELLA</span>`);
 
-    let verdict;
-    if (diy && multi) verdict = 'Both bundles leave out line sets. DELLA uses standard copper you order per room and evacuate with the rental kit; MRCOOL uses one pre-charged line per indoor head. <a href="#install">See every step</a>.';
-    else if (diy) verdict = 'DELLA costs less and you pick the line length. In exchange, you tighten the flare nuts to torque and pull a vacuum with the rental kit before opening the valves. <a href="#install">See every step</a>.';
-    else verdict = 'An installer brings a vacuum pump either way, so MRCOOL’s pre-charged line saves you little. The difference above is equipment cost before labor. <a href="https://dellahome.com/pages/find-a-installer">Find a DELLA partner installer</a>.';
-    if (!diy && d.bare) verdict += ` Installer supplying the copper? The no-line-set version is <a href="${url(d.handle, d.bare.id)}" data-track-pdp="match-bare">${usd(d.bare.price)}</a>.`;
-    set('fit-verdict', verdict + extraNote);
+    let verdict = diy
+      ? 'The trade-off is one extra step: a vacuum with the rental kit. <a href="#install">See what changes</a>'
+      : 'Your installer brings a vacuum pump either way, so the pre-charged line saves you little.';
+    if (!diy && d.bare) verdict += ` Installer supplying the copper? <a href="${url(d.handle, d.bare.id)}" data-track-pdp="match-bare">Order it without a line set</a> for ${usd(d.bare.price)}.`;
+    set('fit-verdict', verdict);
 
     // specs panel follows the match
     $$('.cmp-panel').forEach(p => { p.hidden = p.dataset.panel !== key; });
 
     // final CTA + buy bar
-    const ctaName = `View ${d.name}`;
     const fp = $('#final-primary');
     fp.href = pdp;
-    fp.innerHTML = `${ctaName} <svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
-    $('#final-copy').textContent = multi
-      ? `Order the ${d.name} and choose a line set for each room, or browse every multi-zone bundle.`
-      : `Order the ${d.name} with the ${kit.ft} ft kit for your run, or browse every ${key === 'cold' ? 'cold-climate' : 'single-zone'} system.`;
+    fp.innerHTML = `View ${d.name} <svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
+    $('#final-copy').textContent = `Order the ${d.name}, or browse every ${multi ? 'multi-zone bundle' : key === 'cold' ? 'cold-climate system' : 'single-zone system'}.`;
     const fs = $('#final-secondary');
     fs.textContent = m.collection[0]; fs.href = m.collection[1];
     $('#bar-name').textContent = multi ? d.name : `${d.name}, ${kit.ft} ft`;
@@ -1332,12 +1308,6 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     // explorer: highlight the matched card; follow the match until the shopper filters
     $$('#systems-grid .p-card').forEach(c => c.classList.toggle('is-match', !other && c.dataset.match === key));
     if (followMatch && !filtersTouched && typeof applyFilters === 'function') { activeGroup = other ? 'all' : m.group; activeCap = 'all'; applyFilters(false); }
-
-    // hero sentence (like-for-like 25 ft lines)
-    const like = DATA.diy12;
-    const k25 = like.della.kits.find(k => k.ft === 25);
-    const heroDiff = $('[data-hero-diff]');
-    if (heroDiff && k25) heroDiff.textContent = usd(like.mrcool.price - (k25.price + RENTAL.fee));
   };
 
   const markStart = (how) => { followMatch = true; if (!started) { started = true; track('dvm_tool_start', { via: how }); } };

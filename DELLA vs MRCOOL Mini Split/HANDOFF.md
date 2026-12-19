@@ -7,13 +7,16 @@ The buyer's task: "I'm looking at a MRCOOL DIY system. Is the matching DELLA sys
 
 | Section | Purpose |
 |---|---|
-| Hero | H1 plus one sentence with the answer (DELLA 12K, 25 ft kit + $100 rental vs MRCOOL DIY 12K, 25 ft line). No buttons. The dollar figure is recomputed from live prices. |
+| Hero | H1 plus one sentence on the real difference (pre-charged line vs one vacuum step and a line length that fits). No price, no buttons. |
 | `#match` Find Your DELLA Match | Decision tool. Inputs: MRCOOL model (select), line run 5 to 60 ft (range), who installs (radio). Output: the DELLA system and exact kit variant, cost table, difference, verdict and a PDP link with `?variant=`. "Another MRCOOL model" shows a contact block. |
 | `#specs` Side-by-Side Specs | One table that follows the select (all 3 tables visible without JS). Includes the rows where MRCOOL wins (SEER2, 18 dBA, 5/7-year coverage out of the box). |
-| `#install` What the Vacuum Step Involves | 6-step table, DELLA with the rental kit vs MRCOOL DIY, plus the rental kit card. |
+| `#install` What Changes When You Install DELLA | 4 rows that differ (line length, connect, vacuum, register), plus the rental kit card. |
 | `#warranty` Warranty, Year by Year | The only place warranty is explained in full. Other places link here. |
 | `#systems` Find a Comparable DELLA System | Locked Whole House explorer, 9 SKUs. Cards restyled to the Senville card design. New cut-out product photos with no background (`assets/product-*.webp`). The matched card gets a navy outline. The filter follows the match once the shopper uses the tool, until they touch a filter. |
 | Trust bar, FAQ (7), Final CTA | Locked layouts. FAQ text matches the FAQPage JSON-LD word for word. Final CTA and the mobile buy bar link to the matched variant. |
+
+## Copy rule (user 2026-12-19)
+Keep copy short and not defensive. The tool does the job; text only says what differs. Caveats go into the table cell they belong to, not into extra paragraphs. No price in the hero.
 
 ## Matching rules (all in the `DATA` object in the script)
 - 12K 115V: Optima CloudAir 12K. The kit is the shortest of 10/16/25/33/50 ft that is at least the run. Above 50 ft, the tool points to a specialist.
