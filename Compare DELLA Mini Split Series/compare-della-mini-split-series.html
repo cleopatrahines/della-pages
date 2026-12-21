@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare DELLA Mini Split Series: Motto, Vario, Serena, Optima &amp; Optima Pro | DELLA</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1952'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3ED%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Compare all eight DELLA mini split series at the same size: Econo, Motto, Umbra, Vita, Vario, Serena CloudAir, Optima CloudAir and Optima Pro. Price with line set, heating limit, HSPF2, SEER2 and circuit.">
+  <meta name="description" content="Compare all eight DELLA mini split series at the same size: Econo, Motto, Umbra, Vita, Vario, Serena CloudAir, Optima CloudAir and Optima Pro. Price with line set, heating limit, indoor noise (dBA), HSPF2, SEER2 and circuit.">
   <meta property="og:title" content="Compare DELLA Mini Split Series | DELLA">
   <meta property="og:description" content="Compare Motto, Vario, Serena CloudAir, Optima CloudAir, Optima Pro, Umbra, Vita, and Econo side by side by airflow, heating range, efficiency, and system type.">
   <meta property="og:type" content="website">
@@ -141,11 +141,11 @@ body{margin:0;background:#fffefb}
 .dcs-page .tab-btn:hover{color:var(--navy-900)}
 .dcs-page .tab-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white)}
 .dcs-page .lad-card{background:var(--white);border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--line),var(--shadow-soft);overflow:hidden}
-.dcs-page .lad-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
-.dcs-page .lad-table thead th{text-align:left;padding:16px 18px;background:var(--navy-800);color:var(--white);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.dcs-page .lad-table td,.dcs-page .lad-table tbody th{padding:16px 18px;border-bottom:1px solid #efede7;vertical-align:middle;text-align:left;color:var(--navy-900);font-weight:400;transition:background var(--t-mid) var(--ease)}
+.dcs-page .lad-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+.dcs-page .lad-table thead th{text-align:left;padding:16px 14px;background:var(--navy-800);color:var(--white);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.dcs-page .lad-table td,.dcs-page .lad-table tbody th{padding:16px 14px;border-bottom:1px solid #efede7;vertical-align:middle;text-align:left;color:var(--navy-900);font-weight:400;transition:background var(--t-mid) var(--ease)}
 .dcs-page .lad-table tbody tr:last-child > *{border-bottom:0}
-.dcs-page .lad-table tbody th{display:flex;align-items:center;gap:16px;min-width:240px}
+.dcs-page .lad-table tbody th{display:flex;align-items:center;gap:14px;min-width:224px}
 .dcs-page .lad-table tbody th img{width:64px;height:64px;flex:none;border-radius:10px;background:#eeede8;object-fit:contain}
 .dcs-page .lad-name{display:block;font:500 20px/1.2 var(--serif)}
 .dcs-page .lad-model{display:block;font-size:13.5px;color:var(--ink-400);margin-top:2px}
@@ -185,7 +185,7 @@ body{margin:0;background:#fffefb}
 .dcs-page .mx-btn[aria-pressed="true"]{background:var(--navy-800);color:var(--white)}
 .dcs-page .matrix-card{background:var(--white);border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--line);overflow:hidden}
 .dcs-page .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.dcs-page .matrix-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;min-width:940px}
+.dcs-page .matrix-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;min-width:1040px}
 .dcs-page .matrix-table thead th{text-align:left;padding:16px 18px;background:var(--navy-800);color:var(--white);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 .dcs-page .matrix-table tr.mx-group td{padding:10px 18px;background:var(--sand-100);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-600)}
 .dcs-page .matrix-table tr.mx-row td{padding:16px 18px;border-bottom:1px solid #efede7;color:var(--ink-700);vertical-align:top;background:var(--white)}
@@ -245,6 +245,10 @@ body{margin:0;background:#fffefb}
 .dcs-page .cta-actions{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Responsive */
+@media(max-width:1180px){
+  .dcs-page .lad-table thead th,.dcs-page .lad-table td,.dcs-page .lad-table tbody th{padding:14px 10px}
+  .dcs-page .lad-table tbody th{min-width:196px;gap:10px}
+}
 @media(max-width:1100px){
   .dcs-page{--gap:88px}
   .dcs-page .hero::after{background:linear-gradient(90deg,rgba(255,252,246,.95) 0%,rgba(255,252,246,.86) 52%,rgba(255,252,246,.38) 74%,rgba(255,252,246,0) 88%)}
@@ -275,7 +279,7 @@ body{margin:0;background:#fffefb}
   .dcs-page .lad-row td:nth-of-type(1){grid-column:3;text-align:right;align-self:center}
   .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go){margin-top:12px;font-size:15.5px}
   .dcs-page .lad-row td:nth-of-type(n+2):not(.lad-go)::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-400);margin-bottom:2px}
-  .dcs-page .lad-go{grid-column:3;align-self:end;margin-top:12px}
+  .dcs-page .lad-go{grid-column:1/-1;text-align:right!important;margin-top:14px;padding-top:10px!important;border-top:1px solid rgba(14,25,82,.08)!important}
 }
 @media(max-width:860px){
   .dcs-page{--gap:80px}
@@ -357,7 +361,7 @@ body{margin:0;background:#fffefb}
     <div class="container">
       <div class="hero-copy">
         <h1 id="dcs-hero-title">Compare DELLA<br>Mini Split Series</h1>
-        <p class="hero-sub">Eight wall-mounted series. They differ in how cold they heat, how the air feels, and the circuit they need.</p>
+        <p class="hero-sub">Eight wall-mounted series. They differ in how cold they heat, indoor noise, airflow, and the circuit they need.</p>
       </div>
     </div>
   </section>
@@ -424,7 +428,7 @@ body{margin:0;background:#fffefb}
             <img id="fit-img" src="assets/compare/vita-12k.webp" alt="DELLA Vita 12K mini split system" width="600" height="600">
             <div>
               <h3 id="fit-name">DELLA Vita 12K</h3>
-              <p class="fit-kit" id="fit-kit">115V · heats down to −4°F · HSPF2 10 · 20 SEER2</p>
+              <p class="fit-kit" id="fit-kit">115V · heats down to −4°F · 28 dBA · HSPF2 10 · 20 SEER2</p>
             </div>
             <div class="fit-buy">
               <span class="fit-price" id="fit-price">$769.96</span>
@@ -469,6 +473,7 @@ body{margin:0;background:#fffefb}
               <th scope="col">Series</th>
               <th scope="col">Price with 16 ft line set</th>
               <th scope="col">Heats down to</th>
+              <th scope="col">Quiet mode</th>
               <th scope="col">HSPF2</th>
               <th scope="col">SEER2</th>
               <th scope="col">Circuit</th>
@@ -477,80 +482,88 @@ body{margin:0;background:#fffefb}
             </tr>
           </thead>
             <tbody data-size="12k" data-heads="0">
-              <tr class="lad-row" data-series="econo" data-name="Econo 11.5K" data-img="assets/compare/econo-12k.webp" data-minf="5" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft|50314772644128|679.96|17" data-v230="">
+              <tr class="lad-row" data-series="econo" data-name="Econo 11.5K" data-img="assets/compare/econo-12k.webp" data-minf="5" data-db="29" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft|50314772644128|679.96|17" data-v230="">
                 <th scope="row"><img src="assets/compare/econo-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Econo</span><span class="lad-model">Econo 11.5K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$679.96</span></td>
                 <td data-label="Heats down to">5°F</td>
+                <td data-label="Quiet mode">29 dBA</td>
                 <td data-label="HSPF2">9.5</td>
                 <td data-label="SEER2">17</td>
                 <td data-label="Circuit">115V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/econo-series-11500-btu-seer2-17-mini-split-heat-pump-ac-up-to-400-sq-ft?variant=50314772644128" data-track-pdp="ladder" aria-label="View Econo 11.5K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="vita" data-name="Vita 12K" data-img="assets/compare/vita-12k.webp" data-minf="-4" data-hspf="10" data-cloud="0" data-black="0" data-opt="0" data-v115="della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51676421456160|769.96|20" data-v230="della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51676341731616|749.96|20">
+              <tr class="lad-row" data-series="vita" data-name="Vita 12K" data-img="assets/compare/vita-12k.webp" data-minf="-4" data-db="28" data-hspf="10" data-cloud="0" data-black="0" data-opt="0" data-v115="della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51676421456160|769.96|20" data-v230="della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51676341731616|749.96|20">
                 <th scope="row"><img src="assets/compare/vita-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Vita</span><span class="lad-model">Vita 12K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$749.96</span><span class="cost-sub">230V · 115V $769.96</span></td>
                 <td data-label="Heats down to">−4°F</td>
+                <td data-label="Quiet mode">28 dBA</td>
                 <td data-label="HSPF2">10</td>
                 <td data-label="SEER2">20</td>
                 <td data-label="Circuit">115V or 230V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-vita-series-12000-btu-20-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=51676341731616" data-track-pdp="ladder" aria-label="View Vita 12K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="motto" data-name="Motto 12K" data-img="assets/compare/motto-12k.webp" data-minf="5" data-hspf="8.5" data-cloud="0" data-black="0" data-opt="0" data-v115="della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft|50630684344608|769.96|20" data-v230="">
+              <tr class="lad-row" data-series="motto" data-name="Motto 12K" data-img="assets/compare/motto-12k.webp" data-minf="5" data-db="27" data-hspf="8.5" data-cloud="0" data-black="0" data-opt="0" data-v115="della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft|50630684344608|769.96|20" data-v230="">
                 <th scope="row"><img src="assets/compare/motto-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Motto</span><span class="lad-model">Motto 12K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$769.96</span></td>
                 <td data-label="Heats down to">5°F</td>
+                <td data-label="Quiet mode">27 dBA</td>
                 <td data-label="HSPF2">8.5</td>
                 <td data-label="SEER2">20</td>
                 <td data-label="Circuit">115V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-motto-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft?variant=50630684344608" data-track-pdp="ladder" aria-label="View Motto 12K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="vario" data-name="Vario 12K" data-img="assets/compare/vario-12k.webp" data-minf="-4" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="vario-series-12000-btu-seer2-21-mini-split-heat-pump-ac-up-to-550-sq-ft|50314624532768|799.96|20" data-v230="vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft|50314672013600|779.96|20">
+              <tr class="lad-row" data-series="vario" data-name="Vario 12K" data-img="assets/compare/vario-12k.webp" data-minf="-4" data-db="28" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="vario-series-12000-btu-seer2-21-mini-split-heat-pump-ac-up-to-550-sq-ft|50314624532768|799.96|20" data-v230="vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft|50314672013600|779.96|20">
                 <th scope="row"><img src="assets/compare/vario-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario 12K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$779.96</span><span class="cost-sub">230V · 115V $799.96</span></td>
                 <td data-label="Heats down to">−4°F</td>
+                <td data-label="Quiet mode">28 dBA</td>
                 <td data-label="HSPF2">9.5</td>
                 <td data-label="SEER2">20</td>
                 <td data-label="Circuit">115V or 230V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-12000-btu-seer2-23-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=50314672013600" data-track-pdp="ladder" aria-label="View Vario 12K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="serena" data-name="Serena CloudAir 12K" data-img="assets/compare/serena-12k.webp" data-minf="5" data-hspf="9.5" data-cloud="1" data-black="0" data-opt="0" data-v115="della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51408023388448|799.96|22" data-v230="della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51408025616672|779.96|22">
+              <tr class="lad-row" data-series="serena" data-name="Serena CloudAir 12K" data-img="assets/compare/serena-12k.webp" data-minf="5" data-db="22" data-db115="23" data-hspf="9.5" data-cloud="1" data-black="0" data-opt="0" data-v115="della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51408023388448|799.96|22" data-v230="della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft|51408025616672|779.96|22">
                 <th scope="row"><img src="assets/compare/serena-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Serena CloudAir</span><span class="lad-model">Serena CloudAir 12K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$779.96</span><span class="cost-sub">230V · 115V $799.96</span></td>
                 <td data-label="Heats down to">5°F</td>
+                <td data-label="Quiet mode">22 dBA<span class="cost-sub">23 dBA on 115V</span></td>
                 <td data-label="HSPF2">9.5</td>
                 <td data-label="SEER2">22</td>
                 <td data-label="Circuit">115V or 230V</td>
                 <td data-label="Airflow">CloudAir</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-serena-cloud-air-series-12000-btu-22-seer2-mini-split-heat-pump-ac-up-to-550-sq-ft?variant=51408025616672" data-track-pdp="ladder" aria-label="View Serena CloudAir 12K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="umbra" data-name="Umbra 12K" data-img="assets/compare/umbra-12k.webp" data-minf="5" data-hspf="8.5" data-cloud="0" data-black="1" data-opt="0" data-v115="della-umbra-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft|51459396632864|859.96|20" data-v230="">
+              <tr class="lad-row" data-series="umbra" data-name="Umbra 12K" data-img="assets/compare/umbra-12k.webp" data-minf="5" data-db="27" data-hspf="8.5" data-cloud="0" data-black="1" data-opt="0" data-v115="della-umbra-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft|51459396632864|859.96|20" data-v230="">
                 <th scope="row"><img src="assets/compare/umbra-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Umbra</span><span class="lad-model">Umbra 12K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$859.96</span></td>
                 <td data-label="Heats down to">5°F</td>
+                <td data-label="Quiet mode">27 dBA</td>
                 <td data-label="HSPF2">8.5</td>
                 <td data-label="SEER2">20</td>
                 <td data-label="Circuit">115V</td>
                 <td data-label="Airflow">Standard, black unit</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-umbra-series-12000-btu-20-seer2-mini-split-heat-pump-ac-115v-up-to-550-sq-ft?variant=51459396632864" data-track-pdp="ladder" aria-label="View Umbra 12K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir 12K" data-img="assets/compare/optima-12k.webp" data-minf="-13" data-hspf="10" data-cloud="1" data-black="0" data-opt="70" data-v115="della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft|51670293283104|969.96|23" data-v230="della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft|51670381822240|949.96|24">
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir 12K" data-img="assets/compare/optima-12k.webp" data-minf="-13" data-db="30" data-hspf="10" data-cloud="1" data-black="0" data-opt="70" data-v115="della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft|51670293283104|969.96|23" data-v230="della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft|51670381822240|949.96|24">
                 <th scope="row"><img src="assets/compare/optima-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir 12K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$949.96</span><span class="cost-sub">Incl. +$70 line set option</span><span class="cost-sub">230V · 115V $969.96</span></td>
                 <td data-label="Heats down to">−13°F</td>
+                <td data-label="Quiet mode">30 dBA</td>
                 <td data-label="HSPF2">10</td>
                 <td data-label="SEER2">24<span class="cost-sub">23 on 115V</span></td>
                 <td data-label="Circuit">115V or 230V</td>
                 <td data-label="Airflow">CloudAir</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-24-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft?variant=51670381822240" data-track-pdp="ladder" aria-label="View Optima CloudAir 12K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro 12K" data-img="assets/compare/optima-pro-12k.webp" data-minf="-22" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft|51672628658464|1249.96|25">
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro 12K" data-img="assets/compare/optima-pro-12k.webp" data-minf="-22" data-db="30" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft|51672628658464|1249.96|25">
                 <th scope="row"><img src="assets/compare/optima-pro-12k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro 12K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$1,249.96</span></td>
                 <td data-label="Heats down to">−22°F</td>
+                <td data-label="Quiet mode">30 dBA</td>
                 <td data-label="HSPF2">10.5</td>
                 <td data-label="SEER2">25</td>
                 <td data-label="Circuit">208-230V</td>
@@ -559,60 +572,66 @@ body{margin:0;background:#fffefb}
               </tr>
             </tbody>
             <tbody data-size="18k" data-heads="0" hidden>
-              <tr class="lad-row" data-series="motto" data-name="Motto 18K" data-img="assets/compare/motto-18k.webp" data-minf="5" data-hspf="9" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="della-motto-series-18000-btu-19-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft|50630733889824|979.96|19">
+              <tr class="lad-row" data-series="motto" data-name="Motto 18K" data-img="assets/compare/motto-18k.webp" data-minf="5" data-db="29" data-hspf="9" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="della-motto-series-18000-btu-19-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft|50630733889824|979.96|19">
                 <th scope="row"><img src="assets/compare/motto-18k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Motto</span><span class="lad-model">Motto 18K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$979.96</span></td>
                 <td data-label="Heats down to">5°F</td>
+                <td data-label="Quiet mode">29 dBA</td>
                 <td data-label="HSPF2">9</td>
                 <td data-label="SEER2">19</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-motto-series-18000-btu-19-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft?variant=50630733889824" data-track-pdp="ladder" aria-label="View Motto 18K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="vario" data-name="Vario 18K" data-img="assets/compare/vario-18k.webp" data-minf="-4" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-18000-btu-seer2-21-mini-split-heat-pump-ac-up-to-1000-sq-ft|50314713563424|1049.96|21">
+              <tr class="lad-row" data-series="vario" data-name="Vario 18K" data-img="assets/compare/vario-18k.webp" data-minf="-4" data-db="32" data-hspf="9.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-18000-btu-seer2-21-mini-split-heat-pump-ac-up-to-1000-sq-ft|50314713563424|1049.96|21">
                 <th scope="row"><img src="assets/compare/vario-18k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario 18K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$1,049.96</span></td>
                 <td data-label="Heats down to">−4°F</td>
+                <td data-label="Quiet mode">32 dBA</td>
                 <td data-label="HSPF2">9.5</td>
                 <td data-label="SEER2">21</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-18000-btu-seer2-21-mini-split-heat-pump-ac-up-to-1000-sq-ft?variant=50314713563424" data-track-pdp="ladder" aria-label="View Vario 18K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="serena" data-name="Serena CloudAir 18K" data-img="assets/compare/serena-18k.webp" data-minf="5" data-hspf="9.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-serena-cloud-air-series-18000-btu-22-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft|51408485515552|1049.96|22">
+              <tr class="lad-row" data-series="serena" data-name="Serena CloudAir 18K" data-img="assets/compare/serena-18k.webp" data-minf="5" data-db="22" data-hspf="9.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-serena-cloud-air-series-18000-btu-22-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft|51408485515552|1049.96|22">
                 <th scope="row"><img src="assets/compare/serena-18k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Serena CloudAir</span><span class="lad-model">Serena CloudAir 18K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$1,049.96</span></td>
                 <td data-label="Heats down to">5°F</td>
+                <td data-label="Quiet mode">22 dBA</td>
                 <td data-label="HSPF2">9.5</td>
                 <td data-label="SEER2">22</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">CloudAir</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-serena-cloud-air-series-18000-btu-22-seer2-mini-split-heat-pump-ac-up-to-1000-sq-ft?variant=51408485515552" data-track-pdp="ladder" aria-label="View Serena CloudAir 18K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="umbra" data-name="Umbra 18K" data-img="assets/compare/umbra-18k.webp" data-minf="5" data-hspf="9" data-cloud="0" data-black="1" data-opt="0" data-v115="" data-v230="della-umbra-series-18000-btu-19-seer2-mini-split-heat-pump-ac-230v-up-to-1000-sq-ft|51459484451104|1069.96|19">
+              <tr class="lad-row" data-series="umbra" data-name="Umbra 18K" data-img="assets/compare/umbra-18k.webp" data-minf="5" data-db="29" data-hspf="9" data-cloud="0" data-black="1" data-opt="0" data-v115="" data-v230="della-umbra-series-18000-btu-19-seer2-mini-split-heat-pump-ac-230v-up-to-1000-sq-ft|51459484451104|1069.96|19">
                 <th scope="row"><img src="assets/compare/umbra-18k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Umbra</span><span class="lad-model">Umbra 18K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$1,069.96</span></td>
                 <td data-label="Heats down to">5°F</td>
+                <td data-label="Quiet mode">29 dBA</td>
                 <td data-label="HSPF2">9</td>
                 <td data-label="SEER2">19</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">Standard, black unit</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-umbra-series-18000-btu-19-seer2-mini-split-heat-pump-ac-230v-up-to-1000-sq-ft?variant=51459484451104" data-track-pdp="ladder" aria-label="View Umbra 18K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir 18K" data-img="assets/compare/optima-18k.webp" data-minf="-13" data-hspf="10" data-cloud="1" data-black="0" data-opt="75" data-v115="" data-v230="della-optima-cloudair-series-18000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-1000-sq-ft|51672516264224|1499.96|23">
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir 18K" data-img="assets/compare/optima-18k.webp" data-minf="-13" data-db="34" data-hspf="10" data-cloud="1" data-black="0" data-opt="75" data-v115="" data-v230="della-optima-cloudair-series-18000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-1000-sq-ft|51672516264224|1499.96|23">
                 <th scope="row"><img src="assets/compare/optima-18k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir 18K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$1,499.96</span><span class="cost-sub">Incl. +$75 line set option</span></td>
                 <td data-label="Heats down to">−13°F</td>
+                <td data-label="Quiet mode">34 dBA</td>
                 <td data-label="HSPF2">10</td>
                 <td data-label="SEER2">23</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">CloudAir</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/della-optima-cloudair-series-18000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-1000-sq-ft?variant=51672516264224" data-track-pdp="ladder" aria-label="View Optima CloudAir 18K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro 18K" data-img="assets/compare/optima-pro-18k.webp" data-minf="-22" data-hspf="10" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-18000-btu-23-5-seer2-ultra-hyper-heat-mini-split-ac-up-to-1000-sq-ft|51672721424672|1849.96|23.5">
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro 18K" data-img="assets/compare/optima-pro-18k.webp" data-minf="-22" data-db="34" data-hspf="10" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-18000-btu-23-5-seer2-ultra-hyper-heat-mini-split-ac-up-to-1000-sq-ft|51672721424672|1849.96|23.5">
                 <th scope="row"><img src="assets/compare/optima-pro-18k.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro 18K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$1,849.96</span></td>
                 <td data-label="Heats down to">−22°F</td>
+                <td data-label="Quiet mode">34 dBA</td>
                 <td data-label="HSPF2">10</td>
                 <td data-label="SEER2">23.5</td>
                 <td data-label="Circuit">208-230V</td>
@@ -621,30 +640,33 @@ body{margin:0;background:#fffefb}
               </tr>
             </tbody>
             <tbody data-size="2z" data-heads="2" hidden>
-              <tr class="lad-row" data-series="vario" data-name="Vario Dual-Zone 20K" data-img="assets/compare/vario-2z.webp" data-minf="-13" data-hspf="10.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|50576039313696|1909.96|20">
+              <tr class="lad-row" data-series="vario" data-name="Vario Dual-Zone 20K" data-img="assets/compare/vario-2z.webp" data-minf="-13" data-db="28" data-dblabel="28-29 dBA" data-hspf="10.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|50576039313696|1909.96|20">
                 <th scope="row"><img src="assets/compare/vario-2z.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario Dual-Zone 20K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$2,049.96</span><span class="cost-sub">Kit $1,909.96 + two line sets $140.00</span></td>
                 <td data-label="Heats down to">−13°F</td>
+                <td data-label="Quiet mode">28-29 dBA<span class="cost-sub">12K / 9K heads</span></td>
                 <td data-label="HSPF2">10.5</td>
                 <td data-label="SEER2">20</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft?variant=50576039313696" data-track-pdp="ladder" aria-label="View Vario Dual-Zone 20K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir Dual-Zone 18K" data-img="assets/compare/optima-2z.webp" data-minf="-13" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="optima-series-18000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|50589452206368|2009.96|24">
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir Dual-Zone 18K" data-img="assets/compare/optima-2z.webp" data-minf="-13" data-db="30" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="optima-series-18000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|50589452206368|2009.96|24">
                 <th scope="row"><img src="assets/compare/optima-2z.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir Dual-Zone 18K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$2,149.96</span><span class="cost-sub">Kit $2,009.96 + two line sets $140.00</span></td>
                 <td data-label="Heats down to">−13°F</td>
+                <td data-label="Quiet mode">30 dBA</td>
                 <td data-label="HSPF2">10.5</td>
                 <td data-label="SEER2">24</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">CloudAir</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/optima-series-18000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft?variant=50589452206368" data-track-pdp="ladder" aria-label="View Optima CloudAir Dual-Zone 18K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro Dual-Zone 20K" data-img="assets/compare/optima-pro-2z.webp" data-minf="-22" data-hspf="10" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|51814819463456|2609.96|27">
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro Dual-Zone 20K" data-img="assets/compare/optima-pro-2z.webp" data-minf="-22" data-db="26" data-dblabel="26-30 dBA" data-hspf="10" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-20000-btu-dual-zone-mini-split-ac-9k-12k-up-to-950-sq-ft|51814819463456|2609.96|27">
                 <th scope="row"><img src="assets/compare/optima-pro-2z.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro Dual-Zone 20K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$2,749.96</span><span class="cost-sub">Kit $2,609.96 + two line sets $140.00</span></td>
                 <td data-label="Heats down to">−22°F</td>
+                <td data-label="Quiet mode">26-30 dBA<span class="cost-sub">9K / 12K heads</span></td>
                 <td data-label="HSPF2">10</td>
                 <td data-label="SEER2">27</td>
                 <td data-label="Circuit">208-230V</td>
@@ -653,30 +675,33 @@ body{margin:0;background:#fffefb}
               </tr>
             </tbody>
             <tbody data-size="3z" data-heads="3" hidden>
-              <tr class="lad-row" data-series="vario" data-name="Vario Tri-Zone 28K" data-img="assets/compare/vario-3z.webp" data-minf="-13" data-hspf="10.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-28000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|50576037576992|2589.96|20">
+              <tr class="lad-row" data-series="vario" data-name="Vario Tri-Zone 28K" data-img="assets/compare/vario-3z.webp" data-minf="-13" data-db="28" data-dblabel="28-29 dBA" data-hspf="10.5" data-cloud="0" data-black="0" data-opt="0" data-v115="" data-v230="vario-series-28000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|50576037576992|2589.96|20">
                 <th scope="row"><img src="assets/compare/vario-3z.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Vario</span><span class="lad-model">Vario Tri-Zone 28K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$2,799.96</span><span class="cost-sub">Kit $2,589.96 + three line sets $210.00</span></td>
                 <td data-label="Heats down to">−13°F</td>
+                <td data-label="Quiet mode">28-29 dBA<span class="cost-sub">12K / 9K heads</span></td>
                 <td data-label="HSPF2">10.5</td>
                 <td data-label="SEER2">20</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">Standard</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/vario-series-28000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft?variant=50576037576992" data-track-pdp="ladder" aria-label="View Vario Tri-Zone 28K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir Tri-Zone 27K" data-img="assets/compare/optima-3z.webp" data-minf="-13" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="optima-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|50589451452704|2739.96|24">
+              <tr class="lad-row" data-series="optima" data-name="Optima CloudAir Tri-Zone 27K" data-img="assets/compare/optima-3z.webp" data-minf="-13" data-db="30" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="optima-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|50589451452704|2739.96|24">
                 <th scope="row"><img src="assets/compare/optima-3z.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima CloudAir</span><span class="lad-model">Optima CloudAir Tri-Zone 27K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$2,949.96</span><span class="cost-sub">Kit $2,739.96 + three line sets $210.00</span></td>
                 <td data-label="Heats down to">−13°F</td>
+                <td data-label="Quiet mode">30 dBA</td>
                 <td data-label="HSPF2">10.5</td>
                 <td data-label="SEER2">24</td>
                 <td data-label="Circuit">208-230V</td>
                 <td data-label="Airflow">CloudAir</td>
                 <td class="lad-go"><a class="link-arrow" href="https://dellahome.com/products/optima-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft?variant=50589451452704" data-track-pdp="ladder" aria-label="View Optima CloudAir Tri-Zone 27K">View</a></td>
               </tr>
-              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro Tri-Zone 27K" data-img="assets/compare/optima-pro-3z.webp" data-minf="-22" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|51814819922208|3539.96|26.5">
+              <tr class="lad-row" data-series="optima-pro" data-name="Optima Pro Tri-Zone 27K" data-img="assets/compare/optima-pro-3z.webp" data-minf="-22" data-db="26" data-dblabel="26-30 dBA" data-hspf="10.5" data-cloud="1" data-black="0" data-opt="0" data-v115="" data-v230="della-optima-pro-cloudair-series-27000-btu-tri-zone-mini-split-ac-9k-9k-12k-up-to-1350-sq-ft|51814819922208|3539.96|26.5">
                 <th scope="row"><img src="assets/compare/optima-pro-3z.webp" alt="" width="64" height="64" loading="lazy"><span><span class="lad-name">Optima Pro</span><span class="lad-model">Optima Pro Tri-Zone 27K</span></span></th>
                 <td data-label="Price with 16 ft line set"><span class="lad-price">$3,749.96</span><span class="cost-sub">Kit $3,539.96 + three line sets $210.00</span></td>
                 <td data-label="Heats down to">−22°F</td>
+                <td data-label="Quiet mode">26-30 dBA<span class="cost-sub">9K / 12K heads</span></td>
                 <td data-label="HSPF2">10.5</td>
                 <td data-label="SEER2">26.5</td>
                 <td data-label="Circuit">208-230V</td>
@@ -685,7 +710,7 @@ body{margin:0;background:#fffefb}
               </tr>
             </tbody>
         </table>
-        <p class="lad-foot">Lowest price first. HSPF2 is the Region IV rating on each product page.</p>
+        <p class="lad-foot">Lowest price first. Quiet mode is the lowest indoor fan rating (dBA). HSPF2 is the Region IV rating on each product page.</p>
       </div>
       <div class="col-directory">
         <h3 class="col-dir-label">Shop each series</h3>
@@ -718,7 +743,7 @@ body{margin:0;background:#fffefb}
           </div>
           <div class="story-body">
             <h3 class="h3">A softer breeze where you sleep</h3>
-            <p class="story-copy">Serena CloudAir, Optima CloudAir and Optima Pro spread air through a micro-perforated louver instead of blowing it at the bed. The other five throw air farther, which suits living rooms and garages.</p>
+            <p class="story-copy">Serena CloudAir, Optima CloudAir and Optima Pro spread air through a micro-perforated louver instead of blowing it at the bed. If quiet sleep matters most, Serena runs down to 22-23 dBA in quiet mode, compared with 27-30 dBA on other 12K series and 32-34 dBA on Vario, Optima and Optima Pro at 18K.</p>
             <button type="button" class="link-arrow" data-set="want=cloud"><span>Show CloudAir picks</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
         </article>
@@ -798,18 +823,20 @@ body{margin:0;background:#fffefb}
                 <th scope="col">System Type</th>
                 <th scope="col">Best For</th>
                 <th scope="col">CloudAir / 115V</th>
+                <th scope="col">Quiet Mode</th>
                 <th scope="col">SEER2</th>
                 <th scope="col">Climate Range</th>
                 <th scope="col">Refrigerant</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="mx-group" data-mx-group="wall"><td colspan="7">Wall-Mounted Series (8)</td></tr>
+              <tr class="mx-group" data-mx-group="wall"><td colspan="8">Wall-Mounted Series (8)</td></tr>
               <tr class="mx-row" data-mx-cat="wall">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/if-series">Econo</a></td>
                 <td>Single-Zone</td>
                 <td>Lowest-cost single room</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
+                <td class="mx-num">29-39 dBA</td>
                 <td class="mx-num">17</td>
                 <td class="mx-num">5°F to 122°F</td>
                 <td>R-32</td>
@@ -819,6 +846,7 @@ body{margin:0;background:#fffefb}
                 <td>Single-Zone</td>
                 <td>Bedrooms, offices, additions</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
+                <td class="mx-num">25-30 dBA</td>
                 <td class="mx-num">19-20.5</td>
                 <td class="mx-num">5°F to 118°F</td>
                 <td>R-32</td>
@@ -828,6 +856,7 @@ body{margin:0;background:#fffefb}
                 <td>Single-Zone</td>
                 <td>All-black cabinet</td>
                 <td>No CloudAir · 115V &amp; 230V</td>
+                <td class="mx-num">25-30 dBA</td>
                 <td class="mx-num">19-20.5</td>
                 <td class="mx-num">5°F to 118°F</td>
                 <td>R-32</td>
@@ -837,6 +866,7 @@ body{margin:0;background:#fffefb}
                 <td>Single / Multi-Zone</td>
                 <td>Single and multi-room R-32</td>
                 <td>No CloudAir · 115V (1Z)</td>
+                <td class="mx-num">28 dBA<small>12K single-zone</small></td>
                 <td class="mx-num">1Z: 20-21<small>MZ: 22-25</small></td>
                 <td class="mx-num">1Z: −4°F to 127°F<small>MZ: −13°F to 131°F</small></td>
                 <td>R-32</td>
@@ -846,6 +876,7 @@ body{margin:0;background:#fffefb}
                 <td>Single / Multi-Zone</td>
                 <td>Widest range, 9K-36K, 2-6 zones</td>
                 <td>No CloudAir · 115V (select 1Z)</td>
+                <td class="mx-num">28-36 dBA</td>
                 <td class="mx-num">1Z: 19-21<small>MZ: 19-22.5</small></td>
                 <td class="mx-num">1Z: −4°F to 122°F<small>MZ: −13°F to 131°F</small></td>
                 <td>R-454B</td>
@@ -855,6 +886,7 @@ body{margin:0;background:#fffefb}
                 <td>Single / Multi-Zone</td>
                 <td>Bedrooms and offices</td>
                 <td>CloudAir option · 115V (1Z)</td>
+                <td class="mx-num">22-30 dBA<small>22 dBA at 12K/18K</small></td>
                 <td class="mx-num">1Z: 22<small>MZ: 22</small></td>
                 <td class="mx-num">1Z: 5°F to 125°F<small>MZ: −13°F to 125°F</small></td>
                 <td>R-32</td>
@@ -864,6 +896,7 @@ body{margin:0;background:#fffefb}
                 <td>Single / Multi-Zone</td>
                 <td>Cold climates, high efficiency</td>
                 <td>CloudAir option · 115V (select 1Z)</td>
+                <td class="mx-num">30-34 dBA</td>
                 <td class="mx-num">1Z: 23-24<small>MZ: 22-24</small></td>
                 <td class="mx-num">−13°F to 131°F</td>
                 <td>R-454B</td>
@@ -873,16 +906,18 @@ body{margin:0;background:#fffefb}
                 <td>Single / Multi-Zone</td>
                 <td>Sub-zero winters</td>
                 <td>CloudAir standard · 208-230V</td>
+                <td class="mx-num">26-34 dBA</td>
                 <td class="mx-num">1Z: 22.5-25<small>MZ: 24-27</small></td>
                 <td class="mx-num">−22°F to 131°F</td>
                 <td>R-454B</td>
               </tr>
-              <tr class="mx-group" data-mx-group="specialty"><td colspan="7">Other Installation Types (3)</td></tr>
+              <tr class="mx-group" data-mx-group="specialty"><td colspan="8">Other Installation Types (3)</td></tr>
               <tr class="mx-row" data-mx-cat="specialty">
                 <td><a class="mx-series-link" href="https://dellahome.com/collections/ceiling-cassette-mini-split">Ceiling Cassette</a></td>
                 <td>Single / Multi-Zone</td>
                 <td>Drop ceilings, open plans</td>
                 <td>4-way cassette · 208-230V</td>
+                <td class="mx-num">32-37 dBA</td>
                 <td class="mx-num">1Z: 20.5-23<small>MZ: 22-27</small></td>
                 <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F</small></td>
                 <td>R-454B</td>
@@ -892,6 +927,7 @@ body{margin:0;background:#fffefb}
                 <td>Single / Multi-Zone</td>
                 <td>Hidden air handler, discreet vents</td>
                 <td>Ducted vents · 208-230V</td>
+                <td class="mx-num">28-34 dBA</td>
                 <td class="mx-num">1Z: 19-20.3<small>MZ: 18.5-22</small></td>
                 <td class="mx-num">1Z: −13°F to 131°F<small>MZ: −13°F or −22°F</small></td>
                 <td>R-454B</td>
@@ -901,6 +937,7 @@ body{margin:0;background:#fffefb}
                 <td>Single-Zone</td>
                 <td>Sunrooms, glass walls, lofts</td>
                 <td>Wide throw · 208-230V</td>
+                <td class="mx-num">36-40 dBA</td>
                 <td class="mx-num">20-20.5</td>
                 <td class="mx-num">−13°F to 131°F</td>
                 <td>R-454B</td>
@@ -908,7 +945,7 @@ body{margin:0;background:#fffefb}
             </tbody>
           </table>
         </div>
-        <p class="matrix-foot">Ranges cover every capacity and voltage in the series. 1Z single-zone, MZ multi-zone.</p>
+        <p class="matrix-foot">Ranges cover every capacity and voltage in the series. Quiet mode is the lowest indoor fan rating (dBA). 1Z single-zone, MZ multi-zone.</p>
       </div>
     </div>
   </section>
@@ -965,6 +1002,10 @@ body{margin:0;background:#fffefb}
         <details class="faq-item">
           <summary>What does CloudAir change?<span class="faq-plus" aria-hidden="true"></span></summary>
           <div class="faq-a"><p>CloudAir pushes air through a micro-perforated louver, so it spreads across the room instead of blowing in one stream. Serena CloudAir, Optima CloudAir and Optima Pro have it.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which DELLA mini split is the quietest indoors?<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Serena CloudAir is the quietest at common single-room sizes, running down to 22 dBA on 230V (23 dBA on 115V) at 12K and 22 dBA at 18K. Motto and Umbra run 27 dBA at 12K (29 dBA at 18K), Vita and Vario run 28 dBA at 12K (32 dBA on Vario 18K), and Optima and Optima Pro run 30 dBA at 12K (34 dBA at 18K; 26 dBA on Optima Pro 9K heads).</p></div>
         </details>
         <details class="faq-item">
           <summary>Which series support multi-zone?<span class="faq-plus" aria-hidden="true"></span></summary>
@@ -1040,6 +1081,14 @@ body{margin:0;background:#fffefb}
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "CloudAir pushes air through a micro-perforated louver, so it spreads across the room instead of blowing in one stream. Serena CloudAir, Optima CloudAir and Optima Pro have it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which DELLA mini split is the quietest indoors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Serena CloudAir is the quietest at common single-room sizes, running down to 22 dBA on 230V (23 dBA on 115V) at 12K and 22 dBA at 18K. Motto and Umbra run 27 dBA at 12K (29 dBA at 18K), Vita and Vario run 28 dBA at 12K (32 dBA on Vario 18K), and Optima and Optima Pro run 30 dBA at 12K (34 dBA at 18K; 26 dBA on Optima Pro 9K heads)."
       }
     },
     {
@@ -1123,7 +1172,7 @@ body{margin:0;background:#fffefb}
       return {
         tr: tr, size: size, heads: heads,
         series: tr.dataset.series, name: tr.dataset.name, img: tr.dataset.img,
-        minF: +tr.dataset.minf, hspf: +tr.dataset.hspf,
+        minF: +tr.dataset.minf, db: +tr.dataset.db || 0, db115: +tr.dataset.db115 || 0, dbLabel: tr.dataset.dblabel || '', hspf: +tr.dataset.hspf,
         cloud: tr.dataset.cloud === '1', black: tr.dataset.black === '1', opt: +tr.dataset.opt,
         v: { '115': parseVariant(tr.dataset.v115), '230': parseVariant(tr.dataset.v230) }
       };
@@ -1139,6 +1188,8 @@ body{margin:0;background:#fffefb}
   function priceOf(row, v){ return v.price + row.heads * LINE_SET; }
   function urlOf(v){ return 'https://dellahome.com/products/' + v.handle + '?variant=' + v.id; }
   function voltLabel(row){ return row.size === '12k' && state.volt === '115' ? '115V' : '208-230V'; }
+  function dbFor(row){ return (row.size === '12k' && state.volt === '115' && row.db115) ? row.db115 : row.db; }
+  function dbLabelFor(row){ return row.dbLabel ? row.dbLabel : (dbFor(row) ? dbFor(row) + ' dBA' : ''); }
 
   function failures(row){
     var r = [];
@@ -1150,6 +1201,8 @@ body{margin:0;background:#fffefb}
   function gains(up, pick, vUp, vPick){
     var g = [];
     if (up.cloud && !pick.cloud) g.push('CloudAir airflow');
+    var dbUp = dbFor(up), dbPick = dbFor(pick);
+    if (dbUp && dbPick && dbUp <= dbPick - 4) g.push('quieter ' + dbUp + ' dBA indoor');
     if (up.minF < pick.minF) g.push('heating down to ' + deg(up.minF));
     if (up.hspf >= pick.hspf + 0.5) g.push('HSPF2 ' + up.hspf + ' vs ' + pick.hspf);
     if (vUp.seer >= vPick.seer + 2) g.push(vUp.seer + ' SEER2');
@@ -1210,7 +1263,10 @@ body{margin:0;background:#fffefb}
     if (img.getAttribute('src') !== p.r.img) { img.src = p.r.img; }
     img.alt = 'DELLA ' + p.r.name + ' mini split system';
     document.getElementById('fit-name').textContent = 'DELLA ' + p.r.name;
-    var kit = [voltLabel(p.r), 'heats down to ' + deg(p.r.minF), 'HSPF2 ' + p.r.hspf, p.v.seer + ' SEER2'];
+    var kit = [voltLabel(p.r), 'heats down to ' + deg(p.r.minF)];
+    var dbl = dbLabelFor(p.r);
+    if (dbl) kit.push(dbl);
+    kit.push('HSPF2 ' + p.r.hspf, p.v.seer + ' SEER2');
     if (p.r.heads) kit.push('kit + ' + WORDS[p.r.heads] + ' 16 ft line sets');
     document.getElementById('fit-kit').textContent = kit.join(' · ');
     document.getElementById('fit-price').textContent = usd(p.p);
