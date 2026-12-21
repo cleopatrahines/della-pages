@@ -170,8 +170,6 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
 .della-vs-mrcool .cmp--fit thead th:first-child{font:600 13px/1.3 var(--sans);color:var(--ink-500)}
 .della-vs-mrcool .cmp--fit thead th.is-pick{background:var(--sky-100)}
 .della-vs-mrcool .cmp--fit tbody th{width:30%;font-size:12px}
-.della-vs-mrcool .cmp--fit tr.is-total td{font:700 19px/1.2 var(--serif)}
-.della-vs-mrcool .cmp--fit tr.is-total th{color:var(--navy-900)}
 .della-vs-mrcool .cmp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:15px 22px;background:var(--cream-50);border-top:1px solid var(--line)}
 .della-vs-mrcool .cmp-sources{font-size:13.5px;color:var(--ink-600)}
 .della-vs-mrcool .cmp-sources summary{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;list-style:none;font-weight:500;color:var(--navy-800);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(14,25,82,.35)}
@@ -389,7 +387,6 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
   .della-vs-mrcool .cmp td{padding:0;border:0;font-size:14px}
   .della-vs-mrcool .cmp td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--ink-500);font-size:12.5px;font-weight:600}
   .della-vs-mrcool .cmp--fit th,.della-vs-mrcool .cmp--fit td{padding:0}
-  .della-vs-mrcool .cmp--fit tr.is-total td{font-size:18px}
   .della-vs-mrcool .cmp--steps tbody th{font-size:16px}
   .della-vs-mrcool .cmp-foot{padding:14px 16px}
   .della-vs-mrcool .cmp-visual-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px 0}
@@ -534,13 +531,13 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
             </div>
             <table class="cmp cmp--fit">
               <thead>
-                <tr><th>Up-front cost</th><th class="is-pick">DELLA</th><th>MRCOOL DIY</th></tr>
+                <tr><th>Your setup</th><th class="is-pick">DELLA</th><th>MRCOOL DIY</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">System</th>
-                  <td data-label="DELLA" id="f-d-sys">$969.96<span class="cost-sub">Optima CloudAir 12K, 16 ft kit</span></td>
-                  <td data-label="MRCOOL DIY" id="f-m-sys">$1,811.77<span class="cost-sub">DIY 5th Gen 12K, 25 ft line</span></td>
+                  <td data-label="DELLA" id="f-d-sys">Optima CloudAir 12K<span class="cost-sub">16 ft pre-flared copper kit</span></td>
+                  <td data-label="MRCOOL DIY" id="f-m-sys">DIY 5th Gen 12K<span class="cost-sub">25 ft pre-charged line</span></td>
                 </tr>
                 <tr id="f-row-tools">
                   <th scope="row">Install tools</th>
@@ -552,14 +549,9 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
                   <td data-label="DELLA" id="f-d-fit">16 ft kit, 1 ft spare</td>
                   <td data-label="MRCOOL DIY" id="f-m-fit">25 ft line, coil the extra 10 ft</td>
                 </tr>
-                <tr class="is-total">
-                  <th scope="row">Up-front total</th>
-                  <td data-label="DELLA" id="f-d-total">$1,069.96</td>
-                  <td data-label="MRCOOL DIY" id="f-m-total">$1,811.77</td>
-                </tr>
               </tbody>
             </table>
-            <p class="fit-diff" id="fit-diff" aria-live="polite"><strong>$741.81</strong> <span>less with DELLA</span></p>
+            <p class="fit-diff" id="fit-diff" aria-live="polite"><strong>$1,069.96</strong> <span>DELLA up-front total ($969.96 kit + $100 rental)</span></p>
             <p class="fit-verdict" id="fit-verdict">The trade-off is one extra step: a vacuum with the rental kit. <a href="#install">See what changes</a></p>
           </div>
           <div class="fit-other" id="fit-other" hidden>
@@ -1128,7 +1120,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
   const RENTAL = { fee: 100, deposit: 300 };
   const DATA = {
     diy12: {
-      mrcool: { name: 'DIY 5th Gen 12K', price: 1811.77, line: 25 },
+      mrcool: { name: 'DIY 5th Gen 12K', line: 25 },
       della: {
         name: 'Optima CloudAir 12K', handle: CLOUDAIR, img: 'assets/product-optima-12k-115v.webp',
         alt: 'DELLA Optima CloudAir 12,000 BTU 115V mini split system', specs: '115V · 23 SEER2 · heats down to −13°F',
@@ -1144,7 +1136,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
       group: 'diy12', collection: ['Shop Single-Zone Systems', 'https://dellahome.com/collections/mini-split-single-zone']
     },
     cold: {
-      mrcool: { name: 'DIY Hyper Heat 12K', price: 2532, line: 25 },
+      mrcool: { name: 'DIY Hyper Heat 12K', line: 25 },
       della: {
         name: 'Optima Pro 12K', handle: 'della-optima-pro-cloudair-series-12000-btu-25-seer2-ultra-hyper-heat-mini-split-ac-up-to-550-sq-ft',
         img: 'assets/product-optima-pro-12k.webp', alt: 'DELLA Optima Pro CloudAir 12,000 BTU 230V mini split system',
@@ -1154,7 +1146,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
       group: 'cold', collection: ['Shop −22°F Cold Climate', 'https://dellahome.com/collections/ultra-hyper-heat-22-f']
     },
     multi: {
-      mrcool: { name: 'DIY Dual Zone 18K', price: 2619, line: 0 },
+      mrcool: { name: 'DIY Dual Zone 18K', line: 0 },
       della: {
         name: 'Optima Dual 18K', handle: 'optima-series-18000-btu-dual-zone-mini-split-ac-9k-9k-up-to-800-sq-ft',
         img: 'assets/product-optima-dual-18k.webp', alt: 'DELLA Optima 18,000 BTU dual-zone mini split system',
@@ -1237,8 +1229,6 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     const multi = key === 'multi';
     const tools = diy ? RENTAL.fee : 0;
     const dTotal = kit.price + tools;
-    const mTotal = m.mrcool.price;
-    const diff = mTotal - dTotal;
     const pdp = url(d.handle, kit.id);
     const kitText = multi ? 'Line sets ordered per room' : `${kit.ft} ft line set kit`;
 
@@ -1250,9 +1240,9 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     set('fit-price', (multi ? 'From ' : '') + usd(kit.price));
     $('#fit-cta').href = pdp;
 
-    // cost rows
-    set('f-d-sys', `${usd(kit.price)}<span class="cost-sub">${d.name}${multi ? ', without line sets' : `, ${kit.ft} ft kit`}</span>`);
-    set('f-m-sys', `${usd(mTotal)}<span class="cost-sub">${m.mrcool.name}${multi ? ', without line sets' : ', 25 ft line'}</span>`);
+    // setup rows (DELLA live Shopify pricing + structural comparison; zero hardcoded competitor prices)
+    set('f-d-sys', `${d.name}<span class="cost-sub">${multi ? 'Line sets ordered per room' : `${kit.ft} ft pre-flared copper kit`}</span>`);
+    set('f-m-sys', `${m.mrcool.name}<span class="cost-sub">${multi ? 'Line sets ordered per room' : '25 ft pre-charged line'}</span>`);
     set('f-d-tools', diy ? `$${RENTAL.fee} rental kit<span class="cost-sub">+ $${RENTAL.deposit} refundable deposit</span>` : 'Installer brings them');
     set('f-m-tools', diy ? 'Not needed' : 'Installer brings them');
 
@@ -1275,9 +1265,9 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
     }
     set('f-d-fit', dFit);
     set('f-m-fit', mFit);
-    set('f-d-total', usd(dTotal));
-    set('f-m-total', usd(mTotal));
-    set('fit-diff', diff >= 0 ? `<strong>${usd(diff)}</strong> <span>less with DELLA</span>` : `<strong>${usd(-diff)}</strong> <span>more with DELLA</span>`);
+    set('fit-diff', diy
+      ? `<strong>${multi ? 'From ' : ''}${usd(dTotal)}</strong> <span>DELLA up-front total (${usd(kit.price)} ${multi ? 'base' : 'kit'} + $${RENTAL.fee} rental)</span>`
+      : `<strong>${multi ? 'From ' : ''}${usd(kit.price)}</strong> <span>DELLA ${multi ? 'base system price (line sets ordered per room)' : 'equipment total (installer brings vacuum tools)'}</span>`);
 
     let verdict = diy
       ? 'The trade-off is one extra step: a vacuum with the rental kit. <a href="#install">See what changes</a>'
