@@ -2,7 +2,7 @@
 
 - **File:** `compare-della-mini-split-series.html` (standalone, Shopify/PageFly-ready, no theme header or footer)
 - **Preview:** https://cleopatrahines.github.io/della-pages/Compare%20DELLA%20Mini%20Split%20Series/compare-della-mini-split-series.html
-- **Updated:** 2026-12-19
+- **Updated:** 2026-12-21
 
 ## Task card
 
@@ -28,7 +28,7 @@ Sizes, tokens and section spacing match the DELLA vs Senville page (container 12
 
 - The ladder table rows are the only data source. Each `<tr>` carries `data-v115` / `data-v230` as `handle|variantId|price|seer2`, plus `data-minf`, `data-hspf`, `data-cloud`, `data-black`, `data-opt`. The finder reads these rows. To change a product, edit its row.
 - Prices include a 16 ft line set: in the box on single-zone units except Optima CloudAir, whose row uses the 16FT variant (+$70 at 12K, +$75 at 18K); multi-zone kits add $70 per indoor unit (16 ft option in the product page builder).
-- On dellahome.com the script reads `/products/{handle}.js` and updates prices by variant id. Elsewhere it shows the Dec 19, 2026 prices.
+- On `dellahome.com` and `*.myshopify.com` previews, the script reads `/products/{handle}.js` and updates prices by variant id (including dual-voltage sub-prices, Optima single-zone 16 ft line-set delta, multi-zone 16 ft line-set add-on price, View links, and lowest-price row order). Static date disclaimers ("Prices as of Dec 19, 2026.") have been removed.
 - HSPF2 is the Region IV value in each product page's own "Which series is right for me?" table.
 - Events go through `gtag('event', …, {send_to: 'G-YZXTKTMN5V'})` (dellahome has no GTM): `series_finder_change` (start), `series_pdp_click` (done), `series_collection_click`.
 - Deep links: `?size=12k|18k|2z|3z&winter=5|-4|-13|-22&volt=115|230&want=none|cloud|black`; older `?config=`, `?need=cold|airflow|multi` and `?pair=vario-optima` (marks both rows) still work.

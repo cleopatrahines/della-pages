@@ -443,7 +443,7 @@ body{margin:0;background:#fffefb}
             </li>
           </ul>
           <div class="fit-bar" id="fit-bar"><span><span id="fit-bar-name">Vita 12K</span> <strong id="fit-bar-price">$769.96</strong></span><a class="btn btn-navy" href="#fit-result">See Your Match</a></div>
-          <p class="fit-note" id="fit-note">16 ft line set included. Prices as of Dec 19, 2026.</p>
+          <p class="fit-note" id="fit-note">16 ft line set included.</p>
         </div>
       </div>
     </div>
@@ -685,7 +685,7 @@ body{margin:0;background:#fffefb}
               </tr>
             </tbody>
         </table>
-        <p class="lad-foot">Lowest price first. dellahome.com prices on Dec 19, 2026. HSPF2 is the Region IV rating on each product page.</p>
+        <p class="lad-foot">Lowest price first. HSPF2 is the Region IV rating on each product page.</p>
       </div>
       <div class="col-directory">
         <h3 class="col-dir-label">Shop each series</h3>
@@ -1098,14 +1098,16 @@ body{margin:0;background:#fffefb}
   })();
 
   var LINE_SET = 70;             /* 16 ft line set per indoor unit on multi-zone kits */
+  var LINE_SET_HANDLE = 'della-vario-series-9000-btu-seer2-20-mini-split-heat-pump-ac-indoor-unit-with-16ft-installation-kit';
+  var LINE_SET_VARIANT = '50392617353504';
   var WORDS = { 2: 'two', 3: 'three' };
   var form = document.getElementById('fit-form');
   var result = document.getElementById('fit-result');
   var table = document.getElementById('ladder-table');
-  var live = false;
 
   function usd(n){ return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function whole(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function fmtMoneyShort(n){ return Math.abs(n % 1) < 0.005 ? whole(n) : usd(n); }
   function deg(f){ return (f < 0 ? '−' + (-f) : f) + '°F'; }
 
   /* The ladder table is the single source of data: every row carries its variants in data attributes. */
@@ -1220,10 +1222,11 @@ body{margin:0;background:#fffefb}
     flagEl.textContent = s.flag;
     setAlt(document.getElementById('fit-less'), s.less, 'less', s.less ? capFirst(failures(s.less.r).join(', ')) : '');
     setAlt(document.getElementById('fit-more'), s.more, 'more', s.more ? 'Adds ' + s.moreGains.join(', ') : '');
+    var optDelta = (typeof p.v.opt === 'number') ? p.v.opt : p.r.opt;
     var note = p.r.heads
-      ? 'Kit ' + usd(p.v.price) + ' + ' + WORDS[p.r.heads] + ' 16 ft line sets at $70 each.'
-      : (p.r.opt ? 'Includes the 16 ft line set option (+$' + p.r.opt + ').' : '16 ft line set included.');
-    document.getElementById('fit-note').textContent = note + (live ? '' : ' Prices as of Dec 19, 2026.');
+      ? 'Kit ' + usd(p.v.price) + ' + ' + WORDS[p.r.heads] + ' 16 ft line sets at ' + fmtMoneyShort(LINE_SET) + ' each.'
+      : (optDelta > 0 ? 'Includes the 16 ft line set option (+' + fmtMoneyShort(optDelta) + ').' : '16 ft line set included.');
+    document.getElementById('fit-note').textContent = note;
     document.getElementById('fit-bar-name').textContent = p.r.name;
     document.getElementById('fit-bar-price').textContent = usd(p.p);
     renderLadder(p);
@@ -1322,16 +1325,26 @@ body{margin:0;background:#fffefb}
 
   update('');
 
-  /* On dellahome.com, read current prices from the product JSON. Variants are matched by id, so the 16 ft line set option stays selected. */
+  /* On dellahome.com (and Shopify previews), read current prices from the product JSON. Variants are matched by id, so the 16 ft line set option stays selected. */
   (function hydrate(){
-    if (!/(^|\.)dellahome\.com$/i.test(location.hostname)) return;
+    if (!/(^|\.)(dellahome\.com|myshopify\.com)$/i.test(location.hostname)) return;
     var byHandle = {};
     Object.keys(DATA).forEach(function(k){
       DATA[k].forEach(function(r){
         ['115', '230'].forEach(function(volt){ var v = r.v[volt]; if (v) (byHandle[v.handle] = byHandle[v.handle] || []).push({ r: r, v: v }); });
       });
     });
-    var handles = Object.keys(byHandle), left = handles.length;
+    var dirty = false, timer = null;
+    function schedule(){
+      if (!dirty) return;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ dirty = false; refreshLadderPrices(); render(); }, 60);
+    }
+    function flush(){
+      clearTimeout(timer);
+      if (dirty) { dirty = false; refreshLadderPrices(); render(); }
+    }
+    var handles = Object.keys(byHandle), left = handles.length + 1;
     handles.forEach(function(h){
       fetch('/products/' + h + '.js', { credentials: 'same-origin' })
         .then(function(res){ return res.ok ? res.json() : null; })
@@ -1339,21 +1352,77 @@ body{margin:0;background:#fffefb}
           if (!d || !d.variants) return;
           byHandle[h].forEach(function(x){
             var match = d.variants.filter(function(dv){ return String(dv.id) === x.v.id; })[0];
-            if (match && match.available) x.v.price = match.price / 100;
+            if (!match || typeof match.price !== 'number') return;
+            var nextPrice = match.price / 100;
+            if (nextPrice !== x.v.price) { x.v.price = nextPrice; dirty = true; }
+            if (x.r.opt > 0) {
+              var noneVar = d.variants.filter(function(dv){
+                return /^none\b/i.test(dv.option1 || dv.title || '') && (!match.option2 || dv.option2 === match.option2);
+              })[0];
+              if (noneVar && typeof noneVar.price === 'number' && match.price >= noneVar.price) {
+                var nextOpt = (match.price - noneVar.price) / 100;
+                if (nextOpt !== (typeof x.v.opt === 'number' ? x.v.opt : x.r.opt)) { x.v.opt = nextOpt; dirty = true; }
+              }
+            }
           });
         })
         .catch(function(){})
-        .then(function(){ if (--left === 0) { live = true; refreshLadderPrices(); render(); } });
+        .then(function(){ if (--left === 0) flush(); else schedule(); });
     });
+    fetch('/products/' + LINE_SET_HANDLE + '.js', { credentials: 'same-origin' })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(d){
+        if (!d || !d.variants) return;
+        var ls = d.variants.filter(function(dv){ return String(dv.id) === LINE_SET_VARIANT; })[0]
+          || d.variants.filter(function(dv){ return /^16\s*ft\b/i.test(dv.title || dv.option1 || ''); })[0];
+        if (ls && typeof ls.price === 'number' && ls.price / 100 !== LINE_SET) {
+          LINE_SET = ls.price / 100;
+          dirty = true;
+        }
+      })
+      .catch(function(){})
+      .then(function(){ if (--left === 0) flush(); else schedule(); });
   })();
+
+  function minPriceOf(r){
+    var vs = [r.v['230'], r.v['115']].filter(Boolean);
+    if (!vs.length) return Infinity;
+    var best = vs[0].price;
+    for (var i = 1; i < vs.length; i++) if (vs[i].price < best) best = vs[i].price;
+    return best + r.heads * LINE_SET;
+  }
 
   function refreshLadderPrices(){
     Object.keys(DATA).forEach(function(k){
-      DATA[k].forEach(function(r){
-        var vs = [r.v['115'], r.v['230']].filter(Boolean).sort(function(a, b){ return a.price - b.price; });
-        var cell = r.tr.querySelector('.lad-price');
-        if (cell && vs[0]) cell.textContent = usd(vs[0].price + r.heads * LINE_SET);
+      var rows = DATA[k];
+      rows.forEach(function(r){
+        var entries = ['230', '115'].map(function(volt){ return r.v[volt] ? { volt: volt, v: r.v[volt] } : null; }).filter(Boolean);
+        entries.sort(function(a, b){ return a.v.price - b.v.price; });
+        if (!entries.length) return;
+        var low = entries[0], high = entries[1];
+        var priceTd = r.tr.querySelector('td');
+        if (priceTd) {
+          var subs = [];
+          if (r.heads) {
+            subs.push('Kit ' + usd(low.v.price) + ' + ' + WORDS[r.heads] + ' line sets ' + usd(r.heads * LINE_SET));
+          } else {
+            var optDelta = (typeof low.v.opt === 'number') ? low.v.opt : r.opt;
+            if (optDelta > 0) subs.push('Incl. +' + fmtMoneyShort(optDelta) + ' line set option');
+            if (high) {
+              subs.push(low.v.price === high.v.price
+                ? '115V & 230V'
+                : low.volt + 'V · ' + high.volt + 'V ' + usd(high.v.price));
+            }
+          }
+          priceTd.innerHTML = '<span class="lad-price">' + usd(low.v.price + r.heads * LINE_SET) + '</span>'
+            + subs.map(function(s){ return '<span class="cost-sub">' + s + '</span>'; }).join('');
+        }
+        var goLink = r.tr.querySelector('.lad-go a');
+        if (goLink) goLink.href = urlOf(low.v);
       });
+      rows.sort(function(a, b){ return minPriceOf(a) - minPriceOf(b); });
+      var tb = rows[0] && rows[0].tr.parentNode;
+      if (tb) rows.forEach(function(r){ tb.appendChild(r.tr); });
     });
   }
 
