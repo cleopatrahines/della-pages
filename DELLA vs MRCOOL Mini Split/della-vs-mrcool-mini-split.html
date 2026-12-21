@@ -139,9 +139,8 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
 .della-vs-mrcool .fit-price{font:700 28px/1 var(--serif);letter-spacing:-.3px;color:var(--navy-900)}
 .della-vs-mrcool .fit-diff{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:18px 24px;background:var(--sky-100);border-top:1px solid var(--line);font-size:16px;color:var(--ink-700)}
 .della-vs-mrcool .fit-diff strong{font:700 30px/1 var(--serif);letter-spacing:-.4px;color:var(--navy-900)}
-.della-vs-mrcool .fit-verdict{padding:16px 24px 0;color:var(--ink-700);font-size:15.5px;line-height:1.6}
-.della-vs-mrcool .fit-verdict a,.della-vs-mrcool .fit-note a{color:var(--navy-800);text-decoration:underline;text-underline-offset:3px}
-.della-vs-mrcool .fit-note{padding:10px 24px 20px;color:var(--ink-500);font-size:13.5px;line-height:1.55}
+.della-vs-mrcool .fit-verdict{padding:18px 24px 20px;color:var(--ink-700);font-size:15.5px;line-height:1.6}
+.della-vs-mrcool .fit-verdict a{color:var(--navy-800);text-decoration:underline;text-underline-offset:3px}
 .della-vs-mrcool .fit-other{padding:28px 24px}
 .della-vs-mrcool .fit-other p{margin:8px 0 18px;color:var(--ink-600);font-size:15.5px;line-height:1.6}
 .della-vs-mrcool .is-swap{animation:dvm-swap var(--t-mid) var(--ease)}
@@ -376,8 +375,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
   .della-vs-mrcool .fit-buy .btn{flex:1;min-width:0}
   .della-vs-mrcool .fit-diff{padding:16px}
   .della-vs-mrcool .fit-diff strong{font-size:26px}
-  .della-vs-mrcool .fit-verdict{padding:14px 16px 0;font-size:15px}
-  .della-vs-mrcool .fit-note{padding:10px 16px 18px}
+  .della-vs-mrcool .fit-verdict{padding:16px 16px 18px;font-size:15px}
   .della-vs-mrcool .side-card{display:flex;flex-direction:column;gap:0}
   .della-vs-mrcool .side-card-media{aspect-ratio:4/3;margin-bottom:14px}
 
@@ -534,7 +532,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
                 <a class="btn btn-navy" id="fit-cta" href="https://dellahome.com/products/della-optima-cloudair-series-12000-btu-23-seer2-ultra-heat-mini-split-ac-up-to-550-sq-ft?variant=51670293283104" data-track-pdp="match">View This System <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
             </div>
-            <table class="cmp cmp--fit" aria-describedby="fit-note">
+            <table class="cmp cmp--fit">
               <thead>
                 <tr><th>Up-front cost</th><th class="is-pick">DELLA</th><th>MRCOOL DIY</th></tr>
               </thead>
@@ -563,7 +561,6 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
             </table>
             <p class="fit-diff" id="fit-diff" aria-live="polite"><strong>$741.81</strong> <span>less with DELLA</span></p>
             <p class="fit-verdict" id="fit-verdict">The trade-off is one extra step: a vacuum with the rental kit. <a href="#install">See what changes</a></p>
-            <p class="fit-note" id="fit-note">Prices as of Dec 19, 2026 (MRCOOL Direct), before tax and labor.</p>
           </div>
           <div class="fit-other" id="fit-other" hidden>
             <h3 class="h3">Send us the model number</h3>
@@ -1070,7 +1067,7 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
       "url": "https://dellahome.com/pages/della-vs-mrcool-mini-split",
       "name": "DELLA vs MRCOOL Mini Splits: Price, Line Sets, Heat & Warranty",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-21",
       "description": "DELLA vs MRCOOL DIY mini splits: match a MRCOOL model to a DELLA system, the up-front cost for your line run, the vacuum step DELLA adds, and both warranties year by year.",
       "publisher": { "@type": "Organization", "name": "DELLA", "url": "https://dellahome.com/" },
       "about": [
@@ -1411,8 +1408,8 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
   $$('input[name="install"]', form).forEach(r => { r.checked = r.value === state.install; });
   render();
 
-  /* ---------- 8. Live prices on dellahome.com (exact variants; never invents stock) ---------- */
-  if (/(^|\.)dellahome\.com$/i.test(location.hostname)) {
+  /* ---------- 8. Live prices on dellahome.com & Shopify previews (exact variants; never invents stock) ---------- */
+  if (/(^|\.)(dellahome\.com|myshopify\.com)$/i.test(location.hostname)) {
     const base = window.Shopify?.routes?.root || '/';
     const handles = new Set(cards.map(c => c.dataset.productHandle));
     Object.values(DATA).forEach(m => handles.add(m.della.handle));
@@ -1423,19 +1420,17 @@ body{margin:0;background:var(--cream-50);color:var(--navy-900);font:400 16.5px/1
         Object.values(DATA).forEach(m => {
           [...m.della.kits, m.della.bare].filter(Boolean).forEach(k => {
             const v = byId[k.id];
-            if (v && v.available && typeof v.price === 'number') k.price = v.price / 100;
+            if (v && typeof v.price === 'number') k.price = v.price / 100;
           });
         });
         cards.forEach(card => {
           const v = byId[card.dataset.variantId];
           if (!v || (card.dataset.sku && v.sku !== card.dataset.sku)) return;
+          if (typeof v.price === 'number') $('.p-price', card).textContent = (card.dataset.groups.includes('multi') ? 'From ' : '') + usd(v.price / 100);
           const stock = $('.p-stock', card);
-          if (v.available && typeof v.price === 'number') {
-            $('.p-price', card).textContent = (card.dataset.groups.includes('multi') ? 'From ' : '') + usd(v.price / 100);
-            stock.textContent = 'In stock'; stock.classList.remove('is-out');
-          } else { stock.textContent = 'Currently unavailable'; stock.classList.add('is-out'); }
+          if (v.available) { stock.textContent = 'In stock'; stock.classList.remove('is-out'); }
+          else { stock.textContent = 'Currently unavailable'; stock.classList.add('is-out'); }
         });
-        $$('[data-price-variant]').forEach(el => { const v = byId[el.dataset.priceVariant]; if (v && v.available) el.textContent = usd(v.price / 100); });
         render();
       });
   }
