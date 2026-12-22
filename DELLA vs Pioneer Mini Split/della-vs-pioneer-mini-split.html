@@ -85,6 +85,9 @@ body{margin:0}
 #dvp .select-row{display:grid;grid-auto-columns:minmax(62px,1fr);gap:8px;align-items:center}
 #dvp .select-row span{grid-row:1;grid-column:1/-1;font-size:15px;color:var(--ink-600)}
 #dvp .select-row button{grid-row:2;min-height:44px;padding:7px 10px;border:1px solid #ccd1df;border-radius:6px;font-weight:600;font-size:14px}
+#dvp .sizing-link{display:inline-flex;align-items:center;min-height:44px;color:var(--navy-800);font:500 14px/1.4 var(--sans);text-decoration-color:#a7aec3;white-space:nowrap}
+#dvp .sizing-link:hover{text-decoration-color:currentColor}
+#dvp .capacity-row .sizing-link{justify-self:end;grid-area:1/2/2/5;margin-block:-14px -6px}
 #dvp #notice{padding:18px 20px;background:var(--blue-surface);border-left:3px solid var(--blue);font-size:15px}
 #dvp .pair+.pair{margin-top:24px}
 #dvp .choice:not([hidden])~.pair{margin-top:0}
@@ -125,11 +128,14 @@ body{margin:0}
  #dvp .select-row{display:flex}
  #dvp .select-row span{margin-right:6px}
  #dvp .select-row button{min-width:62px}
+ #dvp .capacity-row .sizing-link{order:1;margin:0 0 0 6px}
  #dvp td,#dvp th{padding:15px 18px}
  #dvp thead th{padding:20px 14px}
  #dvp thead img{width:140px;height:140px}
 }
 @media(min-width:761px) and (max-width:940px){
+ #dvp .spec-controls{gap:18px}
+ #dvp .select-row button{min-width:58px}
  #dvp h1{font-size:36px}
  #dvp .hero p{margin-top:14px;font-size:15px;max-width:300px}
  #dvp .hero-kit img{object-position:64% 50%}
@@ -147,15 +153,18 @@ body{margin:0}
  #dvp .hero p{margin:12px auto 0;font-size:15px;max-width:400px}
  #dvp .hero-kit{position:relative;width:100%;height:clamp(205px,65vw,410px)}
  #dvp .hero-kit img{object-position:50% 52%}
- #dvp .choice{margin-bottom:22px;gap:18px}
+ #dvp .choice{margin-bottom:22px;gap:8px}
  #dvp .families{padding:4px;gap:3px}
  #dvp .families button{padding:12px 9px;align-content:start}
  #dvp .families strong{font-size:clamp(17px,4.45vw,22px)}
  #dvp .families span{font-size:12px;text-wrap:balance}
- #dvp .spec-controls{display:grid;gap:10px}
+ #dvp .spec-controls{display:grid;gap:6px}
  #dvp .select-row{font-size:14px;gap:5px}
  #dvp .select-row span{flex:0 0 70px;font-size:14px;margin-right:0}
  #dvp .select-row button{flex:1;min-width:44px;padding-inline:3px}
+ #dvp .capacity-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:5px}
+ #dvp .capacity-row span{grid-column:1}
+ #dvp .capacity-row .sizing-link{order:0;margin:-7px 0 -3px}
  #dvp table,#dvp thead,#dvp tbody{display:block}
  #dvp tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #dvp th:first-child,#dvp thead th:first-child{grid-column:1/-1;text-align:center;width:auto;padding:9px 5px}
@@ -321,7 +330,6 @@ body{margin:0}
 /* Product browser */
 #dvp .shop-section-head{margin-bottom:34px}
 #dvp .shop-sub{font-size:16px;color:var(--ink-600);margin-top:12px}
-#dvp .shop-sub a{color:var(--navy-800);text-decoration-color:#a7aec3}
 #dvp .shop-layout{display:grid;grid-template-columns:clamp(205px,18vw,240px) minmax(0,1fr);gap:28px;align-items:start}
 #dvp .shop-layout:has(.zone-sidebar[hidden]){grid-template-columns:1fr}
 #dvp .shop-main{min-width:0}
@@ -433,7 +441,6 @@ body{margin:0}
  #dvp .zone-sidebar h3{margin:0 7px 8px}
  #dvp #systems{padding-block:36px}
  #dvp .shop-section-head{margin-bottom:16px}
- #dvp .shop-sub a{display:inline-block}
  #dvp .shop-layout{gap:10px}
  #dvp .inventory-summary{margin:6px 0 12px}
  #dvp .shop-links{justify-content:center;gap:0 18px}
@@ -521,8 +528,9 @@ body{margin:0}
         <button type="button" data-family="optima" aria-pressed="false"><strong>Cold Climate</strong><span>Optima CloudAir vs Quantum Ultra</span></button>
       </div>
       <div class="spec-controls">
-        <div class="select-row" role="group" aria-label="Cooling capacity">
+        <div class="select-row capacity-row" role="group" aria-label="Cooling capacity">
           <span>Capacity</span>
+          <a class="sizing-link" href="https://dellahome.com/pages/mini-split-sizing-calculator" target="_blank" rel="noopener">BTU Calculator</a>
           <button type="button" data-cap="9">9K</button><button type="button" data-cap="12">12K</button><button type="button" data-cap="18">18K</button><button type="button" data-cap="23">23K</button><button type="button" data-cap="24">24K</button>
         </div>
         <div class="select-row" id="compare-volts" role="group" aria-label="Supply voltage">
@@ -533,6 +541,7 @@ body{margin:0}
         <div class="select-row fixed-voltage" id="voltage-readout" hidden><span>Voltage</span><strong>230V only</strong></div>
       </div>
     </div>
+    <noscript><a class="sizing-link" href="https://dellahome.com/pages/mini-split-sizing-calculator" target="_blank" rel="noopener">BTU Calculator</a></noscript>
     <p id="notice" role="status" hidden></p>
     <span class="sr-only" id="pair-status" aria-live="polite"></span>
 
@@ -924,7 +933,7 @@ body{margin:0}
 <section id="systems" aria-labelledby="systems-title">
   <div class="container shop-section-head">
     <h2 id="systems-title">Find Your DELLA Mini Split</h2>
-    <p class="shop-sub">Browse by capacity and voltage. <a href="https://dellahome.com/pages/mini-split-sizing-calculator" target="_blank" rel="noopener">Check the size for your room</a></p>
+    <p class="shop-sub">Browse by capacity and voltage.</p>
   </div>
   <div class="container shop-layout">
     <aside class="zone-sidebar needs-js" aria-labelledby="shop-size-title" hidden>
@@ -1542,7 +1551,8 @@ const read=(k,allowed)=>allowed.find(v=>v===qs.get(k)) || '';
 const theme=read('theme',['value','cold-climate','coverage','smart-control']);
 const intent=read('intent',['diy','pro']);
 const named=read('pioneer',['diamante-pro','quantum-ultra']);
-const fromPioneer={'diamante-pro':'vario','quantum-ultra':'optima'}[named];
+const pioneerNames={vario:'diamante-pro',optima:'quantum-ultra'};
+const fromPioneer=Object.keys(pioneerNames).find(f=>pioneerNames[f]===named);
 const series=read('series',['vario','optima']);
 const btu=(qs.get('btu')||'').toLowerCase().replace(/000$|k$/,'');
 const pairKeys=new Set(catalog.pairKeys);
@@ -1573,7 +1583,6 @@ if(badParam || conflict){
   state.size='';
 } else if(!voltages(state.size).length){
   warning=noSize(state.size);
-  state.size='';
 } else if(initialVoltage && !voltages(state.size).includes(initialVoltage)){
   warning='The '+state.size+'K comparison is available only in 230V. Confirm your voltage to see this pair.';
   state.volt='';
@@ -1590,15 +1599,38 @@ const leads={
   'smart-control':'Vario includes phone control. Diamante Pro uses a separate Wi-Fi module. Both come with a handheld remote.'
 };
 const baseLead=get('#dvp-lead').textContent;
+const themeFamily={'cold-climate':'optima','smart-control':'vario',value:'vario'};
+let userSelected=false;
 
 function updateLead(matched){
   const lead=get('#dvp-lead');
-  if(theme)lead.textContent=leads[theme];
-  else if(intent)lead.textContent=intent==='diy'?'Using a DELLA rental kit? Save your installation video link for warranty registration.':'Ask your installer to include electrical work, mounting and any extra piping in the quote.';
-  else if(matched && (initialSize || named || series)){
+  if(!matched)lead.textContent=baseLead;
+  else if(!userSelected && theme){
+    const required=themeFamily[theme];
+    lead.textContent=required && required!==state.family ? baseLead : leads[theme];
+  }
+  else if(!userSelected && intent)lead.textContent=intent==='diy'?'Using a DELLA rental kit? Save your installation video link for warranty registration.':'Ask your installer to include electrical work, mounting and any extra piping in the quote.';
+  else if(userSelected || initialSize || named || series){
     const model=state.family==='vario'?'Vario':'Optima CloudAir';
     lead.textContent='For a '+state.size+'K '+state.volt+'V '+families[state.family]+', the matching DELLA system is '+model+'.';
   }else lead.textContent=baseLead;
+}
+
+// Only the comparison changes the share URL. Keep the original entry data for attribution.
+function syncComparisonUrl(){
+  if(!state.size || !state.volt)return;
+  const url=new URL(location.href);
+  url.searchParams.set('series',state.family);
+  url.searchParams.set('btu',String(Number(state.size)*1000));
+  url.searchParams.set('voltage',state.volt);
+  if(url.searchParams.has('pioneer'))url.searchParams.set('pioneer',pioneerNames[state.family]);
+  if(url.href===location.href)return;
+  try{
+    history.replaceState(history.state,'',url);
+  }catch(error){
+    // Sandboxed previews can disallow History API changes. The comparison still works.
+    if(error.name!=='SecurityError')throw error;
+  }
 }
 let updateShop=()=>{};
 function render(){
@@ -1631,6 +1663,7 @@ get('.choice').addEventListener('click',e=>{
   if(!b)return;
   const {family,cap,volt:voltage}=b.dataset;
   state.chosen=true;
+  userSelected=true;
   if(family)state.family=family;
   if(cap)state.size=cap;
   if(voltage)state.volt=voltage;
@@ -1639,7 +1672,6 @@ get('.choice').addEventListener('click',e=>{
     warning='Choose a cooling capacity to see the matching kits.';
   } else if(!voltages(state.size).length){
     warning=noSize(state.size);
-    state.size='';
   } else if(!voltages(state.size).includes(state.volt)){
     if(cap && voltages(cap).length===1)state.volt=voltages(cap)[0];
     else {
@@ -1648,6 +1680,7 @@ get('.choice').addEventListener('click',e=>{
     }
   }
   render();
+  syncComparisonUrl();
 });
 
 // Store prices belong only to the DELLA product cards. Keep the comparison CTA in sync with stock.
